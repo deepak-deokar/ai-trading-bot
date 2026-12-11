@@ -27,18 +27,20 @@ from trading_bot.backtesting import box_theory as B
 from trading_bot.backtesting.session_window import BAR_FIELDS, Array
 from trading_bot.data.histdata_bulk import BARS_DIR
 
-OUT = Path("docs/xauusd-box-theory")
+OUT = Path(os.environ.get("BOX_OUT", "docs/xauusd-box-theory"))
 RUNS = int(os.environ.get("BOX_RUNS", "200"))
 SEED = 23
-TFS = (1, 3, 5)
+TFS = tuple(int(x) for x in os.environ.get("BOX_TFS", "1,3,5").split(","))
+CROSS_DAY = os.environ.get("BOX_CROSS_DAY") == "1"  # amendment 2
 ENTRIES = ("A", "B")
 STOPS = ("box", "mid", "atr")
 EXITS: tuple[Any, ...] = (1.0, 1.5, 2.0, 3.0, "measured", "trail")
 FALSE_EXIT = (False, True)
 TREND = (False, True)
 SCENARIOS = ("none", "equiti", "equiti2x", "raw")
-MIN_TRADES_TWINS = 300
-RISK = 15.0
+MIN_TRADES_TWINS = int(os.environ.get("BOX_MIN_TWINS", "300"))
+MIN_TRADES_PASS = int(os.environ.get("BOX_MIN_PASS", "300"))
+RISK = float(os.environ.get("BOX_RISK", "15"))
 MAX_DAY_TRADES, MAX_DAY_LOSS = 10, -60.0
 
 
@@ -120,14 +122,14 @@ W: World | None = None
 def build_world(first: int, last: int) -> World:
     bars = load(first, last)
     wall = B.ny_wall_minutes(bars["minute_utc"])
-    trend = B.build_candles(bars, B.TREND_TF, wall)
     cd, ev, pools, stats = {}, {}, {}, {}
     for tf in TFS:
+        trend = B.build_candles(bars, 4 * tf if CROSS_DAY else B.TREND_TF, wall)
         c = B.build_candles(bars, tf, wall)
         side = B.trend_side(c, trend)
         cd[tf] = c
         for kind in ("box", "plain"):
-            e, st = B.find_events(c, side, plain=kind == "plain")
+            e, st = B.find_events(c, side, plain=kind == "plain", cross_day=CROSS_DAY)
             ev[(tf, kind)] = e
             stats[f"{tf}m_{kind}"] = {
                 "boxes": st.boxes,
@@ -404,14 +406,14 @@ def main() -> None:
 
     def step1(r: dict[str, Any]) -> bool:
         return bool(
-            r["equiti"].get("trades", 0) >= MIN_TRADES_TWINS
+            r["equiti"].get("trades", 0) >= MIN_TRADES_PASS
             and r["equiti"]["net_usd"] > 0
             and r["equiti2x"].get("net_usd", -1) > 0
             and r.get("beats", 0) >= 0.99
         )
 
     passed = [r for r in rows if step1(r)]
-    default_trades_csv(Path("docs/xauusd-box-theory-trades.csv"))
+    default_trades_csv(Path(str(OUT) + "-trades.csv"))
     step2: list[dict[str, Any]] = []
     test: dict[str, Any] = {"run": False}
     stats_late: dict[str, Any] = {}
@@ -490,17 +492,22 @@ def render_md(
     p: dict[str, Any], rows: list[dict[str, Any]], base: list[dict[str, Any]]
 ) -> str:
     out = [
-        "# Box-theory scalping on XAUUSD (2014-2020)",
+        f"# Box theory on XAUUSD, {'/'.join(str(t) + 'm' for t in TFS)} candles (2014-2020)",
         "",
         "Rules: `docs/xauusd-box-theory-plan.md` (written before running, amendment 1). "
-        "$3,000 account, $15 risk (0.5%) per trade, one position at a time, at most 10 "
+        f"$3,000 account, ${RISK:.0f} risk per trade, one position at a time, at most 10 "
         "trades and -$60 a day, nothing overnight. Equiti cautious = recorded spread + "
         "$10/lot + $0.05 slippage per fill; 2x doubles all three; raw account = $0.15 "
         "spread + $7/lot + $0.05. Twins: same day, random candle, same stop/target in $, "
-        f"{p['runs']} runs, priced at Equiti cautious. 2025-2026 not loaded.",
+        f"{p['runs']} runs, priced at Equiti cautious. 2025-2026 not loaded."
+        + (
+            " Amendment 2: boxes may use earlier days' candles; trend EMA on 4x candles."
+            if CROSS_DAY
+            else ""
+        ),
         "",
         f"Step 1 passed: **{len(p['step1_passed'])} of {len(rows)}**. Variants with "
-        f"twins (300+ trades): {p['twins_tested']}; beat the twins' 95th percentile: "
+        f"twins ({MIN_TRADES_TWINS}+ trades): {p['twins_tested']}; beat the twins' 95th percentile: "
         f"{p['over_95th']} (about {p['expected_by_luck']} expected by luck).",
         "",
         "## Boxes found (2014-2020)",
@@ -564,7 +571,7 @@ def render_md(
             out += ["", HEAD, _row_md(t["result"])]
     out += [
         "",
-        "All trades of the spec default per timeframe (2014-2020) are in `docs/xauusd-box-theory-trades.csv`.",
+        f"All trades of the spec default per timeframe (2014-2020) are in `{OUT}-trades.csv`.",
     ]
     return "\n".join(out) + "\n"
 

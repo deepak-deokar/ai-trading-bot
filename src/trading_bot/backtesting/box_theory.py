@@ -58,7 +58,7 @@ class Candles:
 def ny_wall_minutes(minute_utc: Array) -> Array:
     ts = pd.to_datetime(minute_utc, unit="s", utc=True).tz_convert("America/New_York")
     naive = ts.tz_localize(None).to_numpy().astype("datetime64[m]")
-    return naive.astype(np.int64)
+    return np.asarray(naive.astype(np.int64), dtype=np.int64)
 
 
 def build_candles(
@@ -121,12 +121,16 @@ class BoxStats:
     notes: dict[str, int] = field(default_factory=dict)
 
 
-def _windows_ok(cd: Candles, plain: bool, chunk: int = 200_000) -> tuple[Array, ...]:
+def _windows_ok(
+    cd: Candles, plain: bool, cross_day: bool = False, chunk: int = 200_000
+) -> tuple[Array, ...]:
     """For each candle t: box high/low, ATR and average volume from the candles
     before t (same day only), and whether a box is valid there."""
     n = len(cd)
     prev_c = np.concatenate(([np.nan], cd.c[:-1]))
     same = np.concatenate(([False], cd.day[1:] == cd.day[:-1]))
+    if cross_day:
+        same = np.concatenate(([False], np.ones(n - 1, dtype=bool)))
     tr = np.where(
         same,
         np.maximum.reduce(
@@ -148,7 +152,7 @@ def _windows_ok(cd: Candles, plain: bool, chunk: int = 200_000) -> tuple[Array, 
         hi, lo = hw.max(1), lw.min(1)
         at = sliding_window_view(tr, ATR_N)[t - ATR_N].mean(1)
         va = sliding_window_view(cd.v, lb)[t - lb].mean(1)
-        same_day = cd.day[t - lb] == cd.day[t]
+        same_day = (cd.day[t - lb] == cd.day[t]) | cross_day
         bh[t], bl[t], atr[t], vavg[t] = hi, lo, at, va
         if plain:
             valid[t] = same_day
@@ -180,9 +184,11 @@ def trend_side(cd: Candles, trend: Candles) -> Array:
 
 
 def find_events(
-    cd: Candles, trend: Array, plain: bool = False
+    cd: Candles, trend: Array, plain: bool = False, cross_day: bool = False
 ) -> tuple[list[Event], BoxStats]:
-    bh, bl, atr, vavg, valid = _windows_ok(cd, plain)
+    """cross_day: boxes, ATR and volume averages may use earlier days' candles
+    (the breakout must still come on the box's checking day)."""
+    bh, bl, atr, vavg, valid = _windows_ok(cd, plain, cross_day)
     stats = BoxStats()
     events: list[Event] = []
     n = len(cd)
