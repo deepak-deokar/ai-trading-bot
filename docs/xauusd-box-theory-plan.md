@@ -135,3 +135,26 @@ no-cost result is also flat, the box adds nothing over random entries.
    results; the same trades are then priced under every cost scenario, so the
    scenarios compare like with like.
 5. Twins (200 runs) are priced at Equiti cautious.
+
+## Amendment 2: slower candles (15-minute, 30-minute, 1-hour), written before running them
+
+Asked for after the 1-5 minute result (0 of 432 profitable). Same rules as above
+except:
+
+1. **Timeframes** 15, 30 and 60 minutes (New York clock slots; hourly candles start
+   on the hour).
+2. **Boxes may use earlier days' candles.** Twenty 1-hour candles is most of a
+   day, so the lookback, ATR and volume average run across days (still past
+   candles only). The breakout and the trade must be on the same trading day;
+   entries stop at 16:30 and everything closes at 16:45, so nothing is held
+   overnight. The 20-candle time limit stays (on 1-hour candles 16:45 usually comes
+   first).
+3. **Trend filter** uses the EMA 50 on candles 4x the execution timeframe (1 h for
+   15 m, 2 h for 30 m, 4 h for 1 h), so it stays a higher timeframe.
+4. **Risk 1% ($30)** instead of 0.5%: with a 0.01-lot minimum, $15 cannot hold the
+   $10-25 stops of hourly boxes. Results are also reported in R, which risk size
+   does not change.
+5. **Twins** for variants with at least 100 trades; step 1 needs at least 150
+   trades (hourly boxes are rarer). Everything else in steps 1-3 is unchanged.
+
+Variants: 3 timeframes x 144 = 432, plus the plain-range and no-volume comparisons.
