@@ -119,3 +119,19 @@ about $0.55-0.70 per ounce are then 15-40% of the risk on every trade, far more 
 any breakout edge measured so far (about $0.25-0.45 per ounce). The 1-minute version
 is expected to lose clearly after costs; 5-minute boxes have the best chance. If the
 no-cost result is also flat, the box adds nothing over random entries.
+
+## Amendment 1 (code built, full run not started; only 2019 looked at as a speed check)
+
+1. **Box lifecycle.** A box ends at the first candle that closes beyond its buffer
+   (or after 30 candles). The trade is taken only if that candle also passes the
+   volume, body, direction and (if on) trend rules; otherwise the box is used up
+   with no trade. The next box is searched from the following candle, whatever
+   any trade is doing; while a trade is open, new signals are skipped (one position
+   at a time). This keeps the boxes identical across all variants.
+2. **Trend EMA** on 15-minute candles runs continuously across days (it uses past
+   candles only); boxes, ATR and volume averages still restart each day.
+3. **2x costs** doubles everything: the recorded spread, commission and slippage.
+4. **Daily limits** (10 trades, -$60) pick the trades using the Equiti-cautious
+   results; the same trades are then priced under every cost scenario, so the
+   scenarios compare like with like.
+5. Twins (200 runs) are priced at Equiti cautious.
