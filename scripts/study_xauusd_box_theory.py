@@ -82,6 +82,9 @@ def all_variants() -> list[Variant]:
     ]
 
 
+DEFAULTS = tuple(Variant(tf, "A", "box", 1.5, False, False) for tf in TFS)
+
+
 def baselines() -> list[Variant]:
     out = []
     for tf in TFS:
@@ -107,12 +110,57 @@ def load(first: int, last: int) -> dict[str, Array]:
 
 
 @dataclass
+class TwinPool:
+    """Where a random twin may enter: the same clock time on another day of the
+    same year (amendment 3; a same-day twin would know the breakout's direction
+    before it happened)."""
+
+    row_of_day: dict[int, int]
+    table: Array  # [day row, clock slot] -> candle index, -1 if none
+    adr: Array  # 20-day average range before each day, nan if unknown
+    year: Array
+
+    @classmethod
+    def of(cls, c: B.Candles) -> TwinPool:
+        starts = np.flatnonzero(np.concatenate(([True], c.day[1:] != c.day[:-1])))
+        ends = np.concatenate((starts[1:], [len(c)]))
+        ids = c.day[starts]
+        rng = np.maximum.reduceat(c.h, starts) - np.minimum.reduceat(c.low, starts)
+        adr = np.full(len(ids), np.nan)
+        for i in range(20, len(ids)):
+            adr[i] = rng[i - 20 : i].mean()
+        table = np.full((len(ids), 1440 // c.tf), -1, dtype=np.int64)
+        for r, (a, b) in enumerate(zip(starts, ends, strict=True)):
+            k = np.arange(a + 1, b)  # never the day's first candle
+            table[r, cls.slot(c, k)] = k
+        dates = (ids + 1).astype("datetime64[D]")  # the day the session closes
+        year = dates.astype("datetime64[Y]").astype(int) + 1970
+        return cls({int(d): r for r, d in enumerate(ids)}, table, adr, year)
+
+    @staticmethod
+    def slot(c: B.Candles, k: Any) -> Any:
+        return ((c.wall[k] - B.DAY_START) % 1440) // c.tf
+
+    def picks(self, c: B.Candles, k: int, n: int, rng: Any) -> tuple[Array, Array]:
+        """n random candles (and their day's ADR over the trade day's ADR)."""
+        own = self.row_of_day[int(c.day[k])]
+        col = self.table[:, self.slot(c, k)]
+        ok = (self.year == self.year[own]) & (col >= 0) & ~np.isnan(self.adr)
+        ok[own] = False
+        rows = np.flatnonzero(ok)
+        if np.isnan(self.adr[own]) or len(rows) == 0:
+            return np.array([], dtype=np.int64), np.array([])
+        got = rows[rng.integers(0, len(rows), n)]
+        return col[got], self.adr[got] / self.adr[own]
+
+
+@dataclass
 class World:
     bars: dict[str, Array]
     cd: dict[int, B.Candles]
     ev: dict[tuple[int, str], list[B.Event]]
     px: dict[str, B.Prices]
-    twin_pool: dict[int, dict[int, Array]]  # tf -> day -> eligible candle indices
+    pools: dict[int, TwinPool]
     stats: dict[str, Any]
 
 
@@ -137,14 +185,7 @@ def build_world(first: int, last: int) -> World:
                 "breakouts": st.breakouts,
                 "pass_volume_body": sum(x.vol_ok and x.body_ok for x in e),
             }
-        clock = c.wall % 1440
-        ok = (clock >= 18 * 60) | (clock < B.LAST_ENTRY)
-        first_of_day = np.concatenate(([True], c.day[1:] != c.day[:-1]))
-        ok &= ~first_of_day
-        idx = np.flatnonzero(ok)
-        days = c.day[idx]
-        cut = np.flatnonzero(np.diff(days)) + 1
-        pools[tf] = {int(c.day[g[0]]): g for g in np.split(idx, cut) if len(g)}
+        pools[tf] = TwinPool.of(c)
     px = {s: B.Prices.scenario(bars, s) for s in SCENARIOS}
     return World(bars, cd, ev, px, pools, stats)
 
@@ -224,33 +265,31 @@ def run_variant(w: World, v: Variant) -> dict[str, list[B.Fill]]:
     return out
 
 
-def twins(w: World, v: Variant, fills: list[B.Fill], runs: int, seed: int) -> Array:
-    """Average net $ per trade (Equiti cautious) of each twin run."""
+def twins(
+    w: World, v: Variant, fills: list[B.Fill], runs: int, seed: int, scenario: str
+) -> Array:
+    """Average $ per trade of each twin run: same clock time on a random other day
+    of the same year, same direction, stop / target / trail in the same ADR units."""
     c = w.cd[v.tf]
     rng = np.random.default_rng(seed)
-    px = w.px["equiti"]
+    px = w.px[scenario]
     sums = np.zeros(runs)
     counts = np.zeros(runs)
     for f in fills:
-        k_entry = int(np.searchsorted(c.i0, f.entry_min, side="right") - 1)
-        pool = w.twin_pool[v.tf].get(int(c.day[k_entry]))
-        if pool is None or len(pool) == 0:
-            continue
-        mid_entry = float(c.o[k_entry])
-        target_dist = None
-        target_r = None
-        trail = None
-        if isinstance(v.exit, float):
-            target_r = v.exit
-        elif v.exit == "measured":
-            # same $ target distance as the real trade's plan
-            target_dist = _measured_dist(c, f, v, mid_entry)
-        else:
-            trail = _trail_dist(f, v)
-        picks = pool[rng.integers(0, len(pool), runs)]
-        for r, k in enumerate(picks):
+        k0 = int(np.searchsorted(c.i0, f.entry_min, side="right") - 1)
+        target_r = v.exit if isinstance(v.exit, float) else None
+        dist = _measured_dist(f, v) if v.exit == "measured" else None
+        trail = _trail_dist(f, v) if v.exit == "trail" else None
+        ks, scale = w.pools[v.tf].picks(c, k0, runs, rng)
+        for r, (k, x) in enumerate(zip(ks, scale, strict=True)):
             p = B.Plan(
-                int(k), f.direction, f.stop_dist, target_r, target_dist, trail, None
+                int(k),
+                f.direction,
+                f.stop_dist * x,
+                target_r,
+                None if dist is None else dist * x,
+                None if trail is None else trail * x,
+                None,
             )
             g = B.simulate(c, px, p, RISK)
             if g is not None:
@@ -262,7 +301,7 @@ def twins(w: World, v: Variant, fills: list[B.Fill], runs: int, seed: int) -> Ar
 _PLANS: dict[tuple[int, int], B.Plan] = {}
 
 
-def _measured_dist(c: B.Candles, f: B.Fill, v: Variant, mid_entry: float) -> float:
+def _measured_dist(f: B.Fill, v: Variant) -> float:
     p = _PLANS.get((v.tf, f.entry_min))
     return float(p.target_dist) if p and p.target_dist else f.stop_dist * 1.5
 
@@ -332,11 +371,18 @@ def evaluate(v: Variant, with_twins: bool, seed: int) -> dict[str, Any]:
         row[s] = summary(fills[s])
     eq = fills["equiti"]
     if with_twins and len(eq) >= MIN_TRADES_TWINS:
-        sims = twins(W, v, eq, RUNS, seed)
+        sims = twins(W, v, eq, RUNS, seed, "equiti")
         real = float(np.mean([f.pnl for f in eq]))
         row["twin_avg"] = round(float(sims.mean()), 3)
         row["twin_p95"] = round(float(np.quantile(sims, 0.95)), 3)
         row["beats"] = round(float(np.mean(sims < real)), 4)
+        if v in DEFAULTS or v.boxes == "plain" or not v.volume:
+            # fairness check: with no costs random trades should average about $0
+            clean = twins(W, v, eq, RUNS, seed, "none")
+            row["twin_avg_no_costs"] = round(float(clean.mean()), 3)
+            row["beats_no_costs"] = round(
+                float(np.mean(clean < np.mean([f.pnl for f in fills["none"]]))), 4
+            )
     _PLANS.clear()
     return row
 
@@ -498,7 +544,7 @@ def render_md(
         f"$3,000 account, ${RISK:.0f} risk per trade, one position at a time, at most 10 "
         "trades and -$60 a day, nothing overnight. Equiti cautious = recorded spread + "
         "$10/lot + $0.05 slippage per fill; 2x doubles all three; raw account = $0.15 "
-        "spread + $7/lot + $0.05. Twins: same day, random candle, same stop/target in $, "
+        "spread + $7/lot + $0.05. Twins (amendment 3): same clock time on a random other day of the same year, same direction, stop and target in the same ADR units, "
         f"{p['runs']} runs, priced at Equiti cautious. 2025-2026 not loaded."
         + (
             " Amendment 2: boxes may use earlier days' candles; trend EMA on 4x candles."
@@ -537,6 +583,17 @@ def render_md(
     ]
     for r in defaults + base:
         out.append(_row_md(r))
+    out += [
+        "",
+        "Fairness check, no costs: "
+        + "; ".join(
+            f"{r['variant']}: real {r['none']['per_trade']:+.2f}, random "
+            f"{r['twin_avg_no_costs']:+.2f} $/trade, beats {r['beats_no_costs']:.0%}"
+            for r in defaults + base
+            if "twin_avg_no_costs" in r
+        )
+        + ".",
+    ]
     out += ["", "## Best 25 by $/trade at Equiti cautious", "", HEAD]
     ranked = sorted(
         [r for r in rows if r["equiti"].get("trades", 0) >= 100],

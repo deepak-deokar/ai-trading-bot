@@ -158,3 +158,19 @@ except:
    trades (hourly boxes are rarer). Everything else in steps 1-3 is unchanged.
 
 Variants: 3 timeframes x 144 = 432, plus the plain-range and no-volume comparisons.
+
+## Amendment 3: the random twins were unfair (found after both runs, 2026-12-13)
+
+The twins entered at a random candle of the **same day**, in the breakout's
+direction. Many entered before the breakout, when nobody could know its direction,
+so they gained from a move that had already been used to pick it. Proof: with no costs
+random trades should average about $0, but averaged +$0.61 (standard error 0.11) for
+the 5-minute plain range. The same flaw was fixed in the support/resistance study
+(its amendment 1) and repeated here by mistake. Every "beats twins" figure in the
+first version of both reports is therefore wrong, biased against the strategy. Net
+results, which need no twins, are not affected.
+
+New twins: the same clock time on a random other day of the same year, same
+direction, stop / target / trail in the same ADR units, 200 runs. The no-cost average
+of the twins is now reported as a fairness check. Pass rules are unchanged; both runs
+are repeated in full. No other rule changes.
