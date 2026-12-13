@@ -142,9 +142,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -9.361,
-   "twin_p95": -8.978,
-   "beats": 0.59
+   "twin_avg": -9.46,
+   "twin_p95": -9.067,
+   "beats": 0.695
   },
   {
    "variant": "1m / entry A / stop box / exit 1.0R / trend",
@@ -248,9 +248,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -9.115,
-   "twin_p95": -8.605,
-   "beats": 0.13
+   "twin_avg": -9.495,
+   "twin_p95": -8.973,
+   "beats": 0.545
   },
   {
    "variant": "1m / entry A / stop box / exit 1.0R / false-exit",
@@ -354,9 +354,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -9.397,
-   "twin_p95": -9.064,
-   "beats": 0.62
+   "twin_avg": -9.477,
+   "twin_p95": -9.015,
+   "beats": 0.735
   },
   {
    "variant": "1m / entry A / stop box / exit 1.0R / false-exit / trend",
@@ -460,9 +460,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -9.098,
-   "twin_p95": -8.624,
-   "beats": 0.325
+   "twin_avg": -9.519,
+   "twin_p95": -9.029,
+   "beats": 0.78
   },
   {
    "variant": "1m / entry A / stop box / exit 1.5R",
@@ -566,9 +566,11 @@
      "16:45": 0
     }
    },
-   "twin_avg": -9.348,
-   "twin_p95": -8.876,
-   "beats": 0.5
+   "twin_avg": -9.433,
+   "twin_p95": -9.004,
+   "beats": 0.61,
+   "twin_avg_no_costs": 0.055,
+   "beats_no_costs": 0.645
   },
   {
    "variant": "1m / entry A / stop box / exit 1.5R / trend",
@@ -672,9 +674,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -9.064,
-   "twin_p95": -8.49,
-   "beats": 0.32
+   "twin_avg": -9.551,
+   "twin_p95": -8.933,
+   "beats": 0.78
   },
   {
    "variant": "1m / entry A / stop box / exit 1.5R / false-exit",
@@ -778,9 +780,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -9.36,
-   "twin_p95": -8.884,
-   "beats": 0.495
+   "twin_avg": -9.449,
+   "twin_p95": -8.987,
+   "beats": 0.59
   },
   {
    "variant": "1m / entry A / stop box / exit 1.5R / false-exit / trend",
@@ -884,9 +886,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -9.077,
-   "twin_p95": -8.412,
-   "beats": 0.525
+   "twin_avg": -9.531,
+   "twin_p95": -9.003,
+   "beats": 0.915
   },
   {
    "variant": "1m / entry A / stop box / exit 2.0R",
@@ -990,9 +992,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -9.33,
-   "twin_p95": -8.885,
-   "beats": 0.335
+   "twin_avg": -9.418,
+   "twin_p95": -8.909,
+   "beats": 0.445
   },
   {
    "variant": "1m / entry A / stop box / exit 2.0R / trend",
@@ -1096,9 +1098,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -9.016,
-   "twin_p95": -8.405,
-   "beats": 0.22
+   "twin_avg": -9.462,
+   "twin_p95": -8.863,
+   "beats": 0.66
   },
   {
    "variant": "1m / entry A / stop box / exit 2.0R / false-exit",
@@ -1202,9 +1204,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -9.335,
-   "twin_p95": -8.868,
-   "beats": 0.4
+   "twin_avg": -9.436,
+   "twin_p95": -8.959,
+   "beats": 0.55
   },
   {
    "variant": "1m / entry A / stop box / exit 2.0R / false-exit / trend",
@@ -1308,9 +1310,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -9.012,
-   "twin_p95": -8.397,
-   "beats": 0.4
+   "twin_avg": -9.47,
+   "twin_p95": -8.847,
+   "beats": 0.85
   },
   {
    "variant": "1m / entry A / stop box / exit 3.0R",
@@ -1414,9 +1416,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -9.304,
-   "twin_p95": -8.83,
-   "beats": 0.23
+   "twin_avg": -9.373,
+   "twin_p95": -8.905,
+   "beats": 0.335
   },
   {
    "variant": "1m / entry A / stop box / exit 3.0R / trend",
@@ -1520,9 +1522,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -8.978,
-   "twin_p95": -8.313,
-   "beats": 0.165
+   "twin_avg": -9.431,
+   "twin_p95": -8.839,
+   "beats": 0.575
   },
   {
    "variant": "1m / entry A / stop box / exit 3.0R / false-exit",
@@ -1626,9 +1628,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -9.348,
-   "twin_p95": -8.895,
-   "beats": 0.185
+   "twin_avg": -9.412,
+   "twin_p95": -8.924,
+   "beats": 0.285
   },
   {
    "variant": "1m / entry A / stop box / exit 3.0R / false-exit / trend",
@@ -1732,9 +1734,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -9.002,
-   "twin_p95": -8.338,
-   "beats": 0.23
+   "twin_avg": -9.465,
+   "twin_p95": -8.83,
+   "beats": 0.71
   },
   {
    "variant": "1m / entry A / stop box / exit measured",
@@ -1838,9 +1840,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -9.708,
-   "twin_p95": -9.34,
-   "beats": 0.35
+   "twin_avg": -9.853,
+   "twin_p95": -9.518,
+   "beats": 0.64
   },
   {
    "variant": "1m / entry A / stop box / exit measured / trend",
@@ -1944,9 +1946,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -9.552,
-   "twin_p95": -9.095,
-   "beats": 0.095
+   "twin_avg": -9.91,
+   "twin_p95": -9.434,
+   "beats": 0.52
   },
   {
    "variant": "1m / entry A / stop box / exit measured / false-exit",
@@ -2050,9 +2052,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -9.744,
-   "twin_p95": -9.388,
-   "beats": 0.455
+   "twin_avg": -9.879,
+   "twin_p95": -9.535,
+   "beats": 0.685
   },
   {
    "variant": "1m / entry A / stop box / exit measured / false-exit / trend",
@@ -2156,9 +2158,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -9.602,
-   "twin_p95": -9.103,
-   "beats": 0.24
+   "twin_avg": -9.902,
+   "twin_p95": -9.433,
+   "beats": 0.62
   },
   {
    "variant": "1m / entry A / stop box / exit trail",
@@ -2262,9 +2264,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -9.359,
-   "twin_p95": -9.162,
-   "beats": 0.965
+   "twin_avg": -9.323,
+   "twin_p95": -9.064,
+   "beats": 0.885
   },
   {
    "variant": "1m / entry A / stop box / exit trail / trend",
@@ -2368,9 +2370,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -9.306,
-   "twin_p95": -9.042,
-   "beats": 0.95
+   "twin_avg": -9.376,
+   "twin_p95": -9.066,
+   "beats": 0.97
   },
   {
    "variant": "1m / entry A / stop box / exit trail / false-exit",
@@ -2474,9 +2476,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -9.358,
-   "twin_p95": -9.14,
-   "beats": 0.94
+   "twin_avg": -9.328,
+   "twin_p95": -9.073,
+   "beats": 0.885
   },
   {
    "variant": "1m / entry A / stop box / exit trail / false-exit / trend",
@@ -2580,9 +2582,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -9.318,
-   "twin_p95": -9.047,
-   "beats": 0.895
+   "twin_avg": -9.373,
+   "twin_p95": -9.098,
+   "beats": 0.95
   },
   {
    "variant": "1m / entry A / stop mid / exit 1.0R",
@@ -2686,9 +2688,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -14.406,
-   "twin_p95": -13.965,
-   "beats": 0.22
+   "twin_avg": -14.48,
+   "twin_p95": -14.059,
+   "beats": 0.315
   },
   {
    "variant": "1m / entry A / stop mid / exit 1.0R / trend",
@@ -2792,9 +2794,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -14.203,
-   "twin_p95": -13.694,
-   "beats": 0.02
+   "twin_avg": -14.472,
+   "twin_p95": -13.894,
+   "beats": 0.075
   },
   {
    "variant": "1m / entry A / stop mid / exit 1.0R / false-exit",
@@ -2898,9 +2900,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -14.359,
-   "twin_p95": -13.972,
-   "beats": 0.19
+   "twin_avg": -14.434,
+   "twin_p95": -14.029,
+   "beats": 0.315
   },
   {
    "variant": "1m / entry A / stop mid / exit 1.0R / false-exit / trend",
@@ -3004,9 +3006,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -14.196,
-   "twin_p95": -13.615,
-   "beats": 0.015
+   "twin_avg": -14.529,
+   "twin_p95": -13.877,
+   "beats": 0.085
   },
   {
    "variant": "1m / entry A / stop mid / exit 1.5R",
@@ -3110,9 +3112,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -14.377,
-   "twin_p95": -13.914,
-   "beats": 0.395
+   "twin_avg": -14.419,
+   "twin_p95": -13.876,
+   "beats": 0.49
   },
   {
    "variant": "1m / entry A / stop mid / exit 1.5R / trend",
@@ -3216,9 +3218,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -14.109,
-   "twin_p95": -13.462,
-   "beats": 0.055
+   "twin_avg": -14.468,
+   "twin_p95": -13.756,
+   "beats": 0.36
   },
   {
    "variant": "1m / entry A / stop mid / exit 1.5R / false-exit",
@@ -3322,9 +3324,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -14.345,
-   "twin_p95": -13.875,
-   "beats": 0.32
+   "twin_avg": -14.394,
+   "twin_p95": -13.941,
+   "beats": 0.455
   },
   {
    "variant": "1m / entry A / stop mid / exit 1.5R / false-exit / trend",
@@ -3428,9 +3430,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -14.09,
-   "twin_p95": -13.471,
-   "beats": 0.055
+   "twin_avg": -14.478,
+   "twin_p95": -13.838,
+   "beats": 0.35
   },
   {
    "variant": "1m / entry A / stop mid / exit 2.0R",
@@ -3534,9 +3536,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -14.335,
-   "twin_p95": -13.855,
-   "beats": 0.53
+   "twin_avg": -14.383,
+   "twin_p95": -13.811,
+   "beats": 0.62
   },
   {
    "variant": "1m / entry A / stop mid / exit 2.0R / trend",
@@ -3640,9 +3642,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -14.062,
-   "twin_p95": -13.422,
-   "beats": 0.255
+   "twin_avg": -14.416,
+   "twin_p95": -13.73,
+   "beats": 0.565
   },
   {
    "variant": "1m / entry A / stop mid / exit 2.0R / false-exit",
@@ -3746,9 +3748,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -14.331,
-   "twin_p95": -13.846,
-   "beats": 0.41
+   "twin_avg": -14.374,
+   "twin_p95": -13.867,
+   "beats": 0.505
   },
   {
    "variant": "1m / entry A / stop mid / exit 2.0R / false-exit / trend",
@@ -3852,9 +3854,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -14.062,
-   "twin_p95": -13.286,
-   "beats": 0.19
+   "twin_avg": -14.429,
+   "twin_p95": -13.726,
+   "beats": 0.45
   },
   {
    "variant": "1m / entry A / stop mid / exit 3.0R",
@@ -3958,9 +3960,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -14.332,
-   "twin_p95": -13.746,
-   "beats": 0.225
+   "twin_avg": -14.398,
+   "twin_p95": -13.842,
+   "beats": 0.315
   },
   {
    "variant": "1m / entry A / stop mid / exit 3.0R / trend",
@@ -4064,9 +4066,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -13.991,
-   "twin_p95": -13.187,
-   "beats": 0.13
+   "twin_avg": -14.398,
+   "twin_p95": -13.632,
+   "beats": 0.415
   },
   {
    "variant": "1m / entry A / stop mid / exit 3.0R / false-exit",
@@ -4170,9 +4172,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -14.347,
-   "twin_p95": -13.736,
-   "beats": 0.155
+   "twin_avg": -14.355,
+   "twin_p95": -13.778,
+   "beats": 0.17
   },
   {
    "variant": "1m / entry A / stop mid / exit 3.0R / false-exit / trend",
@@ -4276,9 +4278,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -13.994,
-   "twin_p95": -13.274,
-   "beats": 0.09
+   "twin_avg": -14.386,
+   "twin_p95": -13.634,
+   "beats": 0.34
   },
   {
    "variant": "1m / entry A / stop mid / exit measured",
@@ -4382,8 +4384,8 @@
      "16:45": 0
     }
    },
-   "twin_avg": -15.081,
-   "twin_p95": -14.68,
+   "twin_avg": -15.084,
+   "twin_p95": -14.596,
    "beats": 0.325
   },
   {
@@ -4488,9 +4490,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -14.972,
-   "twin_p95": -14.379,
-   "beats": 0.15
+   "twin_avg": -15.144,
+   "twin_p95": -14.557,
+   "beats": 0.275
   },
   {
    "variant": "1m / entry A / stop mid / exit measured / false-exit",
@@ -4594,9 +4596,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -15.075,
-   "twin_p95": -14.68,
-   "beats": 0.21
+   "twin_avg": -15.076,
+   "twin_p95": -14.626,
+   "beats": 0.22
   },
   {
    "variant": "1m / entry A / stop mid / exit measured / false-exit / trend",
@@ -4700,9 +4702,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -14.922,
-   "twin_p95": -14.39,
-   "beats": 0.06
+   "twin_avg": -15.182,
+   "twin_p95": -14.584,
+   "beats": 0.18
   },
   {
    "variant": "1m / entry A / stop mid / exit trail",
@@ -4806,9 +4808,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -14.3,
-   "twin_p95": -14.041,
-   "beats": 0.84
+   "twin_avg": -14.227,
+   "twin_p95": -13.91,
+   "beats": 0.71
   },
   {
    "variant": "1m / entry A / stop mid / exit trail / trend",
@@ -4912,9 +4914,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -14.273,
-   "twin_p95": -13.823,
-   "beats": 0.85
+   "twin_avg": -14.285,
+   "twin_p95": -13.881,
+   "beats": 0.84
   },
   {
    "variant": "1m / entry A / stop mid / exit trail / false-exit",
@@ -5018,9 +5020,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -14.315,
-   "twin_p95": -14.042,
-   "beats": 0.745
+   "twin_avg": -14.257,
+   "twin_p95": -13.936,
+   "beats": 0.65
   },
   {
    "variant": "1m / entry A / stop mid / exit trail / false-exit / trend",
@@ -5124,9 +5126,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -14.268,
-   "twin_p95": -13.874,
-   "beats": 0.715
+   "twin_avg": -14.287,
+   "twin_p95": -13.85,
+   "beats": 0.675
   },
   {
    "variant": "1m / entry A / stop atr / exit 1.0R",
@@ -5230,9 +5232,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -21.994,
-   "twin_p95": -21.559,
-   "beats": 0.235
+   "twin_avg": -21.901,
+   "twin_p95": -21.47,
+   "beats": 0.155
   },
   {
    "variant": "1m / entry A / stop atr / exit 1.0R / trend",
@@ -5336,9 +5338,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -21.83,
-   "twin_p95": -21.284,
-   "beats": 0.055
+   "twin_avg": -21.926,
+   "twin_p95": -21.392,
+   "beats": 0.085
   },
   {
    "variant": "1m / entry A / stop atr / exit 1.0R / false-exit",
@@ -5442,9 +5444,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -21.999,
-   "twin_p95": -21.625,
-   "beats": 0.185
+   "twin_avg": -21.922,
+   "twin_p95": -21.463,
+   "beats": 0.125
   },
   {
    "variant": "1m / entry A / stop atr / exit 1.0R / false-exit / trend",
@@ -5548,9 +5550,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -21.819,
-   "twin_p95": -21.195,
-   "beats": 0.035
+   "twin_avg": -21.91,
+   "twin_p95": -21.262,
+   "beats": 0.055
   },
   {
    "variant": "1m / entry A / stop atr / exit 1.5R",
@@ -5654,9 +5656,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -21.901,
-   "twin_p95": -21.411,
-   "beats": 0.185
+   "twin_avg": -21.836,
+   "twin_p95": -21.378,
+   "beats": 0.155
   },
   {
    "variant": "1m / entry A / stop atr / exit 1.5R / trend",
@@ -5760,9 +5762,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -21.711,
-   "twin_p95": -21.154,
-   "beats": 0.07
+   "twin_avg": -21.817,
+   "twin_p95": -21.239,
+   "beats": 0.135
   },
   {
    "variant": "1m / entry A / stop atr / exit 1.5R / false-exit",
@@ -5866,9 +5868,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -21.894,
-   "twin_p95": -21.483,
-   "beats": 0.165
+   "twin_avg": -21.798,
+   "twin_p95": -21.291,
+   "beats": 0.115
   },
   {
    "variant": "1m / entry A / stop atr / exit 1.5R / false-exit / trend",
@@ -5972,9 +5974,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -21.628,
-   "twin_p95": -21.025,
-   "beats": 0.02
+   "twin_avg": -21.794,
+   "twin_p95": -21.213,
+   "beats": 0.05
   },
   {
    "variant": "1m / entry A / stop atr / exit 2.0R",
@@ -6078,9 +6080,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -21.863,
-   "twin_p95": -21.334,
-   "beats": 0.08
+   "twin_avg": -21.793,
+   "twin_p95": -21.157,
+   "beats": 0.045
   },
   {
    "variant": "1m / entry A / stop atr / exit 2.0R / trend",
@@ -6184,9 +6186,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -21.607,
-   "twin_p95": -20.907,
-   "beats": 0.015
+   "twin_avg": -21.767,
+   "twin_p95": -21.045,
+   "beats": 0.07
   },
   {
    "variant": "1m / entry A / stop atr / exit 2.0R / false-exit",
@@ -6290,9 +6292,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -21.875,
-   "twin_p95": -21.412,
-   "beats": 0.015
+   "twin_avg": -21.78,
+   "twin_p95": -21.218,
+   "beats": 0.025
   },
   {
    "variant": "1m / entry A / stop atr / exit 2.0R / false-exit / trend",
@@ -6396,9 +6398,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -21.598,
-   "twin_p95": -20.937,
-   "beats": 0.0
+   "twin_avg": -21.801,
+   "twin_p95": -21.002,
+   "beats": 0.045
   },
   {
    "variant": "1m / entry A / stop atr / exit 3.0R",
@@ -6502,9 +6504,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -21.85,
-   "twin_p95": -21.281,
-   "beats": 0.17
+   "twin_avg": -21.739,
+   "twin_p95": -21.149,
+   "beats": 0.085
   },
   {
    "variant": "1m / entry A / stop atr / exit 3.0R / trend",
@@ -6608,9 +6610,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -21.503,
-   "twin_p95": -20.799,
-   "beats": 0.025
+   "twin_avg": -21.717,
+   "twin_p95": -20.808,
+   "beats": 0.105
   },
   {
    "variant": "1m / entry A / stop atr / exit 3.0R / false-exit",
@@ -6714,9 +6716,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -21.813,
-   "twin_p95": -21.267,
-   "beats": 0.105
+   "twin_avg": -21.758,
+   "twin_p95": -21.171,
+   "beats": 0.07
   },
   {
    "variant": "1m / entry A / stop atr / exit 3.0R / false-exit / trend",
@@ -6820,9 +6822,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -21.512,
-   "twin_p95": -20.738,
-   "beats": 0.005
+   "twin_avg": -21.727,
+   "twin_p95": -20.925,
+   "beats": 0.05
   },
   {
    "variant": "1m / entry A / stop atr / exit measured",
@@ -6926,9 +6928,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -21.63,
-   "twin_p95": -21.239,
-   "beats": 0.255
+   "twin_avg": -21.573,
+   "twin_p95": -21.103,
+   "beats": 0.24
   },
   {
    "variant": "1m / entry A / stop atr / exit measured / trend",
@@ -7032,9 +7034,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -21.453,
-   "twin_p95": -20.825,
-   "beats": 0.09
+   "twin_avg": -21.568,
+   "twin_p95": -20.898,
+   "beats": 0.185
   },
   {
    "variant": "1m / entry A / stop atr / exit measured / false-exit",
@@ -7138,9 +7140,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -21.595,
-   "twin_p95": -21.21,
-   "beats": 0.17
+   "twin_avg": -21.597,
+   "twin_p95": -21.112,
+   "beats": 0.195
   },
   {
    "variant": "1m / entry A / stop atr / exit measured / false-exit / trend",
@@ -7244,9 +7246,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -21.442,
-   "twin_p95": -20.908,
-   "beats": 0.025
+   "twin_avg": -21.589,
+   "twin_p95": -20.996,
+   "beats": 0.095
   },
   {
    "variant": "1m / entry A / stop atr / exit trail",
@@ -7350,9 +7352,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -21.648,
-   "twin_p95": -21.204,
-   "beats": 0.815
+   "twin_avg": -21.523,
+   "twin_p95": -21.089,
+   "beats": 0.71
   },
   {
    "variant": "1m / entry A / stop atr / exit trail / trend",
@@ -7456,9 +7458,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -21.555,
-   "twin_p95": -21.009,
-   "beats": 0.795
+   "twin_avg": -21.552,
+   "twin_p95": -20.935,
+   "beats": 0.75
   },
   {
    "variant": "1m / entry A / stop atr / exit trail / false-exit",
@@ -7562,9 +7564,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -21.639,
-   "twin_p95": -21.266,
-   "beats": 0.71
+   "twin_avg": -21.538,
+   "twin_p95": -21.073,
+   "beats": 0.585
   },
   {
    "variant": "1m / entry A / stop atr / exit trail / false-exit / trend",
@@ -7668,9 +7670,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -21.536,
-   "twin_p95": -21.002,
-   "beats": 0.65
+   "twin_avg": -21.543,
+   "twin_p95": -20.973,
+   "beats": 0.625
   },
   {
    "variant": "1m / entry B / stop box / exit 1.0R",
@@ -7774,9 +7776,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -9.434,
-   "twin_p95": -8.659,
-   "beats": 0.805
+   "twin_avg": -9.368,
+   "twin_p95": -8.599,
+   "beats": 0.745
   },
   {
    "variant": "1m / entry B / stop box / exit 1.0R / trend",
@@ -7983,9 +7985,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -9.422,
-   "twin_p95": -8.717,
-   "beats": 0.565
+   "twin_avg": -9.406,
+   "twin_p95": -8.607,
+   "beats": 0.575
   },
   {
    "variant": "1m / entry B / stop box / exit 1.0R / false-exit / trend",
@@ -8192,9 +8194,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -9.352,
-   "twin_p95": -8.422,
-   "beats": 0.875
+   "twin_avg": -9.287,
+   "twin_p95": -8.454,
+   "beats": 0.87
   },
   {
    "variant": "1m / entry B / stop box / exit 1.5R / trend",
@@ -8401,9 +8403,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -9.371,
-   "twin_p95": -8.475,
-   "beats": 0.735
+   "twin_avg": -9.284,
+   "twin_p95": -8.366,
+   "beats": 0.665
   },
   {
    "variant": "1m / entry B / stop box / exit 1.5R / false-exit / trend",
@@ -8610,9 +8612,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -9.432,
-   "twin_p95": -8.498,
-   "beats": 0.93
+   "twin_avg": -9.361,
+   "twin_p95": -8.391,
+   "beats": 0.9
   },
   {
    "variant": "1m / entry B / stop box / exit 2.0R / trend",
@@ -8819,9 +8821,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -9.384,
-   "twin_p95": -8.582,
-   "beats": 0.7
+   "twin_avg": -9.351,
+   "twin_p95": -8.489,
+   "beats": 0.68
   },
   {
    "variant": "1m / entry B / stop box / exit 2.0R / false-exit / trend",
@@ -9028,9 +9030,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -9.333,
-   "twin_p95": -8.394,
-   "beats": 0.865
+   "twin_avg": -9.398,
+   "twin_p95": -8.43,
+   "beats": 0.925
   },
   {
    "variant": "1m / entry B / stop box / exit 3.0R / trend",
@@ -9237,9 +9239,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -9.391,
-   "twin_p95": -8.237,
-   "beats": 0.74
+   "twin_avg": -9.342,
+   "twin_p95": -8.412,
+   "beats": 0.75
   },
   {
    "variant": "1m / entry B / stop box / exit 3.0R / false-exit / trend",
@@ -9446,9 +9448,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -9.601,
-   "twin_p95": -8.899,
-   "beats": 0.6
+   "twin_avg": -9.575,
+   "twin_p95": -8.816,
+   "beats": 0.565
   },
   {
    "variant": "1m / entry B / stop box / exit measured / trend",
@@ -9655,9 +9657,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -9.613,
-   "twin_p95": -9.018,
-   "beats": 0.4
+   "twin_avg": -9.608,
+   "twin_p95": -9.01,
+   "beats": 0.345
   },
   {
    "variant": "1m / entry B / stop box / exit measured / false-exit / trend",
@@ -9864,9 +9866,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -9.412,
-   "twin_p95": -8.958,
-   "beats": 0.24
+   "twin_avg": -9.263,
+   "twin_p95": -8.836,
+   "beats": 0.1
   },
   {
    "variant": "1m / entry B / stop box / exit trail / trend",
@@ -10073,9 +10075,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -9.388,
-   "twin_p95": -8.942,
-   "beats": 0.255
+   "twin_avg": -9.261,
+   "twin_p95": -8.799,
+   "beats": 0.135
   },
   {
    "variant": "1m / entry B / stop box / exit trail / false-exit / trend",
@@ -10282,9 +10284,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -14.732,
-   "twin_p95": -13.954,
-   "beats": 0.44
+   "twin_avg": -14.497,
+   "twin_p95": -13.682,
+   "beats": 0.265
   },
   {
    "variant": "1m / entry B / stop mid / exit 1.0R / trend",
@@ -10491,9 +10493,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -14.75,
-   "twin_p95": -13.864,
-   "beats": 0.485
+   "twin_avg": -14.566,
+   "twin_p95": -13.573,
+   "beats": 0.34
   },
   {
    "variant": "1m / entry B / stop mid / exit 1.0R / false-exit / trend",
@@ -10700,9 +10702,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -14.609,
-   "twin_p95": -13.712,
-   "beats": 0.56
+   "twin_avg": -14.515,
+   "twin_p95": -13.443,
+   "beats": 0.545
   },
   {
    "variant": "1m / entry B / stop mid / exit 1.5R / trend",
@@ -10909,9 +10911,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -14.703,
-   "twin_p95": -13.736,
-   "beats": 0.655
+   "twin_avg": -14.472,
+   "twin_p95": -13.339,
+   "beats": 0.435
   },
   {
    "variant": "1m / entry B / stop mid / exit 1.5R / false-exit / trend",
@@ -11118,9 +11120,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -14.689,
-   "twin_p95": -13.716,
-   "beats": 0.785
+   "twin_avg": -14.449,
+   "twin_p95": -13.35,
+   "beats": 0.66
   },
   {
    "variant": "1m / entry B / stop mid / exit 2.0R / trend",
@@ -11327,9 +11329,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -14.693,
-   "twin_p95": -13.552,
-   "beats": 0.705
+   "twin_avg": -14.348,
+   "twin_p95": -13.355,
+   "beats": 0.51
   },
   {
    "variant": "1m / entry B / stop mid / exit 2.0R / false-exit / trend",
@@ -11536,9 +11538,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -14.628,
-   "twin_p95": -13.51,
-   "beats": 0.715
+   "twin_avg": -14.463,
+   "twin_p95": -13.277,
+   "beats": 0.625
   },
   {
    "variant": "1m / entry B / stop mid / exit 3.0R / trend",
@@ -11745,9 +11747,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -14.629,
-   "twin_p95": -13.556,
-   "beats": 0.69
+   "twin_avg": -14.41,
+   "twin_p95": -13.312,
+   "beats": 0.51
   },
   {
    "variant": "1m / entry B / stop mid / exit 3.0R / false-exit / trend",
@@ -11954,9 +11956,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -15.008,
-   "twin_p95": -14.096,
-   "beats": 0.44
+   "twin_avg": -14.808,
+   "twin_p95": -13.865,
+   "beats": 0.315
   },
   {
    "variant": "1m / entry B / stop mid / exit measured / trend",
@@ -12163,9 +12165,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -15.028,
-   "twin_p95": -14.215,
-   "beats": 0.515
+   "twin_avg": -14.829,
+   "twin_p95": -13.886,
+   "beats": 0.335
   },
   {
    "variant": "1m / entry B / stop mid / exit measured / false-exit / trend",
@@ -12372,9 +12374,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -14.663,
-   "twin_p95": -14.088,
-   "beats": 0.11
+   "twin_avg": -14.348,
+   "twin_p95": -13.729,
+   "beats": 0.025
   },
   {
    "variant": "1m / entry B / stop mid / exit trail / trend",
@@ -12581,9 +12583,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -14.639,
-   "twin_p95": -14.118,
-   "beats": 0.085
+   "twin_avg": -14.301,
+   "twin_p95": -13.572,
+   "beats": 0.005
   },
   {
    "variant": "1m / entry B / stop mid / exit trail / false-exit / trend",
@@ -12790,9 +12792,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -21.271,
-   "twin_p95": -20.483,
-   "beats": 0.165
+   "twin_avg": -21.032,
+   "twin_p95": -20.034,
+   "beats": 0.085
   },
   {
    "variant": "1m / entry B / stop atr / exit 1.0R / trend",
@@ -12999,9 +13001,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -21.239,
-   "twin_p95": -20.404,
-   "beats": 0.285
+   "twin_avg": -21.069,
+   "twin_p95": -20.107,
+   "beats": 0.195
   },
   {
    "variant": "1m / entry B / stop atr / exit 1.0R / false-exit / trend",
@@ -13208,9 +13210,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -21.267,
-   "twin_p95": -20.278,
-   "beats": 0.385
+   "twin_avg": -20.867,
+   "twin_p95": -19.804,
+   "beats": 0.21
   },
   {
    "variant": "1m / entry B / stop atr / exit 1.5R / trend",
@@ -13417,9 +13419,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -21.196,
-   "twin_p95": -20.168,
-   "beats": 0.49
+   "twin_avg": -20.949,
+   "twin_p95": -19.925,
+   "beats": 0.31
   },
   {
    "variant": "1m / entry B / stop atr / exit 1.5R / false-exit / trend",
@@ -13626,9 +13628,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -21.155,
-   "twin_p95": -20.017,
-   "beats": 0.34
+   "twin_avg": -20.882,
+   "twin_p95": -19.706,
+   "beats": 0.25
   },
   {
    "variant": "1m / entry B / stop atr / exit 2.0R / trend",
@@ -13835,9 +13837,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -21.19,
-   "twin_p95": -20.133,
-   "beats": 0.46
+   "twin_avg": -20.905,
+   "twin_p95": -19.857,
+   "beats": 0.335
   },
   {
    "variant": "1m / entry B / stop atr / exit 2.0R / false-exit / trend",
@@ -14044,9 +14046,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -21.136,
-   "twin_p95": -20.09,
-   "beats": 0.625
+   "twin_avg": -20.853,
+   "twin_p95": -19.706,
+   "beats": 0.53
   },
   {
    "variant": "1m / entry B / stop atr / exit 3.0R / trend",
@@ -14253,9 +14255,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -21.165,
-   "twin_p95": -19.982,
-   "beats": 0.755
+   "twin_avg": -20.862,
+   "twin_p95": -19.712,
+   "beats": 0.57
   },
   {
    "variant": "1m / entry B / stop atr / exit 3.0R / false-exit / trend",
@@ -14462,9 +14464,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -21.263,
-   "twin_p95": -20.282,
-   "beats": 0.315
+   "twin_avg": -20.963,
+   "twin_p95": -19.945,
+   "beats": 0.195
   },
   {
    "variant": "1m / entry B / stop atr / exit measured / trend",
@@ -14671,9 +14673,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -21.233,
-   "twin_p95": -20.291,
-   "beats": 0.415
+   "twin_avg": -20.966,
+   "twin_p95": -20.016,
+   "beats": 0.28
   },
   {
    "variant": "1m / entry B / stop atr / exit measured / false-exit / trend",
@@ -14880,9 +14882,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -20.926,
-   "twin_p95": -20.164,
-   "beats": 0.09
+   "twin_avg": -20.686,
+   "twin_p95": -19.891,
+   "beats": 0.06
   },
   {
    "variant": "1m / entry B / stop atr / exit trail / trend",
@@ -15089,9 +15091,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -21.009,
-   "twin_p95": -20.315,
-   "beats": 0.145
+   "twin_avg": -20.688,
+   "twin_p95": -19.896,
+   "beats": 0.05
   },
   {
    "variant": "1m / entry B / stop atr / exit trail / false-exit / trend",
@@ -15298,9 +15300,9 @@
      "16:45": 6
     }
    },
-   "twin_avg": -4.196,
-   "twin_p95": -3.556,
-   "beats": 0.535
+   "twin_avg": -4.772,
+   "twin_p95": -4.16,
+   "beats": 0.94
   },
   {
    "variant": "3m / entry A / stop box / exit 1.0R / trend",
@@ -15404,9 +15406,9 @@
      "16:45": 2
     }
    },
-   "twin_avg": -3.738,
-   "twin_p95": -2.969,
-   "beats": 0.385
+   "twin_avg": -4.751,
+   "twin_p95": -3.929,
+   "beats": 0.97
   },
   {
    "variant": "3m / entry A / stop box / exit 1.0R / false-exit",
@@ -15510,9 +15512,9 @@
      "16:45": 3
     }
    },
-   "twin_avg": -4.185,
-   "twin_p95": -3.633,
-   "beats": 0.325
+   "twin_avg": -4.765,
+   "twin_p95": -4.094,
+   "beats": 0.845
   },
   {
    "variant": "3m / entry A / stop box / exit 1.0R / false-exit / trend",
@@ -15616,9 +15618,9 @@
      "16:45": 1
     }
    },
-   "twin_avg": -3.648,
-   "twin_p95": -2.888,
-   "beats": 0.29
+   "twin_avg": -4.76,
+   "twin_p95": -3.893,
+   "beats": 0.93
   },
   {
    "variant": "3m / entry A / stop box / exit 1.5R",
@@ -15722,9 +15724,11 @@
      "16:45": 6
     }
    },
-   "twin_avg": -4.162,
-   "twin_p95": -3.523,
-   "beats": 0.66
+   "twin_avg": -4.753,
+   "twin_p95": -4.017,
+   "beats": 0.955,
+   "twin_avg_no_costs": -0.032,
+   "beats_no_costs": 0.98
   },
   {
    "variant": "3m / entry A / stop box / exit 1.5R / trend",
@@ -15828,9 +15832,9 @@
      "16:45": 2
     }
    },
-   "twin_avg": -3.609,
-   "twin_p95": -2.756,
-   "beats": 0.73
+   "twin_avg": -4.73,
+   "twin_p95": -3.844,
+   "beats": 1.0
   },
   {
    "variant": "3m / entry A / stop box / exit 1.5R / false-exit",
@@ -15934,9 +15938,9 @@
      "16:45": 3
     }
    },
-   "twin_avg": -4.093,
-   "twin_p95": -3.506,
-   "beats": 0.555
+   "twin_avg": -4.635,
+   "twin_p95": -4.01,
+   "beats": 0.935
   },
   {
    "variant": "3m / entry A / stop box / exit 1.5R / false-exit / trend",
@@ -16040,9 +16044,9 @@
      "16:45": 1
     }
    },
-   "twin_avg": -3.626,
-   "twin_p95": -2.891,
-   "beats": 0.68
+   "twin_avg": -4.646,
+   "twin_p95": -3.805,
+   "beats": 1.0
   },
   {
    "variant": "3m / entry A / stop box / exit 2.0R",
@@ -16146,9 +16150,9 @@
      "16:45": 6
     }
    },
-   "twin_avg": -4.079,
-   "twin_p95": -3.375,
-   "beats": 0.625
+   "twin_avg": -4.645,
+   "twin_p95": -3.937,
+   "beats": 0.95
   },
   {
    "variant": "3m / entry A / stop box / exit 2.0R / trend",
@@ -16252,9 +16256,9 @@
      "16:45": 2
     }
    },
-   "twin_avg": -3.501,
-   "twin_p95": -2.624,
-   "beats": 0.57
+   "twin_avg": -4.595,
+   "twin_p95": -3.784,
+   "beats": 0.995
   },
   {
    "variant": "3m / entry A / stop box / exit 2.0R / false-exit",
@@ -16358,9 +16362,9 @@
      "16:45": 3
     }
    },
-   "twin_avg": -4.113,
-   "twin_p95": -3.491,
-   "beats": 0.495
+   "twin_avg": -4.628,
+   "twin_p95": -3.903,
+   "beats": 0.87
   },
   {
    "variant": "3m / entry A / stop box / exit 2.0R / false-exit / trend",
@@ -16464,9 +16468,9 @@
      "16:45": 1
     }
    },
-   "twin_avg": -3.49,
-   "twin_p95": -2.769,
-   "beats": 0.535
+   "twin_avg": -4.573,
+   "twin_p95": -3.668,
+   "beats": 0.965
   },
   {
    "variant": "3m / entry A / stop box / exit 3.0R",
@@ -16570,9 +16574,9 @@
      "16:45": 6
     }
    },
-   "twin_avg": -4.056,
-   "twin_p95": -3.454,
-   "beats": 0.88
+   "twin_avg": -4.616,
+   "twin_p95": -3.738,
+   "beats": 0.98
   },
   {
    "variant": "3m / entry A / stop box / exit 3.0R / trend",
@@ -16676,9 +16680,9 @@
      "16:45": 2
     }
    },
-   "twin_avg": -3.477,
-   "twin_p95": -2.565,
-   "beats": 0.77
+   "twin_avg": -4.609,
+   "twin_p95": -3.599,
+   "beats": 0.99
   },
   {
    "variant": "3m / entry A / stop box / exit 3.0R / false-exit",
@@ -16782,9 +16786,9 @@
      "16:45": 3
     }
    },
-   "twin_avg": -4.045,
-   "twin_p95": -3.355,
-   "beats": 0.73
+   "twin_avg": -4.697,
+   "twin_p95": -3.995,
+   "beats": 0.985
   },
   {
    "variant": "3m / entry A / stop box / exit 3.0R / false-exit / trend",
@@ -16888,9 +16892,9 @@
      "16:45": 1
     }
    },
-   "twin_avg": -3.49,
-   "twin_p95": -2.55,
-   "beats": 0.765
+   "twin_avg": -4.621,
+   "twin_p95": -3.588,
+   "beats": 0.98
   },
   {
    "variant": "3m / entry A / stop box / exit measured",
@@ -16994,9 +16998,9 @@
      "16:45": 5
     }
    },
-   "twin_avg": -4.437,
-   "twin_p95": -3.928,
-   "beats": 0.365
+   "twin_avg": -4.957,
+   "twin_p95": -4.388,
+   "beats": 0.845
   },
   {
    "variant": "3m / entry A / stop box / exit measured / trend",
@@ -17100,9 +17104,9 @@
      "16:45": 1
     }
    },
-   "twin_avg": -4.151,
-   "twin_p95": -3.467,
-   "beats": 0.055
+   "twin_avg": -5.034,
+   "twin_p95": -4.254,
+   "beats": 0.74
   },
   {
    "variant": "3m / entry A / stop box / exit measured / false-exit",
@@ -17206,9 +17210,9 @@
      "16:45": 2
     }
    },
-   "twin_avg": -4.469,
-   "twin_p95": -3.905,
-   "beats": 0.195
+   "twin_avg": -4.938,
+   "twin_p95": -4.375,
+   "beats": 0.655
   },
   {
    "variant": "3m / entry A / stop box / exit measured / false-exit / trend",
@@ -17312,9 +17316,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -4.065,
-   "twin_p95": -3.485,
-   "beats": 0.06
+   "twin_avg": -5.021,
+   "twin_p95": -4.345,
+   "beats": 0.785
   },
   {
    "variant": "3m / entry A / stop box / exit trail",
@@ -17418,9 +17422,9 @@
      "16:45": 1
     }
    },
-   "twin_avg": -4.522,
-   "twin_p95": -4.165,
-   "beats": 0.86
+   "twin_avg": -4.576,
+   "twin_p95": -4.262,
+   "beats": 0.92
   },
   {
    "variant": "3m / entry A / stop box / exit trail / trend",
@@ -17524,9 +17528,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -4.36,
-   "twin_p95": -3.879,
-   "beats": 0.94
+   "twin_avg": -4.601,
+   "twin_p95": -4.17,
+   "beats": 1.0
   },
   {
    "variant": "3m / entry A / stop box / exit trail / false-exit",
@@ -17630,9 +17634,9 @@
      "16:45": 1
     }
    },
-   "twin_avg": -4.502,
-   "twin_p95": -4.21,
-   "beats": 0.85
+   "twin_avg": -4.552,
+   "twin_p95": -4.222,
+   "beats": 0.915
   },
   {
    "variant": "3m / entry A / stop box / exit trail / false-exit / trend",
@@ -17736,8 +17740,8 @@
      "16:45": 0
     }
    },
-   "twin_avg": -4.367,
-   "twin_p95": -4.024,
+   "twin_avg": -4.6,
+   "twin_p95": -4.164,
    "beats": 0.995
   },
   {
@@ -17842,9 +17846,9 @@
      "16:45": 3
     }
    },
-   "twin_avg": -6.905,
-   "twin_p95": -6.307,
-   "beats": 0.65
+   "twin_avg": -7.437,
+   "twin_p95": -6.799,
+   "beats": 0.96
   },
   {
    "variant": "3m / entry A / stop mid / exit 1.0R / trend",
@@ -17948,9 +17952,9 @@
      "16:45": 1
     }
    },
-   "twin_avg": -6.275,
-   "twin_p95": -5.341,
-   "beats": 0.13
+   "twin_avg": -7.46,
+   "twin_p95": -6.614,
+   "beats": 0.875
   },
   {
    "variant": "3m / entry A / stop mid / exit 1.0R / false-exit",
@@ -18054,9 +18058,9 @@
      "16:45": 2
     }
    },
-   "twin_avg": -6.869,
-   "twin_p95": -6.154,
-   "beats": 0.505
+   "twin_avg": -7.467,
+   "twin_p95": -6.83,
+   "beats": 0.94
   },
   {
    "variant": "3m / entry A / stop mid / exit 1.0R / false-exit / trend",
@@ -18160,9 +18164,9 @@
      "16:45": 1
     }
    },
-   "twin_avg": -6.299,
-   "twin_p95": -5.298,
-   "beats": 0.37
+   "twin_avg": -7.494,
+   "twin_p95": -6.633,
+   "beats": 0.97
   },
   {
    "variant": "3m / entry A / stop mid / exit 1.5R",
@@ -18266,9 +18270,9 @@
      "16:45": 4
     }
    },
-   "twin_avg": -6.796,
-   "twin_p95": -6.047,
-   "beats": 0.485
+   "twin_avg": -7.386,
+   "twin_p95": -6.7,
+   "beats": 0.905
   },
   {
    "variant": "3m / entry A / stop mid / exit 1.5R / trend",
@@ -18372,9 +18376,9 @@
      "16:45": 1
     }
    },
-   "twin_avg": -6.228,
-   "twin_p95": -5.314,
-   "beats": 0.155
+   "twin_avg": -7.401,
+   "twin_p95": -6.417,
+   "beats": 0.825
   },
   {
    "variant": "3m / entry A / stop mid / exit 1.5R / false-exit",
@@ -18478,9 +18482,9 @@
      "16:45": 3
     }
    },
-   "twin_avg": -6.867,
-   "twin_p95": -6.112,
-   "beats": 0.595
+   "twin_avg": -7.382,
+   "twin_p95": -6.569,
+   "beats": 0.91
   },
   {
    "variant": "3m / entry A / stop mid / exit 1.5R / false-exit / trend",
@@ -18584,9 +18588,9 @@
      "16:45": 1
     }
    },
-   "twin_avg": -6.157,
-   "twin_p95": -5.139,
-   "beats": 0.36
+   "twin_avg": -7.391,
+   "twin_p95": -6.414,
+   "beats": 0.95
   },
   {
    "variant": "3m / entry A / stop mid / exit 2.0R",
@@ -18690,9 +18694,9 @@
      "16:45": 4
     }
    },
-   "twin_avg": -6.852,
-   "twin_p95": -6.082,
-   "beats": 0.705
+   "twin_avg": -7.42,
+   "twin_p95": -6.585,
+   "beats": 0.935
   },
   {
    "variant": "3m / entry A / stop mid / exit 2.0R / trend",
@@ -18796,9 +18800,9 @@
      "16:45": 1
     }
    },
-   "twin_avg": -6.091,
-   "twin_p95": -5.059,
-   "beats": 0.41
+   "twin_avg": -7.363,
+   "twin_p95": -6.286,
+   "beats": 0.96
   },
   {
    "variant": "3m / entry A / stop mid / exit 2.0R / false-exit",
@@ -18902,9 +18906,9 @@
      "16:45": 3
     }
    },
-   "twin_avg": -6.753,
-   "twin_p95": -5.984,
-   "beats": 0.635
+   "twin_avg": -7.371,
+   "twin_p95": -6.54,
+   "beats": 0.95
   },
   {
    "variant": "3m / entry A / stop mid / exit 2.0R / false-exit / trend",
@@ -19008,9 +19012,9 @@
      "16:45": 1
     }
    },
-   "twin_avg": -6.085,
-   "twin_p95": -5.049,
-   "beats": 0.61
+   "twin_avg": -7.316,
+   "twin_p95": -6.249,
+   "beats": 0.98
   },
   {
    "variant": "3m / entry A / stop mid / exit 3.0R",
@@ -19114,9 +19118,9 @@
      "16:45": 4
     }
    },
-   "twin_avg": -6.804,
-   "twin_p95": -5.846,
-   "beats": 0.87
+   "twin_avg": -7.343,
+   "twin_p95": -6.366,
+   "beats": 0.965
   },
   {
    "variant": "3m / entry A / stop mid / exit 3.0R / trend",
@@ -19220,9 +19224,9 @@
      "16:45": 1
     }
    },
-   "twin_avg": -5.935,
-   "twin_p95": -4.892,
-   "beats": 0.545
+   "twin_avg": -7.236,
+   "twin_p95": -6.025,
+   "beats": 0.965
   },
   {
    "variant": "3m / entry A / stop mid / exit 3.0R / false-exit",
@@ -19326,9 +19330,9 @@
      "16:45": 3
     }
    },
-   "twin_avg": -6.732,
-   "twin_p95": -5.75,
-   "beats": 0.785
+   "twin_avg": -7.363,
+   "twin_p95": -6.376,
+   "beats": 0.955
   },
   {
    "variant": "3m / entry A / stop mid / exit 3.0R / false-exit / trend",
@@ -19432,9 +19436,9 @@
      "16:45": 1
     }
    },
-   "twin_avg": -5.924,
-   "twin_p95": -4.57,
-   "beats": 0.735
+   "twin_avg": -7.197,
+   "twin_p95": -5.941,
+   "beats": 0.985
   },
   {
    "variant": "3m / entry A / stop mid / exit measured",
@@ -19538,9 +19542,9 @@
      "16:45": 3
     }
    },
-   "twin_avg": -7.384,
-   "twin_p95": -6.697,
-   "beats": 0.4
+   "twin_avg": -7.88,
+   "twin_p95": -7.128,
+   "beats": 0.83
   },
   {
    "variant": "3m / entry A / stop mid / exit measured / trend",
@@ -19644,9 +19648,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -7.011,
-   "twin_p95": -6.207,
-   "beats": 0.04
+   "twin_avg": -7.932,
+   "twin_p95": -6.907,
+   "beats": 0.54
   },
   {
    "variant": "3m / entry A / stop mid / exit measured / false-exit",
@@ -19750,9 +19754,9 @@
      "16:45": 2
     }
    },
-   "twin_avg": -7.275,
-   "twin_p95": -6.606,
-   "beats": 0.36
+   "twin_avg": -7.858,
+   "twin_p95": -7.245,
+   "beats": 0.82
   },
   {
    "variant": "3m / entry A / stop mid / exit measured / false-exit / trend",
@@ -19856,9 +19860,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -6.91,
-   "twin_p95": -6.019,
-   "beats": 0.23
+   "twin_avg": -8.01,
+   "twin_p95": -7.165,
+   "beats": 0.915
   },
   {
    "variant": "3m / entry A / stop mid / exit trail",
@@ -19962,9 +19966,9 @@
      "16:45": 1
     }
    },
-   "twin_avg": -7.158,
-   "twin_p95": -6.654,
-   "beats": 0.915
+   "twin_avg": -7.226,
+   "twin_p95": -6.69,
+   "beats": 0.94
   },
   {
    "variant": "3m / entry A / stop mid / exit trail / trend",
@@ -20068,9 +20072,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -6.917,
-   "twin_p95": -6.229,
-   "beats": 0.99
+   "twin_avg": -7.221,
+   "twin_p95": -6.564,
+   "beats": 1.0
   },
   {
    "variant": "3m / entry A / stop mid / exit trail / false-exit",
@@ -20174,9 +20178,9 @@
      "16:45": 1
     }
    },
-   "twin_avg": -7.149,
-   "twin_p95": -6.642,
-   "beats": 0.89
+   "twin_avg": -7.183,
+   "twin_p95": -6.661,
+   "beats": 0.895
   },
   {
    "variant": "3m / entry A / stop mid / exit trail / false-exit / trend",
@@ -20280,9 +20284,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -6.868,
-   "twin_p95": -6.192,
-   "beats": 0.97
+   "twin_avg": -7.29,
+   "twin_p95": -6.562,
+   "beats": 0.995
   },
   {
    "variant": "3m / entry A / stop atr / exit 1.0R",
@@ -20386,9 +20390,9 @@
      "16:45": 1
     }
    },
-   "twin_avg": -11.378,
-   "twin_p95": -10.617,
-   "beats": 0.46
+   "twin_avg": -11.867,
+   "twin_p95": -11.043,
+   "beats": 0.85
   },
   {
    "variant": "3m / entry A / stop atr / exit 1.0R / trend",
@@ -20492,9 +20496,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -11.048,
-   "twin_p95": -10.162,
-   "beats": 0.52
+   "twin_avg": -11.848,
+   "twin_p95": -11.022,
+   "beats": 0.935
   },
   {
    "variant": "3m / entry A / stop atr / exit 1.0R / false-exit",
@@ -20598,9 +20602,9 @@
      "16:45": 1
     }
    },
-   "twin_avg": -11.478,
-   "twin_p95": -10.765,
-   "beats": 0.57
+   "twin_avg": -11.875,
+   "twin_p95": -11.052,
+   "beats": 0.88
   },
   {
    "variant": "3m / entry A / stop atr / exit 1.0R / false-exit / trend",
@@ -20704,9 +20708,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -10.954,
-   "twin_p95": -9.952,
-   "beats": 0.505
+   "twin_avg": -12.005,
+   "twin_p95": -10.982,
+   "beats": 0.965
   },
   {
    "variant": "3m / entry A / stop atr / exit 1.5R",
@@ -20810,9 +20814,9 @@
      "16:45": 1
     }
    },
-   "twin_avg": -11.325,
-   "twin_p95": -10.534,
-   "beats": 0.805
+   "twin_avg": -11.773,
+   "twin_p95": -10.794,
+   "beats": 0.93
   },
   {
    "variant": "3m / entry A / stop atr / exit 1.5R / trend",
@@ -20916,9 +20920,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -10.713,
-   "twin_p95": -9.611,
-   "beats": 0.67
+   "twin_avg": -11.897,
+   "twin_p95": -10.833,
+   "beats": 0.995
   },
   {
    "variant": "3m / entry A / stop atr / exit 1.5R / false-exit",
@@ -21022,9 +21026,9 @@
      "16:45": 1
     }
    },
-   "twin_avg": -11.279,
-   "twin_p95": -10.538,
-   "beats": 0.82
+   "twin_avg": -11.775,
+   "twin_p95": -10.835,
+   "beats": 0.935
   },
   {
    "variant": "3m / entry A / stop atr / exit 1.5R / false-exit / trend",
@@ -21128,9 +21132,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -10.698,
-   "twin_p95": -9.533,
-   "beats": 0.77
+   "twin_avg": -11.821,
+   "twin_p95": -10.682,
+   "beats": 0.985
   },
   {
    "variant": "3m / entry A / stop atr / exit 2.0R",
@@ -21234,9 +21238,9 @@
      "16:45": 2
     }
    },
-   "twin_avg": -11.22,
-   "twin_p95": -10.217,
-   "beats": 0.82
+   "twin_avg": -11.738,
+   "twin_p95": -10.763,
+   "beats": 0.985
   },
   {
    "variant": "3m / entry A / stop atr / exit 2.0R / trend",
@@ -21340,9 +21344,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -10.613,
-   "twin_p95": -9.115,
-   "beats": 0.815
+   "twin_avg": -11.863,
+   "twin_p95": -10.588,
+   "beats": 0.99
   },
   {
    "variant": "3m / entry A / stop atr / exit 2.0R / false-exit",
@@ -21446,9 +21450,9 @@
      "16:45": 2
     }
    },
-   "twin_avg": -11.129,
-   "twin_p95": -10.148,
-   "beats": 0.85
+   "twin_avg": -11.714,
+   "twin_p95": -10.797,
+   "beats": 1.0
   },
   {
    "variant": "3m / entry A / stop atr / exit 2.0R / false-exit / trend",
@@ -21552,9 +21556,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -10.473,
-   "twin_p95": -9.309,
-   "beats": 0.885
+   "twin_avg": -11.786,
+   "twin_p95": -10.556,
+   "beats": 0.995
   },
   {
    "variant": "3m / entry A / stop atr / exit 3.0R",
@@ -21658,9 +21662,9 @@
      "16:45": 2
     }
    },
-   "twin_avg": -11.153,
-   "twin_p95": -10.211,
-   "beats": 0.955
+   "twin_avg": -11.641,
+   "twin_p95": -10.547,
+   "beats": 0.985
   },
   {
    "variant": "3m / entry A / stop atr / exit 3.0R / trend",
@@ -21764,9 +21768,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -10.47,
-   "twin_p95": -9.174,
-   "beats": 0.985
+   "twin_avg": -11.768,
+   "twin_p95": -10.43,
+   "beats": 1.0
   },
   {
    "variant": "3m / entry A / stop atr / exit 3.0R / false-exit",
@@ -21870,9 +21874,9 @@
      "16:45": 2
     }
    },
-   "twin_avg": -11.138,
-   "twin_p95": -10.052,
-   "beats": 0.935
+   "twin_avg": -11.754,
+   "twin_p95": -10.608,
+   "beats": 0.99
   },
   {
    "variant": "3m / entry A / stop atr / exit 3.0R / false-exit / trend",
@@ -21976,9 +21980,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -10.499,
-   "twin_p95": -9.022,
-   "beats": 0.985
+   "twin_avg": -11.831,
+   "twin_p95": -10.473,
+   "beats": 1.0
   },
   {
    "variant": "3m / entry A / stop atr / exit measured",
@@ -22082,9 +22086,9 @@
      "16:45": 2
     }
    },
-   "twin_avg": -11.444,
-   "twin_p95": -10.669,
-   "beats": 0.705
+   "twin_avg": -11.811,
+   "twin_p95": -11.093,
+   "beats": 0.92
   },
   {
    "variant": "3m / entry A / stop atr / exit measured / trend",
@@ -22188,9 +22192,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -10.977,
-   "twin_p95": -9.993,
-   "beats": 0.52
+   "twin_avg": -11.944,
+   "twin_p95": -10.936,
+   "beats": 0.96
   },
   {
    "variant": "3m / entry A / stop atr / exit measured / false-exit",
@@ -22294,9 +22298,9 @@
      "16:45": 2
     }
    },
-   "twin_avg": -11.402,
-   "twin_p95": -10.685,
-   "beats": 0.705
+   "twin_avg": -11.784,
+   "twin_p95": -10.973,
+   "beats": 0.905
   },
   {
    "variant": "3m / entry A / stop atr / exit measured / false-exit / trend",
@@ -22400,9 +22404,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -11.023,
-   "twin_p95": -10.061,
-   "beats": 0.68
+   "twin_avg": -11.937,
+   "twin_p95": -10.844,
+   "beats": 0.98
   },
   {
    "variant": "3m / entry A / stop atr / exit trail",
@@ -22506,9 +22510,9 @@
      "16:45": 1
     }
    },
-   "twin_avg": -11.355,
-   "twin_p95": -10.705,
-   "beats": 0.865
+   "twin_avg": -11.49,
+   "twin_p95": -10.884,
+   "beats": 0.935
   },
   {
    "variant": "3m / entry A / stop atr / exit trail / trend",
@@ -22612,9 +22616,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -11.09,
-   "twin_p95": -10.067,
-   "beats": 0.95
+   "twin_avg": -11.61,
+   "twin_p95": -10.705,
+   "beats": 0.995
   },
   {
    "variant": "3m / entry A / stop atr / exit trail / false-exit",
@@ -22718,9 +22722,9 @@
      "16:45": 1
     }
    },
-   "twin_avg": -11.402,
-   "twin_p95": -10.598,
-   "beats": 0.85
+   "twin_avg": -11.475,
+   "twin_p95": -10.751,
+   "beats": 0.885
   },
   {
    "variant": "3m / entry A / stop atr / exit trail / false-exit / trend",
@@ -22824,9 +22828,9 @@
      "16:45": 0
     }
    },
-   "twin_avg": -11.048,
-   "twin_p95": -9.983,
-   "beats": 0.945
+   "twin_avg": -11.544,
+   "twin_p95": -10.397,
+   "beats": 0.985
   },
   {
    "variant": "3m / entry B / stop box / exit 1.0R",
@@ -30346,9 +30350,9 @@
      "16:45": 20
     }
    },
-   "twin_avg": -2.762,
-   "twin_p95": -2.111,
-   "beats": 0.145
+   "twin_avg": -3.563,
+   "twin_p95": -2.81,
+   "beats": 0.775
   },
   {
    "variant": "5m / entry A / stop box / exit 1.0R / trend",
@@ -30452,9 +30456,9 @@
      "16:45": 13
     }
    },
-   "twin_avg": -2.141,
-   "twin_p95": -1.385,
-   "beats": 0.025
+   "twin_avg": -3.514,
+   "twin_p95": -2.688,
+   "beats": 0.74
   },
   {
    "variant": "5m / entry A / stop box / exit 1.0R / false-exit",
@@ -30558,9 +30562,9 @@
      "16:45": 8
     }
    },
-   "twin_avg": -2.805,
-   "twin_p95": -2.128,
-   "beats": 0.575
+   "twin_avg": -3.653,
+   "twin_p95": -2.95,
+   "beats": 0.995
   },
   {
    "variant": "5m / entry A / stop box / exit 1.0R / false-exit / trend",
@@ -30664,9 +30668,9 @@
      "16:45": 6
     }
    },
-   "twin_avg": -2.165,
-   "twin_p95": -1.491,
-   "beats": 0.205
+   "twin_avg": -3.472,
+   "twin_p95": -2.605,
+   "beats": 0.96
   },
   {
    "variant": "5m / entry A / stop box / exit 1.5R",
@@ -30770,9 +30774,11 @@
      "16:45": 20
     }
    },
-   "twin_avg": -2.751,
-   "twin_p95": -2.048,
-   "beats": 0.085
+   "twin_avg": -3.539,
+   "twin_p95": -2.612,
+   "beats": 0.635,
+   "twin_avg_no_costs": 0.031,
+   "beats_no_costs": 0.69
   },
   {
    "variant": "5m / entry A / stop box / exit 1.5R / trend",
@@ -30876,9 +30882,9 @@
      "16:45": 13
     }
    },
-   "twin_avg": -1.99,
-   "twin_p95": -0.971,
-   "beats": 0.03
+   "twin_avg": -3.374,
+   "twin_p95": -2.575,
+   "beats": 0.665
   },
   {
    "variant": "5m / entry A / stop box / exit 1.5R / false-exit",
@@ -30982,9 +30988,9 @@
      "16:45": 8
     }
    },
-   "twin_avg": -2.71,
-   "twin_p95": -1.928,
-   "beats": 0.295
+   "twin_avg": -3.581,
+   "twin_p95": -2.782,
+   "beats": 0.86
   },
   {
    "variant": "5m / entry A / stop box / exit 1.5R / false-exit / trend",
@@ -31088,9 +31094,9 @@
      "16:45": 6
     }
    },
-   "twin_avg": -1.983,
-   "twin_p95": -1.002,
-   "beats": 0.09
+   "twin_avg": -3.42,
+   "twin_p95": -2.332,
+   "beats": 0.85
   },
   {
    "variant": "5m / entry A / stop box / exit 2.0R",
@@ -31194,9 +31200,9 @@
      "16:45": 20
     }
    },
-   "twin_avg": -2.676,
-   "twin_p95": -1.877,
-   "beats": 0.085
+   "twin_avg": -3.584,
+   "twin_p95": -2.761,
+   "beats": 0.63
   },
   {
    "variant": "5m / entry A / stop box / exit 2.0R / trend",
@@ -31300,9 +31306,9 @@
      "16:45": 13
     }
    },
-   "twin_avg": -2.044,
-   "twin_p95": -1.091,
-   "beats": 0.03
+   "twin_avg": -3.394,
+   "twin_p95": -2.358,
+   "beats": 0.585
   },
   {
    "variant": "5m / entry A / stop box / exit 2.0R / false-exit",
@@ -31406,9 +31412,9 @@
      "16:45": 8
     }
    },
-   "twin_avg": -2.725,
-   "twin_p95": -1.914,
-   "beats": 0.21
+   "twin_avg": -3.541,
+   "twin_p95": -2.689,
+   "beats": 0.825
   },
   {
    "variant": "5m / entry A / stop box / exit 2.0R / false-exit / trend",
@@ -31512,9 +31518,9 @@
      "16:45": 6
     }
    },
-   "twin_avg": -1.93,
-   "twin_p95": -1.035,
-   "beats": 0.06
+   "twin_avg": -3.388,
+   "twin_p95": -2.275,
+   "beats": 0.8
   },
   {
    "variant": "5m / entry A / stop box / exit 3.0R",
@@ -31618,9 +31624,9 @@
      "16:45": 20
     }
    },
-   "twin_avg": -2.673,
-   "twin_p95": -1.824,
-   "beats": 0.02
+   "twin_avg": -3.483,
+   "twin_p95": -2.496,
+   "beats": 0.485
   },
   {
    "variant": "5m / entry A / stop box / exit 3.0R / trend",
@@ -31724,9 +31730,9 @@
      "16:45": 13
     }
    },
-   "twin_avg": -1.901,
-   "twin_p95": -0.965,
-   "beats": 0.0
+   "twin_avg": -3.292,
+   "twin_p95": -2.056,
+   "beats": 0.505
   },
   {
    "variant": "5m / entry A / stop box / exit 3.0R / false-exit",
@@ -31830,9 +31836,9 @@
      "16:45": 8
     }
    },
-   "twin_avg": -2.729,
-   "twin_p95": -1.877,
-   "beats": 0.155
+   "twin_avg": -3.598,
+   "twin_p95": -2.505,
+   "beats": 0.765
   },
   {
    "variant": "5m / entry A / stop box / exit 3.0R / false-exit / trend",
@@ -31936,9 +31942,9 @@
      "16:45": 6
     }
    },
-   "twin_avg": -1.943,
-   "twin_p95": -0.975,
-   "beats": 0.055
+   "twin_avg": -3.378,
+   "twin_p95": -2.307,
+   "beats": 0.765
   },
   {
    "variant": "5m / entry A / stop box / exit measured",
@@ -32042,9 +32048,9 @@
      "16:45": 15
     }
    },
-   "twin_avg": -3.138,
-   "twin_p95": -2.549,
-   "beats": 0.18
+   "twin_avg": -3.759,
+   "twin_p95": -3.07,
+   "beats": 0.705
   },
   {
    "variant": "5m / entry A / stop box / exit measured / trend",
@@ -32148,9 +32154,9 @@
      "16:45": 10
     }
    },
-   "twin_avg": -2.595,
-   "twin_p95": -1.981,
-   "beats": 0.005
+   "twin_avg": -3.597,
+   "twin_p95": -2.801,
+   "beats": 0.46
   },
   {
    "variant": "5m / entry A / stop box / exit measured / false-exit",
@@ -32254,9 +32260,9 @@
      "16:45": 5
     }
    },
-   "twin_avg": -3.114,
-   "twin_p95": -2.523,
-   "beats": 0.28
+   "twin_avg": -3.805,
+   "twin_p95": -3.243,
+   "beats": 0.935
   },
   {
    "variant": "5m / entry A / stop box / exit measured / false-exit / trend",
@@ -32360,9 +32366,9 @@
      "16:45": 4
     }
    },
-   "twin_avg": -2.684,
-   "twin_p95": -1.946,
-   "beats": 0.1
+   "twin_avg": -3.674,
+   "twin_p95": -2.958,
+   "beats": 0.855
   },
   {
    "variant": "5m / entry A / stop box / exit trail",
@@ -32466,9 +32472,9 @@
      "16:45": 3
     }
    },
-   "twin_avg": -3.427,
-   "twin_p95": -3.066,
-   "beats": 0.895
+   "twin_avg": -3.492,
+   "twin_p95": -3.062,
+   "beats": 0.9
   },
   {
    "variant": "5m / entry A / stop box / exit trail / trend",
@@ -32572,9 +32578,9 @@
      "16:45": 2
     }
    },
-   "twin_avg": -3.202,
-   "twin_p95": -2.75,
-   "beats": 0.58
+   "twin_avg": -3.382,
+   "twin_p95": -2.933,
+   "beats": 0.795
   },
   {
    "variant": "5m / entry A / stop box / exit trail / false-exit",
@@ -32678,9 +32684,9 @@
      "16:45": 2
     }
    },
-   "twin_avg": -3.445,
-   "twin_p95": -3.094,
-   "beats": 0.92
+   "twin_avg": -3.493,
+   "twin_p95": -3.122,
+   "beats": 0.945
   },
   {
    "variant": "5m / entry A / stop box / exit trail / false-exit / trend",
@@ -32784,9 +32790,9 @@
      "16:45": 2
     }
    },
-   "twin_avg": -3.187,
-   "twin_p95": -2.794,
-   "beats": 0.62
+   "twin_avg": -3.374,
+   "twin_p95": -2.825,
+   "beats": 0.79
   },
   {
    "variant": "5m / entry A / stop mid / exit 1.0R",
@@ -32890,9 +32896,9 @@
      "16:45": 13
     }
    },
-   "twin_avg": -4.843,
-   "twin_p95": -3.999,
-   "beats": 0.79
+   "twin_avg": -5.614,
+   "twin_p95": -4.806,
+   "beats": 0.985
   },
   {
    "variant": "5m / entry A / stop mid / exit 1.0R / trend",
@@ -32996,9 +33002,9 @@
      "16:45": 8
     }
    },
-   "twin_avg": -4.106,
-   "twin_p95": -3.106,
-   "beats": 0.145
+   "twin_avg": -5.464,
+   "twin_p95": -4.538,
+   "beats": 0.9
   },
   {
    "variant": "5m / entry A / stop mid / exit 1.0R / false-exit",
@@ -33102,9 +33108,9 @@
      "16:45": 7
     }
    },
-   "twin_avg": -4.795,
-   "twin_p95": -4.106,
-   "beats": 0.825
+   "twin_avg": -5.696,
+   "twin_p95": -4.879,
+   "beats": 0.99
   },
   {
    "variant": "5m / entry A / stop mid / exit 1.0R / false-exit / trend",
@@ -33208,9 +33214,9 @@
      "16:45": 5
     }
    },
-   "twin_avg": -4.107,
-   "twin_p95": -3.067,
-   "beats": 0.605
+   "twin_avg": -5.345,
+   "twin_p95": -4.4,
+   "beats": 0.985
   },
   {
    "variant": "5m / entry A / stop mid / exit 1.5R",
@@ -33314,9 +33320,9 @@
      "16:45": 14
     }
    },
-   "twin_avg": -4.773,
-   "twin_p95": -3.848,
-   "beats": 0.88
+   "twin_avg": -5.632,
+   "twin_p95": -4.679,
+   "beats": 0.99
   },
   {
    "variant": "5m / entry A / stop mid / exit 1.5R / trend",
@@ -33420,9 +33426,9 @@
      "16:45": 9
     }
    },
-   "twin_avg": -3.919,
-   "twin_p95": -2.85,
-   "beats": 0.285
+   "twin_avg": -5.362,
+   "twin_p95": -4.186,
+   "beats": 0.915
   },
   {
    "variant": "5m / entry A / stop mid / exit 1.5R / false-exit",
@@ -33526,9 +33532,9 @@
      "16:45": 8
     }
    },
-   "twin_avg": -4.765,
-   "twin_p95": -3.875,
-   "beats": 0.87
+   "twin_avg": -5.535,
+   "twin_p95": -4.609,
+   "beats": 0.99
   },
   {
    "variant": "5m / entry A / stop mid / exit 1.5R / false-exit / trend",
@@ -33632,9 +33638,9 @@
      "16:45": 6
     }
    },
-   "twin_avg": -3.913,
-   "twin_p95": -2.811,
-   "beats": 0.5
+   "twin_avg": -5.364,
+   "twin_p95": -4.062,
+   "beats": 0.985
   },
   {
    "variant": "5m / entry A / stop mid / exit 2.0R",
@@ -33738,9 +33744,9 @@
      "16:45": 14
     }
    },
-   "twin_avg": -4.679,
-   "twin_p95": -3.689,
-   "beats": 0.825
+   "twin_avg": -5.566,
+   "twin_p95": -4.515,
+   "beats": 0.98
   },
   {
    "variant": "5m / entry A / stop mid / exit 2.0R / trend",
@@ -33844,9 +33850,9 @@
      "16:45": 9
     }
    },
-   "twin_avg": -3.792,
-   "twin_p95": -2.648,
-   "beats": 0.15
+   "twin_avg": -5.357,
+   "twin_p95": -4.211,
+   "beats": 0.86
   },
   {
    "variant": "5m / entry A / stop mid / exit 2.0R / false-exit",
@@ -33950,9 +33956,9 @@
      "16:45": 8
     }
    },
-   "twin_avg": -4.705,
-   "twin_p95": -3.697,
-   "beats": 0.81
+   "twin_avg": -5.525,
+   "twin_p95": -4.419,
+   "beats": 0.97
   },
   {
    "variant": "5m / entry A / stop mid / exit 2.0R / false-exit / trend",
@@ -34056,9 +34062,9 @@
      "16:45": 6
     }
    },
-   "twin_avg": -3.812,
-   "twin_p95": -2.713,
-   "beats": 0.345
+   "twin_avg": -5.281,
+   "twin_p95": -3.868,
+   "beats": 0.91
   },
   {
    "variant": "5m / entry A / stop mid / exit 3.0R",
@@ -34162,9 +34168,9 @@
      "16:45": 14
     }
    },
-   "twin_avg": -4.719,
-   "twin_p95": -3.547,
-   "beats": 0.585
+   "twin_avg": -5.495,
+   "twin_p95": -4.411,
+   "beats": 0.935
   },
   {
    "variant": "5m / entry A / stop mid / exit 3.0R / trend",
@@ -34268,9 +34274,9 @@
      "16:45": 9
     }
    },
-   "twin_avg": -3.616,
-   "twin_p95": -2.375,
-   "beats": 0.085
+   "twin_avg": -5.321,
+   "twin_p95": -3.904,
+   "beats": 0.785
   },
   {
    "variant": "5m / entry A / stop mid / exit 3.0R / false-exit",
@@ -34374,9 +34380,9 @@
      "16:45": 8
     }
    },
-   "twin_avg": -4.632,
-   "twin_p95": -3.52,
-   "beats": 0.485
+   "twin_avg": -5.637,
+   "twin_p95": -4.453,
+   "beats": 0.935
   },
   {
    "variant": "5m / entry A / stop mid / exit 3.0R / false-exit / trend",
@@ -34480,9 +34486,9 @@
      "16:45": 6
     }
    },
-   "twin_avg": -3.646,
-   "twin_p95": -2.206,
-   "beats": 0.18
+   "twin_avg": -5.372,
+   "twin_p95": -3.932,
+   "beats": 0.86
   },
   {
    "variant": "5m / entry A / stop mid / exit measured",
@@ -34586,9 +34592,9 @@
      "16:45": 11
     }
    },
-   "twin_avg": -5.32,
-   "twin_p95": -4.616,
-   "beats": 0.765
+   "twin_avg": -5.941,
+   "twin_p95": -5.1,
+   "beats": 0.98
   },
   {
    "variant": "5m / entry A / stop mid / exit measured / trend",
@@ -34692,9 +34698,9 @@
      "16:45": 7
     }
    },
-   "twin_avg": -4.697,
-   "twin_p95": -3.784,
-   "beats": 0.075
+   "twin_avg": -5.699,
+   "twin_p95": -4.779,
+   "beats": 0.64
   },
   {
    "variant": "5m / entry A / stop mid / exit measured / false-exit",
@@ -34798,9 +34804,9 @@
      "16:45": 5
     }
    },
-   "twin_avg": -5.34,
-   "twin_p95": -4.583,
-   "beats": 0.725
+   "twin_avg": -5.94,
+   "twin_p95": -5.038,
+   "beats": 0.945
   },
   {
    "variant": "5m / entry A / stop mid / exit measured / false-exit / trend",
@@ -34904,9 +34910,9 @@
      "16:45": 4
     }
    },
-   "twin_avg": -4.737,
-   "twin_p95": -3.693,
-   "beats": 0.305
+   "twin_avg": -5.747,
+   "twin_p95": -4.804,
+   "beats": 0.87
   },
   {
    "variant": "5m / entry A / stop mid / exit trail",
@@ -35010,9 +35016,9 @@
      "16:45": 3
     }
    },
-   "twin_avg": -5.538,
-   "twin_p95": -5.007,
-   "beats": 0.91
+   "twin_avg": -5.528,
+   "twin_p95": -4.952,
+   "beats": 0.86
   },
   {
    "variant": "5m / entry A / stop mid / exit trail / trend",
@@ -35116,9 +35122,9 @@
      "16:45": 2
     }
    },
-   "twin_avg": -5.14,
-   "twin_p95": -4.463,
-   "beats": 0.585
+   "twin_avg": -5.317,
+   "twin_p95": -4.664,
+   "beats": 0.715
   },
   {
    "variant": "5m / entry A / stop mid / exit trail / false-exit",
@@ -35222,9 +35228,9 @@
      "16:45": 2
     }
    },
-   "twin_avg": -5.495,
-   "twin_p95": -4.873,
-   "beats": 0.89
+   "twin_avg": -5.528,
+   "twin_p95": -4.909,
+   "beats": 0.885
   },
   {
    "variant": "5m / entry A / stop mid / exit trail / false-exit / trend",
@@ -35328,9 +35334,9 @@
      "16:45": 2
     }
    },
-   "twin_avg": -5.128,
-   "twin_p95": -4.416,
-   "beats": 0.615
+   "twin_avg": -5.335,
+   "twin_p95": -4.668,
+   "beats": 0.78
   },
   {
    "variant": "5m / entry A / stop atr / exit 1.0R",
@@ -35434,9 +35440,9 @@
      "16:45": 5
     }
    },
-   "twin_avg": -8.639,
-   "twin_p95": -7.585,
-   "beats": 0.69
+   "twin_avg": -9.179,
+   "twin_p95": -8.37,
+   "beats": 0.96
   },
   {
    "variant": "5m / entry A / stop atr / exit 1.0R / trend",
@@ -35540,9 +35546,9 @@
      "16:45": 3
     }
    },
-   "twin_avg": -8.253,
-   "twin_p95": -7.157,
-   "beats": 0.42
+   "twin_avg": -9.003,
+   "twin_p95": -8.021,
+   "beats": 0.79
   },
   {
    "variant": "5m / entry A / stop atr / exit 1.0R / false-exit",
@@ -35646,9 +35652,9 @@
      "16:45": 3
     }
    },
-   "twin_avg": -8.65,
-   "twin_p95": -7.689,
-   "beats": 0.825
+   "twin_avg": -9.195,
+   "twin_p95": -8.312,
+   "beats": 0.955
   },
   {
    "variant": "5m / entry A / stop atr / exit 1.0R / false-exit / trend",
@@ -35752,9 +35758,9 @@
      "16:45": 2
     }
    },
-   "twin_avg": -8.179,
-   "twin_p95": -7.118,
-   "beats": 0.475
+   "twin_avg": -9.068,
+   "twin_p95": -7.805,
+   "beats": 0.88
   },
   {
    "variant": "5m / entry A / stop atr / exit 1.5R",
@@ -35858,9 +35864,9 @@
      "16:45": 6
     }
    },
-   "twin_avg": -8.444,
-   "twin_p95": -7.45,
-   "beats": 0.9
+   "twin_avg": -9.074,
+   "twin_p95": -7.987,
+   "beats": 0.985
   },
   {
    "variant": "5m / entry A / stop atr / exit 1.5R / trend",
@@ -35964,9 +35970,9 @@
      "16:45": 4
     }
    },
-   "twin_avg": -7.873,
-   "twin_p95": -6.63,
-   "beats": 0.68
+   "twin_avg": -8.957,
+   "twin_p95": -7.739,
+   "beats": 0.98
   },
   {
    "variant": "5m / entry A / stop atr / exit 1.5R / false-exit",
@@ -36070,9 +36076,9 @@
      "16:45": 4
     }
    },
-   "twin_avg": -8.476,
-   "twin_p95": -7.402,
-   "beats": 0.895
+   "twin_avg": -9.065,
+   "twin_p95": -7.964,
+   "beats": 0.985
   },
   {
    "variant": "5m / entry A / stop atr / exit 1.5R / false-exit / trend",
@@ -36176,9 +36182,9 @@
      "16:45": 3
     }
    },
-   "twin_avg": -7.908,
-   "twin_p95": -6.722,
-   "beats": 0.775
+   "twin_avg": -8.93,
+   "twin_p95": -7.552,
+   "beats": 0.975
   },
   {
    "variant": "5m / entry A / stop atr / exit 2.0R",
@@ -36282,9 +36288,9 @@
      "16:45": 7
     }
    },
-   "twin_avg": -8.273,
-   "twin_p95": -7.187,
-   "beats": 0.855
+   "twin_avg": -9.044,
+   "twin_p95": -7.896,
+   "beats": 0.975
   },
   {
    "variant": "5m / entry A / stop atr / exit 2.0R / trend",
@@ -36388,9 +36394,9 @@
      "16:45": 4
     }
    },
-   "twin_avg": -7.573,
-   "twin_p95": -6.261,
-   "beats": 0.46
+   "twin_avg": -8.872,
+   "twin_p95": -7.633,
+   "beats": 0.96
   },
   {
    "variant": "5m / entry A / stop atr / exit 2.0R / false-exit",
@@ -36494,9 +36500,9 @@
      "16:45": 5
     }
    },
-   "twin_avg": -8.394,
-   "twin_p95": -7.263,
-   "beats": 0.925
+   "twin_avg": -9.029,
+   "twin_p95": -7.856,
+   "beats": 0.99
   },
   {
    "variant": "5m / entry A / stop atr / exit 2.0R / false-exit / trend",
@@ -36600,9 +36606,9 @@
      "16:45": 3
     }
    },
-   "twin_avg": -7.673,
-   "twin_p95": -6.2,
-   "beats": 0.585
+   "twin_avg": -8.86,
+   "twin_p95": -7.481,
+   "beats": 0.95
   },
   {
    "variant": "5m / entry A / stop atr / exit 3.0R",
@@ -36706,9 +36712,9 @@
      "16:45": 8
     }
    },
-   "twin_avg": -8.252,
-   "twin_p95": -7.001,
-   "beats": 0.95
+   "twin_avg": -9.037,
+   "twin_p95": -7.783,
+   "beats": 0.985
   },
   {
    "variant": "5m / entry A / stop atr / exit 3.0R / trend",
@@ -36812,9 +36818,9 @@
      "16:45": 5
     }
    },
-   "twin_avg": -7.445,
-   "twin_p95": -5.651,
-   "beats": 0.65
+   "twin_avg": -8.852,
+   "twin_p95": -7.119,
+   "beats": 0.95
   },
   {
    "variant": "5m / entry A / stop atr / exit 3.0R / false-exit",
@@ -36918,9 +36924,9 @@
      "16:45": 6
     }
    },
-   "twin_avg": -8.29,
-   "twin_p95": -7.184,
-   "beats": 0.96
+   "twin_avg": -9.03,
+   "twin_p95": -7.507,
+   "beats": 0.98
   },
   {
    "variant": "5m / entry A / stop atr / exit 3.0R / false-exit / trend",
@@ -37024,9 +37030,9 @@
      "16:45": 4
     }
    },
-   "twin_avg": -7.399,
-   "twin_p95": -5.619,
-   "beats": 0.665
+   "twin_avg": -8.871,
+   "twin_p95": -7.471,
+   "beats": 0.975
   },
   {
    "variant": "5m / entry A / stop atr / exit measured",
@@ -37130,9 +37136,9 @@
      "16:45": 5
     }
    },
-   "twin_avg": -8.669,
-   "twin_p95": -7.643,
-   "beats": 0.805
+   "twin_avg": -8.965,
+   "twin_p95": -7.757,
+   "beats": 0.91
   },
   {
    "variant": "5m / entry A / stop atr / exit measured / trend",
@@ -37236,9 +37242,9 @@
      "16:45": 3
     }
    },
-   "twin_avg": -8.058,
-   "twin_p95": -7.002,
-   "beats": 0.35
+   "twin_avg": -8.805,
+   "twin_p95": -7.576,
+   "beats": 0.735
   },
   {
    "variant": "5m / entry A / stop atr / exit measured / false-exit",
@@ -37342,9 +37348,9 @@
      "16:45": 3
     }
    },
-   "twin_avg": -8.617,
-   "twin_p95": -7.686,
-   "beats": 0.835
+   "twin_avg": -8.983,
+   "twin_p95": -7.98,
+   "beats": 0.92
   },
   {
    "variant": "5m / entry A / stop atr / exit measured / false-exit / trend",
@@ -37448,9 +37454,9 @@
      "16:45": 2
     }
    },
-   "twin_avg": -8.149,
-   "twin_p95": -7.108,
-   "beats": 0.515
+   "twin_avg": -8.839,
+   "twin_p95": -7.529,
+   "beats": 0.865
   },
   {
    "variant": "5m / entry A / stop atr / exit trail",
@@ -37554,9 +37560,9 @@
      "16:45": 3
     }
    },
-   "twin_avg": -8.82,
-   "twin_p95": -7.94,
-   "beats": 0.735
+   "twin_avg": -8.896,
+   "twin_p95": -7.985,
+   "beats": 0.81
   },
   {
    "variant": "5m / entry A / stop atr / exit trail / trend",
@@ -37660,9 +37666,9 @@
      "16:45": 2
     }
    },
-   "twin_avg": -8.4,
-   "twin_p95": -7.191,
-   "beats": 0.45
+   "twin_avg": -8.753,
+   "twin_p95": -7.709,
+   "beats": 0.615
   },
   {
    "variant": "5m / entry A / stop atr / exit trail / false-exit",
@@ -37766,9 +37772,9 @@
      "16:45": 2
     }
    },
-   "twin_avg": -8.839,
-   "twin_p95": -8.019,
-   "beats": 0.805
+   "twin_avg": -8.945,
+   "twin_p95": -7.94,
+   "beats": 0.84
   },
   {
    "variant": "5m / entry A / stop atr / exit trail / false-exit / trend",
@@ -37872,9 +37878,9 @@
      "16:45": 2
     }
    },
-   "twin_avg": -8.46,
-   "twin_p95": -7.243,
-   "beats": 0.495
+   "twin_avg": -8.846,
+   "twin_p95": -7.67,
+   "beats": 0.71
   },
   {
    "variant": "5m / entry B / stop box / exit 1.0R",
@@ -45396,9 +45402,11 @@
      "16:45": 3
     }
    },
-   "twin_avg": -6.357,
-   "twin_p95": -6.215,
-   "beats": 0.02
+   "twin_avg": -6.629,
+   "twin_p95": -6.529,
+   "beats": 0.95,
+   "twin_avg_no_costs": 0.044,
+   "beats_no_costs": 0.225
   },
   {
    "variant": "1m / entry A / stop box / exit 1.5R / NO VOLUME",
@@ -45502,9 +45510,11 @@
      "16:45": 5
     }
    },
-   "twin_avg": -9.059,
-   "twin_p95": -8.826,
-   "beats": 0.85
+   "twin_avg": -9.227,
+   "twin_p95": -8.999,
+   "beats": 0.98,
+   "twin_avg_no_costs": 0.053,
+   "beats_no_costs": 0.97
   },
   {
    "variant": "3m / entry A / stop box / exit 1.5R / PLAIN RANGE",
@@ -45608,9 +45618,11 @@
      "16:45": 186
     }
    },
-   "twin_avg": -2.693,
-   "twin_p95": -2.542,
-   "beats": 0.0
+   "twin_avg": -3.121,
+   "twin_p95": -2.992,
+   "beats": 0.615,
+   "twin_avg_no_costs": 0.013,
+   "beats_no_costs": 0.46
   },
   {
    "variant": "3m / entry A / stop box / exit 1.5R / NO VOLUME",
@@ -45714,9 +45726,11 @@
      "16:45": 74
     }
    },
-   "twin_avg": -4.545,
-   "twin_p95": -4.191,
-   "beats": 0.905
+   "twin_avg": -4.944,
+   "twin_p95": -4.577,
+   "beats": 0.995,
+   "twin_avg_no_costs": 0.039,
+   "beats_no_costs": 0.995
   },
   {
    "variant": "5m / entry A / stop box / exit 1.5R / PLAIN RANGE",
@@ -45820,9 +45834,11 @@
      "16:45": 196
     }
    },
-   "twin_avg": -1.764,
-   "twin_p95": -1.592,
-   "beats": 0.0
+   "twin_avg": -2.431,
+   "twin_p95": -2.219,
+   "beats": 0.56,
+   "twin_avg_no_costs": -0.01,
+   "beats_no_costs": 0.355
   },
   {
    "variant": "5m / entry A / stop box / exit 1.5R / NO VOLUME",
@@ -45926,13 +45942,15 @@
      "16:45": 103
     }
    },
-   "twin_avg": -3.065,
-   "twin_p95": -2.695,
-   "beats": 0.02
+   "twin_avg": -3.653,
+   "twin_p95": -3.19,
+   "beats": 0.58,
+   "twin_avg_no_costs": 0.033,
+   "beats_no_costs": 0.515
   }
  ],
  "twins_tested": 252,
- "over_95th": 11,
+ "over_95th": 67,
  "expected_by_luck": 12.6,
  "step1_passed": [],
  "step2": [],
