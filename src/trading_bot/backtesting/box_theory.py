@@ -293,6 +293,24 @@ class Prices:
             slip, comm = 0.05 * m, 10.0 * m
         else:
             raise ValueError(name)
+        return cls._around(mid, half, slip, comm)
+
+    @classmethod
+    def fixed(
+        cls, bars: dict[str, Array], spread: float, comm_per_lot: float, slip: float
+    ) -> Prices:
+        """The same spread at every minute, around the recorded mid price."""
+        mid = {
+            p: (bars[f"bid_{p}"] + bars[f"ask_{p}"]) / 2
+            for p in ("open", "high", "low", "close")
+        }
+        half = {p: np.full_like(mid[p], spread / 2) for p in mid}
+        return cls._around(mid, half, slip, comm_per_lot)
+
+    @classmethod
+    def _around(
+        cls, mid: dict[str, Array], half: dict[str, Array], slip: float, comm: float
+    ) -> Prices:
         return cls(
             bid_o=mid["open"] - half["open"],
             bid_h=mid["high"] - half["high"],
