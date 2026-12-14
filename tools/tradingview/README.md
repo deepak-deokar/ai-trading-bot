@@ -29,6 +29,8 @@ trends agree" or the New York hours.
   our 2014-2020 data the full rules gave about 2 trades in that many 15m candles and 5 on
   1h; with both filters off about 20-26 zones. Too few to prove anything.
 - Costs are set to about $0.30-0.35 per ounce (commission 0.15 per side plus slippage).
+  Slippage is counted in ticks: OANDA gold prices have three decimals, so $0.05 is 50 ticks. The
+  first versions used 5 ticks, which was too little.
   The spread is not simulated separately.
 - Inside one candle TradingView guesses the order of prices; our Python test uses real 1-minute prices.
 - The candles shown are recent ones, from the period this project had kept unseen. Looking at
