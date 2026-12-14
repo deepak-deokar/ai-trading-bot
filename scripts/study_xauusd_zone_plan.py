@@ -131,7 +131,8 @@ def twins(w: dict[str, Any], got: list[Z.Trade], scenario: str, seed: int) -> An
         for q, p in enumerate(rng.integers(0, len(j), RUNS)):
             i, dist = int(j[p]), abs(t.entry - t.stop) * float(x[p])
             e = float(px.bid_o[i] if t.direction < 0 else px.ask_o[i])
-            g = Z.walk(px, t.direction, i, int(w["flat"][i]), e, e - t.direction * dist, e + t.direction * Z.TARGET_R * dist, RISK)
+            far = dist * abs(t.target - t.entry) / abs(t.entry - t.stop)
+            g = Z.walk(px, t.direction, i, int(w["flat"][i]), e, e - t.direction * dist, e + t.direction * far, RISK)
             if g is not None:
                 tot[q] += g.pnl
                 cnt[q] += 1

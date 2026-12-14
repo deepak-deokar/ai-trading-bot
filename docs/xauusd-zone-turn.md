@@ -11,11 +11,11 @@ Rules: [xauusd-zone-turn-plan.md](xauusd-zone-turn-plan.md).
 | 4h + 1h agree | turn | hours | liquidity rules | trades | no costs | $0.25/oz | $0.35/oz | ~$0.55/oz | wins | avg win | avg loss | random trades at $0.35 | better than random |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | yes | 5m shift | his | no | 31 | -143.00 | -153.91 | -157.08 | -165.72 | 29% | 12 | -27 | -13.75 | 0% of runs |
-| yes | 5m shift | his | yes | 17 | -104.44 | -114.98 | -118.76 | -125.13 | 41% | 12 | -28 | +0.00 | 0% of runs |
+| yes | 5m shift | his | yes | 17 | -104.44 | -114.98 | -118.76 | -125.13 | 41% | 12 | -28 | too few | - |
 | yes | 5m shift | longer | no | 46 | -119.77 | -130.74 | -133.55 | -139.13 | 30% | 14 | -25 | -6.88 | 0% of runs |
-| yes | 5m shift | longer | yes | 23 | -117.71 | -127.98 | -131.51 | -133.90 | 35% | 11 | -26 | +0.00 | 0% of runs |
+| yes | 5m shift | longer | yes | 23 | -117.71 | -127.98 | -131.51 | -133.90 | 35% | 11 | -26 | too few | - |
 | yes | 15m candle | his | no | 38 | -65.78 | -82.75 | -85.40 | -94.18 | 32% | 29 | -26 | -9.49 | 10% of runs |
-| yes | 15m candle | his | yes | 17 | -84.93 | -99.02 | -101.83 | -111.61 | 29% | 27 | -26 | +0.00 | 0% of runs |
+| yes | 15m candle | his | yes | 17 | -84.93 | -99.02 | -101.83 | -111.61 | 29% | 27 | -26 | too few | - |
 | yes | 15m candle | longer | no | 73 | -80.30 | -95.18 | -97.76 | -105.15 | 32% | 23 | -25 | -19.22 | 2% of runs |
 | yes | 15m candle | longer | yes | 32 | -98.30 | -112.41 | -114.14 | -122.37 | 28% | 18 | -23 | -9.13 | 2% of runs |
 | no | 5m shift | his | no | 86 | -61.30 | -69.86 | -72.38 | -96.88 | 34% | 22 | -22 | -15.57 | 3% of runs |
@@ -31,22 +31,22 @@ Rules: [xauusd-zone-turn-plan.md](xauusd-zone-turn-plan.md).
 
 | 4h + 1h agree | turn | hours | liquidity rules | target | stop | 16:45 | target first | median stop $ | t | random, no costs | better than random |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| yes | 5m shift | his | no | 0 | 20 | 11 | 0.0% | 4.88 | -3.9 | +4.36 | 0% |
-| yes | 5m shift | his | yes | 0 | 10 | 7 | 0.0% | 5.76 | -1.9 | +0.00 | 0% |
-| yes | 5m shift | longer | no | 0 | 26 | 20 | 0.0% | 5.49 | -3.8 | +11.04 | 0% |
-| yes | 5m shift | longer | yes | 0 | 13 | 10 | 0.0% | 5.98 | -2.7 | +0.00 | 0% |
-| yes | 15m candle | his | no | 1 | 22 | 15 | 4.3% | 3.98 | -1.3 | +14.18 | 8% |
-| yes | 15m candle | his | yes | 0 | 10 | 7 | 0.0% | 3.95 | -1.2 | +0.00 | 0% |
-| yes | 15m candle | longer | no | 1 | 38 | 34 | 2.6% | 4.44 | -2.5 | +2.70 | 2% |
-| yes | 15m candle | longer | yes | 0 | 16 | 16 | 0.0% | 4.27 | -2.3 | +12.11 | 2% |
-| no | 5m shift | his | no | 3 | 41 | 42 | 6.8% | 4.93 | -2.1 | +3.72 | 2% |
-| no | 5m shift | his | yes | 2 | 16 | 26 | 11.1% | 5.87 | -0.6 | +0.73 | 26% |
-| no | 5m shift | longer | no | 4 | 55 | 70 | 6.8% | 5.53 | -2.4 | +4.51 | 1% |
-| no | 5m shift | longer | yes | 3 | 25 | 40 | 10.7% | 5.71 | -1.2 | +2.61 | 12% |
-| no | 15m candle | his | no | 7 | 49 | 47 | 12.5% | 4.12 | 0.1 | +4.80 | 48% |
-| no | 15m candle | his | yes | 3 | 20 | 27 | 13.0% | 4.22 | 0.7 | +10.03 | 64% |
-| no | 15m candle | longer | no | 9 | 90 | 104 | 9.1% | 4.38 | -1.7 | +3.10 | 6% |
-| no | 15m candle | longer | yes | 5 | 36 | 58 | 12.2% | 4.53 | -0.3 | +2.10 | 40% |
+| yes | 5m shift | his | no | 0 | 20 | 11 | 0.0% | 4.88 | -3.9 | +4.36 | 0% of runs |
+| yes | 5m shift | his | yes | 0 | 10 | 7 | 0.0% | 5.76 | -1.9 | too few | - |
+| yes | 5m shift | longer | no | 0 | 26 | 20 | 0.0% | 5.49 | -3.8 | +11.04 | 0% of runs |
+| yes | 5m shift | longer | yes | 0 | 13 | 10 | 0.0% | 5.98 | -2.7 | too few | - |
+| yes | 15m candle | his | no | 1 | 22 | 15 | 4.3% | 3.98 | -1.3 | +14.18 | 8% of runs |
+| yes | 15m candle | his | yes | 0 | 10 | 7 | 0.0% | 3.95 | -1.2 | too few | - |
+| yes | 15m candle | longer | no | 1 | 38 | 34 | 2.6% | 4.44 | -2.5 | +2.70 | 2% of runs |
+| yes | 15m candle | longer | yes | 0 | 16 | 16 | 0.0% | 4.27 | -2.3 | +12.11 | 2% of runs |
+| no | 5m shift | his | no | 3 | 41 | 42 | 6.8% | 4.93 | -2.1 | +3.72 | 2% of runs |
+| no | 5m shift | his | yes | 2 | 16 | 26 | 11.1% | 5.87 | -0.6 | +0.73 | 26% of runs |
+| no | 5m shift | longer | no | 4 | 55 | 70 | 6.8% | 5.53 | -2.4 | +4.51 | 1% of runs |
+| no | 5m shift | longer | yes | 3 | 25 | 40 | 10.7% | 5.71 | -1.2 | +2.61 | 12% of runs |
+| no | 15m candle | his | no | 7 | 49 | 47 | 12.5% | 4.12 | 0.1 | +4.80 | 48% of runs |
+| no | 15m candle | his | yes | 3 | 20 | 27 | 13.0% | 4.22 | 0.7 | +10.03 | 64% of runs |
+| no | 15m candle | longer | no | 9 | 90 | 104 | 9.1% | 4.38 | -1.7 | +3.10 | 6% of runs |
+| no | 15m candle | longer | yes | 5 | 36 | 58 | 12.2% | 4.53 | -0.3 | +2.10 | 40% of runs |
 
 ## Detail at $0.35/oz
 

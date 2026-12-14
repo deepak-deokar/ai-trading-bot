@@ -177,6 +177,11 @@ NOTES = (
 )
 
 
+def rnd(r: dict[str, Any], s: str) -> str:
+    """Random-trade columns; blank when there were too few trades to compare."""
+    return f"{r[f'random_{s}']:+.2f} | {r[f'beats_{s}']:.0%} of runs" if f"beats_{s}" in r else "too few | -"
+
+
 def report(res: dict[str, Any]) -> None:
     def name(r: dict[str, Any]) -> str:
         return f"{'yes' if r['trend'] else 'no'} | {'5m shift' if r['turn'] == 'shift' else '15m candle'} | {r['hours']} | {'yes' if r['liquidity'] else 'no'}"
@@ -187,11 +192,11 @@ def report(res: dict[str, Any]) -> None:
     L += ["## $ per 10 trades ($30 risk)", "", head + " trades | " + " | ".join(S.LABEL.values()) + " | wins | avg win | avg loss | random trades at $0.35 | better than random |", "|---|---|---|---|" + "---:|" * 10]
     for r in res["step1"]:
         x = r["c35"]
-        L.append(f"| {name(r)} | {x['trades']} | " + " | ".join(f"{r[s].get('per_10', 0):+.2f}" for s in S.SCENARIOS) + f" | {x['wins']:.0%} | {x['avg_win']:.0f} | {x['avg_loss']:.0f} | {r.get('random_c35', 0):+.2f} | {r.get('beats_c35', 0):.0%} of runs |")
+        L.append(f"| {name(r)} | {x['trades']} | " + " | ".join(f"{r[s].get('per_10', 0):+.2f}" for s in S.SCENARIOS) + f" | {x['wins']:.0%} | {x['avg_win']:.0f} | {x['avg_loss']:.0f} | {rnd(r, 'c35')} |")
     L += ["", "## Target before stop, without costs (chance is 25%)", "", head + " target | stop | 16:45 | target first | median stop $ | t | random, no costs | better than random |", "|---|---|---|---|" + "---:|" * 8]
     for r in res["step1"]:
         x = r["none"]
-        L.append(f"| {name(r)} | {x['target']} | {x['stop']} | {x['16:45']} | {x['target_first']:.1%} | {x['median_stop']:.2f} | {x['t']:.1f} | {r.get('random_none', 0):+.2f} | {r.get('beats_none', 0):.0%} |")
+        L.append(f"| {name(r)} | {x['target']} | {x['stop']} | {x['16:45']} | {x['target_first']:.1%} | {x['median_stop']:.2f} | {x['t']:.1f} | {rnd(r, 'none')} |")
     L += ["", "## Detail at $0.35/oz", "", head + " total $ | t | longest losing run | without best 5 | " + " | ".join(str(y) for y in range(2014, 2021)) + " |", "|---|---|---|---|" + "---:|" * 11]
     for r in res["step1"]:
         x = r["c35"]
