@@ -1,4 +1,4 @@
-"""4h trend leg, deep pullback, 15m turn (rules: tag before-cleanup, xauusd-video-pullback).
+"""4h trend leg, deep pullback, 15m turn (old rules: tag before-cleanup).
 
 Sells are found by running the buy rules on negated prices. A signal at candle ``k``
 uses only candles completed by the close of ``k``; the entry is the open of ``k + 1``.

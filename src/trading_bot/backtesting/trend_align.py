@@ -1,4 +1,4 @@
-"""Matching trends on several timeframes (rules: tag before-cleanup, xauusd-trend-align).
+"""Matching trends on several timeframes (old rules: tag before-cleanup).
 
 Every value is known at the close of the 15-minute candle it is attached to: higher
 timeframes contribute only candles that have already completed.
