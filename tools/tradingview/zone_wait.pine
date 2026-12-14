@@ -1,0 +1,193 @@
+//@version=6
+// 4h trend first, then an order waiting at the zone.
+// Same rules as docs/xauusd-zone-wait-plan.md. Use it on a XAUUSD 15-minute or 1-hour chart.
+// For learning and testing only. It sends no real orders.
+strategy("4h trend + waiting order at the zone", "Zone wait", overlay = true,
+     initial_capital = 3000, default_qty_type = strategy.fixed, default_qty_value = 1,
+     commission_type = strategy.commission.cash_per_contract, commission_value = 0.15,
+     slippage = 5, margin_long = 1, margin_short = 1, pyramiding = 0,
+     max_boxes_count = 300, max_labels_count = 300, max_bars_back = 4900)
+
+// ---------- settings ----------
+bool   useTrend   = input.bool(true, "Trade only when the 4h and 1h trends agree")
+string tfBig      = input.timeframe("240", "Big trend chart")
+string tfMid      = input.timeframe("60", "Middle trend chart")
+bool   useHours   = input.bool(true, "Trade only 02:00-12:00 New York")
+float  targetR    = input.float(3.0, "Target (times the risk)", minval = 0.5, step = 0.5)
+float  riskUsd    = input.float(30.0, "Risk per trade in $", minval = 1)
+float  pullAtr    = input.float(3.0, "Pullback size that makes a real high or low (ATR)", minval = 0.5, step = 0.5)
+float  stopAtr    = input.float(0.1, "Extra room behind the zone for the stop (ATR)", minval = 0, step = 0.1)
+float  minStop    = input.float(1.0, "Skip if the stop is closer than $", minval = 0)
+int    maxLosses  = input.int(3, "Stop for the day after this many losses", minval = 1)
+bool   showZones  = input.bool(true, "Draw the zones")
+
+string NY = "America/New_York"
+
+// ---------- prices as a seller sees them; for buys everything is turned upside down ----------
+sideH(int d, int i) => d < 0 ? high[i] : -low[i]
+sideL(int d, int i) => d < 0 ? low[i] : -high[i]
+
+// Bar of the lowest low (seller's view) from bar "from" to now. The first one wins a tie.
+lowestFrom(int d, int from) =>
+    int n = math.min(bar_index - from, 4800)
+    float best = 1e12
+    int at = bar_index
+    for i = n to 0
+        float v = sideL(d, i)
+        if v < best
+            best := v
+            at := bar_index - i
+    at
+
+highestFrom(int d, int from) =>
+    int n = math.min(bar_index - from, 4800)
+    float best = -1e12
+    int at = bar_index
+    for i = n to 0
+        float v = sideH(d, i)
+        if v > best
+            best := v
+            at := bar_index - i
+    at
+
+// ---------- market structure: real highs and lows, breaks by candle close ----------
+// Returns direction (1 up, -1 down), turned (true until a second break confirms the trend),
+// bar of the real high / low, its price (seller's view) and the bar of the last break.
+structure(float mult) =>
+    float a = nz(ta.sma(ta.tr(true), 14), 1e9)
+    var int d = -1
+    var bool turned = false
+    var bool pulled = false
+    var int kTop = 0
+    var int kLow = 0
+    var int known = 0
+    var float top = na
+    var float bottom = na
+    if bar_index == 0
+        top := sideH(d, 0)
+        bottom := sideL(d, 0)
+    else
+        float c = d < 0 ? close : -close
+        if c > top
+            int ext = lowestFrom(d, kTop)
+            d := -d
+            kTop := ext
+            top := sideH(d, bar_index - kTop)
+            kLow := lowestFrom(d, kTop)
+            bottom := sideL(d, bar_index - kLow)
+            pulled := false
+            turned := true
+            known := bar_index
+        else if not pulled
+            if sideL(d, 0) < bottom
+                bottom := sideL(d, 0)
+                kLow := bar_index
+            else if sideH(d, 0) >= bottom + mult * a
+                pulled := true
+        else if c < bottom
+            kTop := highestFrom(d, kLow)
+            top := sideH(d, bar_index - kTop)
+            kLow := lowestFrom(d, kTop)
+            bottom := sideL(d, bar_index - kLow)
+            pulled := false
+            turned := false
+            known := bar_index
+    [d, turned, kTop, top, known]
+
+// Trend of the last finished candle of a bigger chart: 1 up, -1 down, 0 sideways.
+trendState(float mult, bool needSecondBreak) =>
+    [d, turned, k1, p1, k2] = structure(mult)
+    int s = needSecondBreak and turned ? 0 : d
+    s[1]
+
+int big = request.security(syminfo.tickerid, tfBig, trendState(pullAtr, true), lookahead = barmerge.lookahead_on)
+int mid = request.security(syminfo.tickerid, tfMid, trendState(pullAtr, false), lookahead = barmerge.lookahead_on)
+
+// ---------- the zone on this chart ----------
+[d, turned, kTop, top, known] = structure(pullAtr)
+float atrNow = ta.sma(ta.tr(true), 14)
+bool sameAsMid = timeframe.in_seconds(tfMid) == timeframe.in_seconds()
+int midNow = sameAsMid ? d : mid
+
+var float edge = na      // seller's view
+var float far = na       // lowest price since the real high, seller's view
+var bool used = true
+var box zone = na
+bool newRange = bar_index > 100 and known != nz(known[1])
+
+if newRange
+    used := false
+    zone := na
+    edge := na
+    float low_ = 1e12
+    for i = bar_index - kTop to 0
+        float ci = d < 0 ? close[i] : -close[i]
+        bool gone = ci < top - nz(atrNow[i], 1e9)
+        if not gone or i == bar_index - kTop
+            low_ := math.min(low_, sideL(d, i))
+        if gone
+            edge := low_
+            break
+    far := sideL(d, bar_index - lowestFrom(d, kTop))
+else
+    far := math.min(nz(far, 1e12), sideL(d, 0))
+    if not na(edge) and sideH(d, 0) >= edge
+        used := true     // price has been to the zone: first pullback only
+
+// ---------- account rules ----------
+var int losses = 0
+bool newDay = timeframe.change("D")
+if newDay
+    losses := 0
+if strategy.losstrades > nz(strategy.losstrades[1])
+    losses += 1
+
+int closeMin = hour(time_close, NY) * 60 + minute(time_close, NY)
+int barMin = math.round(timeframe.in_seconds() / 60)
+bool hoursOk = not useHours or (closeMin >= 120 and closeMin < 720)
+bool nearEnd = closeMin + barMin > 16 * 60 + 45 and closeMin < 18 * 60
+bool trendOk = not useTrend or (big == d and midNow == d)
+
+// ---------- the waiting order ----------
+float limitPx = -d * edge
+float stopPx = -d * top - d * stopAtr * atrNow
+float dist = (limitPx - stopPx) * d
+float goalPx = limitPx + d * targetR * dist
+float qty = dist > 0 ? math.floor(riskUsd / dist) : 0
+bool ready = not used and not na(edge) and edge > (top + far) / 2 and trendOk and hoursOk and
+     not nearEnd and strategy.position_size == 0 and losses < maxLosses and dist >= minStop and qty >= 1
+
+if ready
+    string id = d > 0 ? "Buy" : "Sell"
+    strategy.cancel(d > 0 ? "Sell" : "Buy")
+    strategy.entry(id, d > 0 ? strategy.long : strategy.short, qty = qty, limit = limitPx)
+    strategy.exit(id + " exit", from_entry = id, stop = stopPx, limit = goalPx, comment_loss = "Stop", comment_profit = "Target")
+else if strategy.position_size == 0
+    strategy.cancel_all()
+
+if strategy.position_size != 0 and (nearEnd or newDay)
+    strategy.close_all(comment = "End of day")
+
+// ---------- drawing ----------
+color tone = d > 0 ? color.new(color.blue, 80) : color.new(color.orange, 80)
+if showZones and ready and na(zone)
+    zone := box.new(kTop, math.max(-d * top, limitPx), bar_index + 1, math.min(-d * top, limitPx), border_color = na, bgcolor = tone)
+    label.new(kTop, -d * top, d > 0 ? "Real low" : "Real high", style = d > 0 ? label.style_label_up : label.style_label_down, color = tone, textcolor = chart.fg_color, size = size.small)
+if not na(zone) and not used
+    box.set_right(zone, bar_index + 1)
+
+plot(ready ? limitPx : na, "Waiting order", color.blue, 2, plot.style_linebr)
+plot(ready ? stopPx : na, "Stop", color.red, 1, plot.style_linebr)
+plot(ready ? goalPx : na, "Target", color.green, 1, plot.style_linebr)
+
+word(int x) => x > 0 ? "UP" : x < 0 ? "DOWN" : "SIDEWAYS"
+var table info = table.new(position.top_right, 2, 4, bgcolor = color.new(color.gray, 85))
+if barstate.islast
+    table.cell(info, 0, 0, "Big trend", text_color = chart.fg_color)
+    table.cell(info, 1, 0, word(big), text_color = chart.fg_color)
+    table.cell(info, 0, 1, "Middle trend", text_color = chart.fg_color)
+    table.cell(info, 1, 1, word(midNow), text_color = chart.fg_color)
+    table.cell(info, 0, 2, "This chart", text_color = chart.fg_color)
+    table.cell(info, 1, 2, word(d), text_color = chart.fg_color)
+    table.cell(info, 0, 3, "Order", text_color = chart.fg_color)
+    table.cell(info, 1, 3, ready ? "WAITING" : "none", text_color = chart.fg_color)
