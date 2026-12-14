@@ -33,16 +33,44 @@ order-flow chapters, market phases, 1-minute scalping, mindset.
 
 ## His simplified plan (8:12): the best candidate to test
 
-One timeframe (15m), trend only, fits same-day trading. For sells:
+One timeframe (15m), trend only, fits same-day trading. Checked against the screen, where
+his checklist sits next to the EUR/USD chart. For sells:
 
-1. 15m structure is down (last BOS was down).
-2. Price pulls back above the halfway point of the swing range.
-3. A nearer swing high inside the range is swept on the way up.
-4. Sell limit at the edge of the extreme supply zone (the one at the real swing high), which
-   itself swept an earlier high when it was made.
-5. Stop just above the zone, target 3R, leave it alone. Max 3 losses a day.
+1. **Structure is down.** A 15m candle closed below the last swing low (BOS).
+2. **Draw the range** from the real swing high (highest point before that break) to the new
+   low. Wait until price climbs back above its halfway line.
+3. **Liquidity.** Inside the drop there is a smaller high, made just before the break. He
+   draws a zone there too but expects it to fail: price should run above that smaller high.
+4. **Sell limit at the lower edge of the top zone.** On screen the top zone runs from the
+   real swing high down to where the sharp drop began. In his two worked examples it covers
+   roughly the top quarter to third of the range. It counts as strong because, when it was
+   made, price had first poked above earlier highs and then dropped sharply.
+5. **Stop just above the real swing high** (the far side of the zone).
+6. **Target 3R**, full exit, no moving stop. In his examples that lands near the middle of
+   the range when the zone is thin and near the new low when it is thick.
+7. Risk 1%, at most 3 losses a day.
 
-Buys are the mirror.
+Buys are the mirror. On screen his markets are EUR/USD, AUD/USD and GBP/USD, **not gold**,
+and his hours are 2-5 pm and 7-10 pm Singapore (06:00-09:00 and 11:00-14:00 UTC).
+
+### Things the screen shows that the words hide
+
+- The three examples shown for this plan are presented as winners. No losing trade and no
+  count of trades was seen for it.
+- Zones are redrawn by eye: he shrinks one to a single candle when the stop looks too wide.
+  A test must fix one way of drawing it beforehand.
+
+### Definitions written on his slides
+
+- Uptrend swing high: the highest point that leads to the swing low. Swing low: the lowest
+  point that makes the BOS and leads to the next swing high. Small turns in between are
+  "internal structure" and do not change the trend.
+
+## His 4h + 15m version (6:53)
+
+4h gives the trend and the demand zone. On 15m inside that zone: first the market shift,
+then a sweep of the recent low, then a buy limit at the edge of the small zone that made the
+shift, stop behind it, target 3R or the nearest opposite zone.
 
 ## What our first test of the 2:27 section did differently
 
