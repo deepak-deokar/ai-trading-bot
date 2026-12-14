@@ -1,4 +1,12 @@
-# Run the zone strategy in TradingView (free account)
+# TradingView scripts (free account)
+
+- [day_trend.pine](day_trend.pine): 15m chart, trend from HH / HL / LH / LL and BOS, zones fresh
+  each day, 4h sideways rule. Rules: [plan](../../docs/xauusd-day-trend-plan.md), result:
+  [2014-2020](../../docs/xauusd-day-trend.md) (loses). Logic checked bar by bar against the Python
+  study for 2014-2016; not yet compiled in TradingView.
+- [zone_wait.pine](zone_wait.pine): the earlier 4h + 1h version, described below.
+
+# Run the zone strategy in TradingView
 
 [zone_wait.pine](zone_wait.pine) has the same rules as
 [docs/xauusd-zone-wait-plan.md](../../docs/xauusd-zone-wait-plan.md). It needs no broker and
@@ -26,4 +34,4 @@ trends agree" or the New York hours.
 - The candles shown are recent ones, from the period this project had kept unseen. Looking at
   them means they can no longer serve as a clean final check for this rule.
 - The logic was compared with the Python code (639 of 639 ranges identical, 2014-2016). The
-  script itself has not yet been compiled in TradingView.
+  script runs in TradingView (confirmed by the user, December 2026).

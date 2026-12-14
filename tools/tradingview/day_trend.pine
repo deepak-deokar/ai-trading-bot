@@ -1,0 +1,248 @@
+//@version=6
+// 15-minute day trend: higher highs / higher lows, break of structure, zones fresh each day.
+// Rules: docs/xauusd-day-trend-plan.md. Use it on a XAUUSD 15-minute chart.
+// For learning and testing only. It sends no real orders.
+strategy("Day trend + zones (15m)", "Day trend", overlay = true,
+     initial_capital = 3000, default_qty_type = strategy.fixed, default_qty_value = 1,
+     commission_type = strategy.commission.cash_per_contract, commission_value = 0.15,
+     slippage = 5, margin_long = 1, margin_short = 1, pyramiding = 0,
+     max_boxes_count = 300, max_labels_count = 500, max_lines_count = 500, max_bars_back = 4900)
+
+// ---------- settings ----------
+string G1 = "When to trade"
+bool   skipSide   = input.bool(true, "No trade when the 4h is sideways (grey background)", group = G1)
+float  adxMin     = input.float(20, "4h strength (ADX) needed", minval = 5, step = 1, group = G1)
+bool   useHours   = input.bool(true, "Open trades only 02:00-12:00 New York", group = G1)
+string G2 = "Trade"
+float  targetR    = input.float(3.0, "Target (times the risk)", minval = 0.5, step = 0.5, group = G2)
+float  riskUsd    = input.float(30.0, "Risk per trade in $", minval = 1, group = G2)
+float  minStop    = input.float(1.0, "Skip if the stop is closer than $", minval = 0, group = G2)
+int    maxLosses  = input.int(3, "Stop for the day after this many losses", minval = 1, group = G2)
+string G3 = "Structure"
+float  pullAtr    = input.float(3.0, "Pullback that makes a real high or low (average candles)", minval = 0.5, step = 0.5, group = G3)
+float  stopAtr    = input.float(0.1, "Extra room behind the zone for the stop (average candles)", minval = 0, step = 0.1, group = G3)
+string G4 = "Show on the chart"
+bool   showLabels = input.bool(true, "HH, HL, LH, LL labels", group = G4)
+bool   showBreaks = input.bool(true, "Break lines (BOS) and trend changes", group = G4)
+bool   showZones  = input.bool(true, "Zones", group = G4)
+bool   showDays   = input.bool(true, "Line at the start of each day", group = G4)
+
+string NY = "America/New_York"
+
+// ---------- prices as a seller sees them; for buys everything is turned upside down ----------
+sideH(int d, int i) => d < 0 ? high[i] : -low[i]
+sideL(int d, int i) => d < 0 ? low[i] : -high[i]
+
+// Bar of the lowest low (seller's view) from bar "from" to now. The first one wins a tie.
+lowestFrom(int d, int from) =>
+    int n = math.min(bar_index - from, 4800)
+    float best = 1e12
+    int at = bar_index
+    for i = n to 0
+        float v = sideL(d, i)
+        if v < best
+            best := v
+            at := bar_index - i
+    at
+
+highestFrom(int d, int from) =>
+    int n = math.min(bar_index - from, 4800)
+    float best = -1e12
+    int at = bar_index
+    for i = n to 0
+        float v = sideH(d, i)
+        if v > best
+            best := v
+            at := bar_index - i
+    at
+
+// ---------- market structure ----------
+// d: 1 up, -1 down. turned: true after a trend change until the next break confirms it.
+// kTop, top: the real high (down) or real low (up) that protects the trend, seller's view.
+// known: bar of the last break. brokenBar, brokenPx: the level that was broken (real price).
+structure(float mult) =>
+    float a = nz(ta.sma(ta.tr(true), 14), 1e9)
+    var int d = -1
+    var bool turned = true
+    var bool pulled = false
+    var int kTop = 0
+    var int kLow = 0
+    var int known = 0
+    var float top = na
+    var float bottom = na
+    var int brokenBar = 0
+    var float brokenPx = na
+    if bar_index == 0
+        top := sideH(d, 0)
+        bottom := sideL(d, 0)
+    else
+        float c = d < 0 ? close : -close
+        if c > top
+            brokenBar := kTop
+            brokenPx := -d * top
+            int ext = lowestFrom(d, kTop)
+            d := -d
+            kTop := ext
+            top := sideH(d, bar_index - kTop)
+            kLow := lowestFrom(d, kTop)
+            bottom := sideL(d, bar_index - kLow)
+            pulled := false
+            turned := true
+            known := bar_index
+        else if not pulled
+            if sideL(d, 0) < bottom
+                bottom := sideL(d, 0)
+                kLow := bar_index
+            else if sideH(d, 0) >= bottom + mult * a
+                pulled := true
+        else if c < bottom
+            brokenBar := kLow
+            brokenPx := -d * bottom
+            kTop := highestFrom(d, kLow)
+            top := sideH(d, bar_index - kTop)
+            kLow := lowestFrom(d, kTop)
+            bottom := sideL(d, bar_index - kLow)
+            pulled := false
+            turned := false
+            known := bar_index
+    [d, turned, kTop, top, known, brokenBar, brokenPx]
+
+// Strength of the last finished 4h candle.
+strength() =>
+    [plus, minus, power] = ta.dmi(14, 14)
+    power[1]
+
+float adx4h = request.security(syminfo.tickerid, "240", strength(), lookahead = barmerge.lookahead_on)
+bool sideways = na(adx4h) or adx4h < adxMin
+
+[d, turned, kTop, top, known, brokenBar, brokenPx] = structure(pullAtr)
+float atrNow = ta.sma(ta.tr(true), 14)
+bool newBreak = bar_index > 100 and known != nz(known[1])
+
+// ---------- a new trading day starts at 17:00 New York: old zones end ----------
+bool newDay = timeframe.change("D")
+var int dayStart = 0
+var int losses = 0
+if newDay
+    dayStart := bar_index
+    losses := 0
+    if showDays
+        line.new(bar_index, low, bar_index, high, extend = extend.both, color = color.new(color.gray, 60), style = line.style_dotted)
+if strategy.losstrades > nz(strategy.losstrades[1])
+    losses += 1
+
+// ---------- higher highs, higher lows, breaks ----------
+var float lastHigh = na
+var float lastLow = na
+color upCol = color.teal
+color dnCol = color.red
+
+if newBreak
+    float point = -d * top      // the real low of an uptrend or real high of a downtrend
+    if turned
+        // the trend changed: this point is the end of the old trend
+        if d > 0
+            if showLabels
+                label.new(kTop, point, na(lastLow) ? "Low" : point > lastLow ? "HL" : "LL", style = label.style_label_up, color = color.new(dnCol, 70), textcolor = chart.fg_color, size = size.small)
+            lastLow := point
+        else
+            if showLabels
+                label.new(kTop, point, na(lastHigh) ? "High" : point > lastHigh ? "HH" : "LH", style = label.style_label_down, color = color.new(upCol, 70), textcolor = chart.fg_color, size = size.small)
+            lastHigh := point
+    else if d > 0
+        // the trend goes on up: the broken high, then the low that led to the break
+        if showLabels
+            label.new(brokenBar, brokenPx, na(lastHigh) ? "High" : brokenPx > lastHigh ? "HH" : "LH", style = label.style_label_down, color = color.new(upCol, 70), textcolor = chart.fg_color, size = size.small)
+            label.new(kTop, point, na(lastLow) ? "Low" : point > lastLow ? "HL" : "LL", style = label.style_label_up, color = color.new(upCol, 70), textcolor = chart.fg_color, size = size.small)
+        lastHigh := brokenPx
+        lastLow := point
+    else
+        if showLabels
+            label.new(brokenBar, brokenPx, na(lastLow) ? "Low" : brokenPx > lastLow ? "HL" : "LL", style = label.style_label_up, color = color.new(dnCol, 70), textcolor = chart.fg_color, size = size.small)
+            label.new(kTop, point, na(lastHigh) ? "High" : point > lastHigh ? "HH" : "LH", style = label.style_label_down, color = color.new(dnCol, 70), textcolor = chart.fg_color, size = size.small)
+        lastLow := brokenPx
+        lastHigh := point
+    if showBreaks
+        line.new(brokenBar, brokenPx, bar_index, brokenPx, color = turned ? color.orange : d > 0 ? upCol : dnCol, width = 1, style = turned ? line.style_dashed : line.style_solid)
+        label.new(bar_index, brokenPx, turned ? "Trend change" : "BOS", style = label.style_none, textcolor = turned ? color.orange : d > 0 ? upCol : dnCol, size = size.small)
+
+// ---------- today's zone ----------
+var float edge = na      // near edge, seller's view
+var float far = na       // furthest price since the real point, seller's view
+var bool used = true
+var box zone = na
+
+if newBreak
+    used := false
+    zone := na
+    edge := na
+    float low_ = 1e12
+    for i = bar_index - kTop to 0
+        float ci = d < 0 ? close[i] : -close[i]
+        bool gone = ci < top - nz(atrNow[i], 1e9)
+        if not gone or i == bar_index - kTop
+            low_ := math.min(low_, sideL(d, i))
+        if gone
+            edge := low_
+            break
+    far := sideL(d, bar_index - lowestFrom(d, kTop))
+else
+    far := math.min(nz(far, 1e12), sideL(d, 0))
+    if not na(edge) and sideH(d, 0) >= edge
+        used := true     // price has been to the zone: first visit only
+
+bool today = known >= dayStart and kTop >= dayStart
+bool zoneOn = today and not turned and not used and not na(edge) and edge > (top + far) / 2
+
+float limitPx = -d * edge
+float stopPx = -d * top - d * stopAtr * atrNow
+float dist = (limitPx - stopPx) * d
+float goalPx = limitPx + d * targetR * dist
+float qty = dist > 0 ? math.floor(riskUsd / dist) : 0
+
+if showZones and zoneOn and na(zone)
+    zone := box.new(kTop, math.max(-d * top, limitPx), bar_index + 1, math.min(-d * top, limitPx), border_color = na, bgcolor = d > 0 ? color.new(color.blue, 80) : color.new(color.orange, 80), text = d > 0 ? "BUY zone" : "SELL zone", text_size = size.small, text_color = chart.fg_color, text_halign = text.align_left)
+if not na(zone) and zoneOn
+    box.set_right(zone, bar_index + 1)
+
+// ---------- the waiting order ----------
+int closeMin = hour(time_close, NY) * 60 + minute(time_close, NY)
+int barMin = math.round(timeframe.in_seconds() / 60)
+bool hoursOk = not useHours or (closeMin >= 120 and closeMin < 720)
+bool nearEnd = closeMin + barMin > 16 * 60 + 45 and closeMin < 18 * 60
+bool sideOk = not skipSide or not sideways
+bool sizeOk = dist >= minStop and qty >= 1
+bool ready = zoneOn and sideOk and hoursOk and not nearEnd and strategy.position_size == 0 and
+     losses < maxLosses and sizeOk
+
+if ready
+    string id = d > 0 ? "Buy" : "Sell"
+    strategy.cancel(d > 0 ? "Sell" : "Buy")
+    strategy.entry(id, d > 0 ? strategy.long : strategy.short, qty = qty, limit = limitPx)
+    strategy.exit(id + " exit", from_entry = id, stop = stopPx, limit = goalPx, comment_loss = "Stop", comment_profit = "Target")
+else if strategy.position_size == 0
+    strategy.cancel_all()
+
+if strategy.position_size != 0 and (nearEnd or newDay)
+    strategy.close_all(comment = "End of day")
+
+// ---------- what you see ----------
+bgcolor(skipSide and sideways ? color.new(color.gray, 88) : na, title = "4h sideways")
+bool readyBefore = ready[1]
+bool fresh = ready and readyBefore and not newBreak      // keeps lines of two orders apart
+plot(fresh ? limitPx : na, "Waiting order", color.blue, 2, plot.style_linebr)
+plot(fresh ? stopPx : na, "Stop", color.red, 1, plot.style_linebr)
+plot(fresh ? goalPx : na, "Target", color.green, 1, plot.style_linebr)
+
+string why = strategy.position_size != 0 ? "In a trade" : not today ? "No zone today yet" : turned ? "Wait: trend just changed" :
+     used ? "Zone already visited" : not zoneOn ? "Zone not in the cheap half" : not sideOk ? "4h is sideways" :
+     not hoursOk or nearEnd ? "Outside trading hours" : losses >= maxLosses ? "3 losses: done today" :
+     not sizeOk ? "Stop too far or too close" : "ORDER WAITING"
+var table info = table.new(position.bottom_right, 2, 3, bgcolor = color.new(color.gray, 85))
+if barstate.islast
+    table.cell(info, 0, 0, "15m trend", text_color = chart.fg_color)
+    table.cell(info, 1, 0, (d > 0 ? "UP" : "DOWN") + (turned ? " (not confirmed)" : ""), text_color = chart.fg_color)
+    table.cell(info, 0, 1, "4h market", text_color = chart.fg_color)
+    table.cell(info, 1, 1, sideways ? "SIDEWAYS" : "MOVING", text_color = chart.fg_color)
+    table.cell(info, 0, 2, "Now", text_color = chart.fg_color)
+    table.cell(info, 1, 2, why, text_color = chart.fg_color)
