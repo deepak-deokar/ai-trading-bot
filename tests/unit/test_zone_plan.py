@@ -90,3 +90,15 @@ def test_walk_prices_stop_target_and_costs() -> None:
     loss = Z.walk(px, 1, 1, 4, 100.1, 99.1, 103.1, 30.0)
     assert loss is not None and loss.reason == "stop"
     assert loss.exit <= 99.1 and loss.pnl < -30
+
+
+def test_turn_needs_a_close_below_the_last_small_low() -> None:
+    h = np.array([1, 2, 3, 4, 3.5, 3, 4, 5, 6, 5.5, 4.5, 2.4, 2.0])
+    low = h - 0.5
+    s = Z.Side(h, h, low, low + 0.1)
+    small_low = np.zeros(len(h), dtype=bool)
+    small_low[5] = True  # price 2.5, before the peak at candle 8
+    assert Z.find_turn(s, small_low, 6, 12, 7.0, 6) == 11
+    assert Z.find_turn(s, small_low, 6, 12, 5.8, 6) == -1  # real high broken first
+    assert Z.find_turn(s, small_low, 6, 10, 7.0, 6) == -1  # too late
+    assert Z.candle_turn(s, 7, 12, 7.0) == 9

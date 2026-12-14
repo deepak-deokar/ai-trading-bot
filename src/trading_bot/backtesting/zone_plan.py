@@ -124,6 +124,43 @@ def inner_swing(s: Side, swing: Array, k_start: int, k: int, edge: float) -> boo
     return bool((s.h[j] < edge).any())
 
 
+def directions(ranges: list[Range], n: int) -> Array:
+    """Trend known at each candle's close."""
+    out = np.zeros(n, dtype=int)
+    for r in ranges:
+        out[r.known : r.end + 1] = r.direction
+    return out
+
+
+def find_turn(
+    s: Side, swing_low: Array, k_touch: int, last: int, top: float, back: int
+) -> int:
+    """Seller's view: after the touch, the first candle closing below the last swing
+    low made before the highest point so far. ``back`` candles before the touch may
+    hold that swing. -1 if none by ``last`` or if price passes ``top`` first."""
+    a = max(0, k_touch - back)
+    k_high = a + int(np.argmax(s.h[a : k_touch + 1]))
+    for k in range(k_touch, min(last, len(s.c) - 1) + 1):
+        if s.h[k] > top:
+            return -1
+        if s.h[k] >= s.h[k_high]:
+            k_high = k
+        j = np.flatnonzero(swing_low[a : min(k_high, k - 1)])
+        if len(j) and s.c[k] < s.low[a + int(j[-1])]:
+            return k
+    return -1
+
+
+def candle_turn(s: Side, k_touch: int, last: int, top: float) -> int:
+    """Seller's view: the first candle closing below the low of the one before."""
+    for k in range(k_touch, min(last, len(s.c) - 1) + 1):
+        if s.h[k] > top:
+            return -1
+        if s.c[k] < s.low[k - 1]:
+            return k
+    return -1
+
+
 # ---------------------------------------------------------------- execution
 @dataclass(frozen=True)
 class Trade:
