@@ -57,3 +57,14 @@ the 50% goal.
 The trends overlap: a 4-hour uptrend is built from the same rising 15-minute candles, so
 agreement is common and partly automatic. It says what already happened. I expect an
 edge well under the $0.55 per ounce cost, perhaps none.
+
+## Amendment 1: one check on 2021-2022 at the lower costs (written before running it)
+
+No version passed step 1 at Equiti costs, so this check was not due under the original
+rules. At the lower costs a friend of the user reports ($0.35 per ounce, unconfirmed), one
+lead stayed positive on 2014-2020: swing trends matching on 4h + 1h + 15m, pullback
+entry, out at 16:45. It is run once on 2021-2022, unchanged, with both stops (ATR and swing).
+
+**Keep or drop:** keep only if the ATR-stop version makes money at $0.35 **and** beats at least 95%
+of random runs at that cost. Otherwise the idea is dropped. The swing stop is shown but
+does not decide. About 90 trades are expected: enough to reject, not to prove.
