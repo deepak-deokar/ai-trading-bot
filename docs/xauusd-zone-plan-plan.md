@@ -68,3 +68,11 @@ stops and time exits, and on entry too, to keep the totals comparable.
 
 Similar "price returns to a level" ideas matched chance on gold. I expect about 25% winners
 and a loss about equal to the costs. With the liquidity rules there may be few trades.
+
+## Amendment 1 (before any gold data was used)
+
+On made-up price paths the halfway rule gave only 3 breaks in 3,000 candles: after a long
+move nothing counts as a pullback, so the range keeps growing. His charts show new
+breaks about every day, and in his second example (8:24) a bounce of roughly 3-4 candle
+heights already makes a finished low. New rule: L is a **finished swing low once price has
+climbed at least 3 ATR(14) above it**. The zone's edge must still be above halfway.

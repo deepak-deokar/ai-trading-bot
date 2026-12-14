@@ -31,7 +31,9 @@ order-flow chapters, market phases, 1-minute scalping, mindset.
 - He says to backtest and forward test every plan. No test results for his plans appear in
   the parts read.
 
-## His simplified plan (8:12): the best candidate to test
+## His simplified plan (8:12)
+
+Tested on 2014-2020 gold: [no better than chance](xauusd-zone-plan.md).
 
 One timeframe (15m), trend only, fits same-day trading. Checked against the screen, where
 his checklist sits next to the EUR/USD chart. For sells:
