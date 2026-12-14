@@ -33,7 +33,7 @@ order-flow chapters, market phases, 1-minute scalping, mindset.
 
 ## His simplified plan (8:12)
 
-Tested on 2014-2020 gold: [no better than chance](xauusd-zone-plan.md).
+Tested on 2014-2020 gold: no better than chance (in tag before-cleanup-2026-12-14).
 
 One timeframe (15m), trend only, fits same-day trading. Checked against the screen, where
 his checklist sits next to the EUR/USD chart. For sells:
@@ -76,7 +76,7 @@ shift, stop behind it, target 3R or the nearest opposite zone.
 
 ## What our first test of the 2:27 section did differently
 
-[That test](xauusd-video-pullback.md) used any candle higher / lower than 2 neighbours as a
+That test (in tag before-cleanup-2026-12-14) used any candle higher / lower than 2 neighbours as a
 swing instead of his "real" swings, entered after a small higher low instead of with a limit
 order at the zone, did not require a sweep, and allowed entries in Asian hours. It remains a
 fair test of its own written rules, but it is not a test of this plan.

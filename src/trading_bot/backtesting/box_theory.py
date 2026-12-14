@@ -1,4 +1,4 @@
-"""Box-theory breakout scalping on XAUUSD (rules: docs/xauusd-box-theory-plan.md).
+"""Box-theory breakout scalping on XAUUSD (rules: tag before-cleanup, xauusd-box-theory).
 
 Pieces:
   * ``build_candles``  1/3/5/15-minute mid candles on the New York clock, with tick

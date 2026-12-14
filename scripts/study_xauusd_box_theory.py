@@ -1,7 +1,7 @@
 # ruff: noqa: E501
 """Box-theory scalping on XAUUSD: 432 variants plus the spec's comparisons.
 
-Rules: docs/xauusd-box-theory-plan.md (written before running, amendment 1).
+Rules: docs/xauusd-box-theory-plan.md (in tag before-cleanup-2026-12-14) (written before running, amendment 1).
 Step 1 on 2014-2020; step 2 (2021-2022) only for variants passing step 1; step 3
 (2023-2024) once, only for the chosen variant. 2025-2026 never loaded.
 

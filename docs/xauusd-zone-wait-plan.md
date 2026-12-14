@@ -1,6 +1,6 @@
 # Order waiting at the zone, 4h trend first: rules (written before any result)
 
-The user's correction of the [turn version](xauusd-zone-turn-plan.md): that test entered at
+The user's correction of the turn version (in tag before-cleanup-2026-12-14): that test entered at
 the next candle's price after the turn, far above the zone, and it wanted the 15m trend to
 agree at the very moment of a pullback, although a pullback on a big chart is an opposite trend on a small one.
 
