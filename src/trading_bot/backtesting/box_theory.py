@@ -338,7 +338,13 @@ def lots_for(risk_usd: float, stop_dist: float, slip: float) -> float:
     return float(np.floor(raw / 0.01 + 1e-9) * 0.01)
 
 
-def simulate(cd: Candles, px: Prices, p: Plan, risk_usd: float = 15.0) -> Fill | None:
+def simulate(
+    cd: Candles,
+    px: Prices,
+    p: Plan,
+    risk_usd: float = 15.0,
+    max_hold: int = MAX_HOLD,
+) -> Fill | None:
     e = p.entry_k
     if e >= len(cd) or e < 1 or cd.day[e] != cd.day[e - 1]:
         return None
@@ -364,7 +370,7 @@ def simulate(cd: Candles, px: Prices, p: Plan, risk_usd: float = 15.0) -> Fill |
     last = e
     while (
         last + 1 < len(cd)
-        and last + 1 - e < MAX_HOLD
+        and last + 1 - e < max_hold
         and cd.day[last + 1] == cd.day[e]
         and not _past_flat(cd, last + 1)
     ):
