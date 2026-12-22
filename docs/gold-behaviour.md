@@ -69,3 +69,37 @@ sell counted separately). $ are for $30 risk, after $0.35 an ounce; middle stop 
   noticed. News times, other markets and real order flow are not in the data.
 
 Code: `src/trading_bot/backtesting/behaviour.py`, `scripts/study_gold_behaviour.py`.
+
+## How gold moves, 2014-2020
+
+A description, not a trade test. "Normal day" is the average high-low range of the last 20 days.
+Times are New York. From `scripts/describe_gold_behaviour.py`.
+
+**When.** The three hours from 08:00 each move about a third of a normal day; most other hours
+11-20%. The high of the day is made in 08:00-12:00 on 30% of days, the low on 32%.
+
+**How far from any moment** (% of a normal day):
+
+| Next | Usual furthest move one way | 1 time in 5 it is more than | Usual move against a buy |
+|---|---:|---:|---:|
+| 1 hour | 12 | 21 | 7 |
+| 2 hours | 17 | 30 | 10 |
+| 4 hours | 26 | 44 | 15 |
+
+After a busy last hour the next 4 hours usually move 33%, after a quiet one 22%.
+
+**After a one-hour move** of half an hourly ATR or more, the next hour turns back 53% of the time
+(52-55% in every year). But the average result of betting on it is $0.01 an ounce before costs:
+when the move goes on, it goes on further than it turns back.
+
+**After a strong 4-hour move**, it goes half as far again before giving half back 51% of the time
+(chance 50%). Once half has been given back: 37% make a new high or low that day, 39% give all of
+it back, 24% neither.
+
+**Quiet and wild days.** 21% of days are wild (1.3 times normal). After a wild day 25%, after a quiet
+day 19%. After a busy Asian session the rest of the day usually moves 92% of normal, otherwise 78-79%.
+
+**A 1:2 trade from any moment**, stop 1.5 hourly ATR, until 16:45: buys reach the target 21%, the stop
+52%, neither 27%. The target usually takes 5 h 45 min, the stop 3 h 40 min.
+
+**In short:** when and how far gold moves has patterns. Which way it moves is close to 50/50.
