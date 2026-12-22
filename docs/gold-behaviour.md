@@ -242,3 +242,55 @@ out trades closed at 16:45; chance is 33%.
   -$12 to -$13 and no conclusion changed.
 
 Code: `scripts/study_gold_paths.py` (refuses 2024 and later).
+
+## Statistics of how gold moves, 2014-2020 (22 December 2026)
+
+No trades. Real dollars an ounce, New York time. From `scripts/gold_statistics.py`; run it for every number.
+
+**Definitions.** *Furthest movement*: from the price now to the highest or lowest price inside the window,
+whichever is further. *Usual*: the median, half of cases are bigger. *1 in 5*: one case in five is bigger.
+*Hourly ATR*: average range of the last 14 one-hour candles (median $2.72). *Strong move*: 1 ATR or more in 1
+hour, 2 or more in 4 hours. *Continues / reverses*: price ends the next window of equal length further on
+/ back. *Quiet*: range in the lowest fifth for that clock time. *Quiet stretch*: 1 hour or more inside
+20% of a normal day. *Busy hour*: range 1.5 times the average of that clock hour over 20 days. *Wild
+day*: 1.3 times the average range of the last 20 days.
+
+**How far**
+
+| Window | Usual | 1 in 5 | Up, usual / 1 in 5 | Down, usual / 1 in 5 | 2017 usual | 2020 usual | Usual, % of price | After a strong hour |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 15 min | 0.89 | 1.72 | 0.48 / 1.15 | 0.48 / 1.15 | 0.71 | 1.76 | 0.07 | 1.37 |
+| 30 min | 1.29 | 2.47 | 0.70 / 1.66 | 0.70 / 1.67 | 1.01 | 2.49 | 0.10 | 1.89 |
+| 1 h | 1.88 | 3.57 | 1.02 / 2.39 | 1.03 / 2.43 | 1.47 | 3.57 | 0.14 | 2.63 |
+| 2 h | 2.78 | 5.22 | 1.53 / 3.50 | 1.54 / 3.56 | 2.17 | 5.20 | 0.21 | 3.61 |
+| 4 h | 4.19 | 7.68 | 2.31 / 5.17 | 2.34 / 5.30 | 3.23 | 7.78 | 0.32 | 5.02 |
+| 8 h | 6.50 | 11.37 | 3.57 / 7.88 | 3.69 / 7.95 | 4.96 | 11.71 | 0.49 | 7.57 |
+
+**After a large move** (next window of equal length; average sizes)
+
+| First move | Middle size | Continues | Size if it continues | Size if it reverses |
+|---|---:|---:|---:|---:|
+| 1 h, 0.5-1 ATR | 1.80 | 47% | 1.73 | 1.61 |
+| 1 h, 1-2 ATR | 3.28 | 47% | 2.18 | 1.85 |
+| 1 h, 2-3 ATR | 5.78 | 48% | 2.70 | 2.27 |
+| 1 h, 3+ ATR | 9.40 | 51% | 3.74 | 2.90 |
+| 4 h, 1-2 ATR | 3.43 | 50% | 3.79 | 3.47 |
+| 4 h, 2-3 ATR | 5.88 | 49% | 4.05 | 3.61 |
+| 4 h, 3-4 ATR | 8.70 | 49% | 4.71 | 4.10 |
+| 4 h, 4+ ATR | 13.51 | 48% | 4.79 | 4.23 |
+
+Followed until price gives half the first move back: after 1 h moves a continuation usually runs $3.02 in 45
+minutes, a reversal $2.98 in 60; after 4 h moves $5.11 in 105 and $4.91 in 150.
+
+**Quiet periods.** Next hour's range after a quiet 1 / 2 / 4 / 8 hours: 82 / 81 / 81 / 83% of usual, after wide
+ones 127-130%. Big moves (1.5 times usual) in the next 4 hours: 13-16% after quiet, 30-31% after wide.
+Quiet stretches last 105 minutes in the middle case, 1 in 5 over 195; about half end in any further
+hour. Length does not matter: the next 4 hours go $2.55-3.06 past the edge whatever the length.
+Price comes back through the whole range in 41% of cases after 60-90 minutes, 25% after 6 hours.
+
+**High volatility.** 14% of hours are busy. After one, the next hour is busy 33% of the time (11%
+after other hours), 25% after 4 hours, 21% after 24. Range against average: 121% after 1 hour, 106%
+after 3, 101% after 8; other hours 83-86%. After 1 / 2 / 3 / 4 / 5+ busy 15-minute candles in a row the
+next is busy 29 / 41 / 50 / 62 / 75%. Next hour busy again by session: Asia 34%, London 27%, New York morning 29%,
+afternoon 40%. Busy hours are one-directional 52% of the time (normal 30%, quiet 17%), up 50% of the time.
+Wild days: 21%; the next day is wild 27% of the time (20% after other days); 78% stand alone.
