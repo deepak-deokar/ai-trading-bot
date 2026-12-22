@@ -1,6 +1,6 @@
 # Gold project: what we tried and what we know
 
-Updated 14 December 2026. Goal: a same-day gold (XAUUSD) strategy that makes money after
+Updated 22 December 2026. Goal: a same-day gold (XAUUSD) strategy that makes money after
 costs on a $3,000 account, risking $30 a trade.
 
 **Result: we did not find one. Do not trade any of these with real money.**
@@ -29,6 +29,10 @@ Tested on real gold prices, mostly 2014-2020 or 2014-2022, some to 2024.
    months, and lost $4,412 over the 7 years.
 4. **Check any strategy** for costs, number of trades, margin calls, and whether one big trade made
    all the profit.
+5. **Wider stops alone do not fix it.** In 449 zone trades (2014-2020, target twice the stop), 298 were
+   stopped out and 90 of those reached the target later the same day. That is 30%, against 28% for random
+   trades. With stops two and three times wider and the same $30 risk, the loss per 10 trades shrank from
+   $82 to $57 and $36, still worse than random trades.
 
 ## Rules worth keeping
 
