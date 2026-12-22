@@ -154,7 +154,7 @@ class Outcomes:
     unclear: float  # share of trades with stop and target in one minute
 
 
-def outcomes(mk: Market) -> Outcomes:
+def outcomes(mk: Market, holds: tuple[int, ...] = HOLDS) -> Outcomes:
     c, wall = mk.c, mk.wall
     after = (c.wall + 15 - DAY_START) % 1440
     ok = (after >= FIRST_CLOSE) & (after <= LAST_CLOSE) & (mk.atr1h > 0)
@@ -165,7 +165,7 @@ def outcomes(mk: Market) -> Outcomes:
     flat = np.searchsorted(wall, flat_wall)
     good = (wall[i] - (c.wall[k] + 15) <= 5) & (flat < len(wall)) & (flat - i > 60)
     k, i, flat = k[good], i[good], flat[good]
-    shape = (len(k), 2, len(STOPS), len(HOLDS))
+    shape = (len(k), 2, len(STOPS), len(holds))
     gross, net = np.zeros(shape), np.zeros(shape)
     how, minutes = np.zeros(shape, dtype=np.int8), np.zeros(shape, dtype=np.int32)
     dist = mk.atr1h[k][:, None] * np.array(STOPS)
@@ -176,7 +176,7 @@ def outcomes(mk: Market) -> Outcomes:
         e = op[a]
         up = np.maximum.accumulate(hi[a:b] - e)
         down = np.maximum.accumulate(e - lo[a:b])
-        ends = [min(b - a, int(np.searchsorted(wall[a:b], wall[a] + q))) for q in HOLDS]
+        ends = [min(b - a, int(np.searchsorted(wall[a:b], wall[a] + q))) for q in holds]
         for side, (fav, adv, d) in enumerate(((up, down, 1), (down, up, -1))):
             for s in range(len(STOPS)):
                 size = float(dist[r, s])
@@ -202,6 +202,50 @@ def outcomes(mk: Market) -> Outcomes:
                             how[r, side, s, q] = code
                             minutes[r, side, s, q] = j
     return Outcomes(k, dist, gross, net, how, minutes, both / max(how.size, 1))
+
+
+def facing(x: pd.DataFrame, d: Array) -> pd.DataFrame:
+    """The same measurements seen from a move in direction ``d`` (+1 or -1)."""
+    out: dict[str, Array] = {}
+    up = d > 0
+    for name in x:
+        v = x[name].to_numpy()
+        if name in SIGNED:
+            out[name] = v * d
+        elif name == "close position":
+            out[name] = np.where(up, v, 1 - v)
+        elif name in PAIRED:
+            other, ahead, behind = PAIRED[name]
+            w = x[other].to_numpy()
+            out[ahead], out[behind] = np.where(up, v, w), np.where(up, w, v)
+        elif name not in {q[0] for q in PAIRED.values()}:
+            out[name] = v
+    return pd.DataFrame(out)
+
+
+SIGNED = {
+    "candle body",
+    "move 1h",
+    "move 4h",
+    "move 1 day",
+    "move 5 days",
+    "change in speed",
+    "candles in a row",
+    "straightness 4h",
+    "trend against 4h average",
+}
+PAIRED = {
+    "upper wick": ("lower wick", "wick ahead", "wick behind"),
+    "tests of day high": ("tests of day low", "tests ahead", "tests behind"),
+    **{
+        f"distance to {n} high": (
+            f"distance to {n} low",
+            f"room ahead, {n}",
+            f"room behind, {n}",
+        )
+        for n in ("4h", "today's", "yesterday's", "20-day")
+    },
+}
 
 
 # ---------------------------------------------------------------- statistics

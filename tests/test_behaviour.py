@@ -76,3 +76,23 @@ def test_score_finds_a_planted_effect_and_counts_days() -> None:
     mean, t, n, days = H.score(code, 2, y, day, 100, 50)
     assert n.tolist() == [1500, 1500] and days.tolist() == [300, 300]
     assert t[1] > 5 and abs(t[0]) < 3 and mean[1] == pytest.approx(0.3, abs=0.1)
+
+
+def test_facing_mirrors_a_falling_market() -> None:
+    """Upside-down prices seen from a fall look like the original seen from a rise."""
+    bars = make_bars()
+    flipped = {k: v for k, v in bars.items() if not k.startswith(("bid", "ask"))}
+    for side, other in (("bid", "ask"), ("ask", "bid")):
+        for p, q in (
+            ("open", "open"),
+            ("close", "close"),
+            ("high", "low"),
+            ("low", "high"),
+        ):
+            flipped[f"{side}_{p}"] = 2600 - bars[f"{other}_{q}"]
+    a = H.features(H.market(bars), spread(bars))
+    b = H.features(H.market(flipped), spread(flipped))
+    one = np.ones(len(a))
+    x, y = H.facing(a, one), H.facing(b, -one)
+    assert list(x) == list(y) and len(x.columns) == len(a.columns)
+    np.testing.assert_allclose(x[3000:], y[3000:], atol=1e-6)

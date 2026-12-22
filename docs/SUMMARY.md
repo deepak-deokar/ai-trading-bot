@@ -21,6 +21,7 @@ Tested on real gold prices, mostly 2014-2020 or 2014-2022, some to 2024.
 | Buying during Asian hours after a fall | The steadiest, but only about $25-45 a year |
 | TradingView's "Volatility expansion close" | About zero before costs, large loss after |
 | Searching every 15-minute candle for any helpful condition, 1:2 target | Nothing beat luck, alone, in pairs or with AI ([details](gold-behaviour.md)) |
+| What separates moves that go on from moves that turn back, with AI | Almost no difference beforehand; the best findings did not hold on 2021-2022 ([details](gold-behaviour.md)) |
 
 ## What we learned
 

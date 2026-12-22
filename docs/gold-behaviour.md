@@ -133,3 +133,45 @@ on earlier years only, cut-off from the year before. In 2021-2022 it must make m
 t of 2.4 or more counts as repeatable; t of 1.65-2.4 as promising, and then 2023-2024 is opened once
 and all of 2021-2024 must reach 2.4; anything less and it is dropped. We also report it taking one
 trade at a time.
+
+### Result (22 December 2026)
+
+**Nothing was repeatable on 2021-2022. 2023 and later were not opened. This search is finished.**
+
+**The two groups were almost the same beforehand.** 49,731 strong one-hour moves, 46.9% went on.
+Chance of going on, lowest fifth to highest fifth of each measurement:
+
+| Measurement | Lowest | Highest |
+|---|---:|---:|
+| Last candle's strength in the move's direction | 49.3% | 46.2% |
+| Closed near the end of its candle | 48.7% | 45.3% |
+| Distance behind, to the 20-day extreme | 45.3% | 49.5% |
+| Last 2 hours' range against the last day's | 45.9% | 48.9% |
+| Trend in the same direction | 44.6% | 47.9% |
+| Activity | 47.0% | 46.5% |
+| Change in speed | 47.4% | 47.3% |
+
+The first five differences are real by the |t| 3.3 rule, but no group reached 50%, and none was worth
+more than $0.15 an ounce against costs of $0.35. The biggest gap was the first session (18:15-20:00):
+41.9% went on, about $0.26 an ounce in favour of turning back, still below costs.
+
+**What looked best on 2014-2020, then on unseen 2021-2022** ($ per 10 trades, after costs):
+
+| Finding | 2014-2020 | 2021-2022 | t (needs 2.4) |
+|---|---:|---:|---:|
+| With the move: range already wide, little of today's range used | +19 | +11 | 1.5 |
+| With the move: middle distance to today's and 20-day extremes ahead | +9 | -25 | -0.7 |
+| With the move: far from the 20-day extreme behind, it was not tested | +15 | -14 | 0.2 |
+| With the move: range already wide, early sessions | +11 | -3 | 0.6 |
+| With the move: middle trend, some room behind today | +4 | -26 | -1.0 |
+| First search: sell near the 20-day low in low volatility | +35 | +9 | 0.2 |
+| AI, its best 10% (found on 2017-2020) | +16 | -39 | -1.1 |
+
+- Random trades made -$23 (with) and -$29 (against) per 10 on 2014-2020, -$14 and -$12 on 2021-2022.
+- One pair beat the luck check (wide range and many tests of the extreme ahead, with the move) but made
+  only +$2 per 10 and had 4 good years of 7, so it was not among the checks.
+- The AI beat 99% of shuffled runs on 2017-2020, then lost. One trade at a time it made -$81 in
+  2017-2020 and -$1,665 in 2021-2022.
+- 2021-2022 has now been used and is no longer unseen.
+
+Code: `scripts/study_gold_moves.py`.
