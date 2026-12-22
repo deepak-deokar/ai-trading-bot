@@ -96,3 +96,34 @@ def test_facing_mirrors_a_falling_market() -> None:
     x, y = H.facing(a, one), H.facing(b, -one)
     assert list(x) == list(y) and len(x.columns) == len(a.columns)
     np.testing.assert_allclose(x[3000:], y[3000:], atol=1e-6)
+
+
+def test_follow_agrees_with_outcomes() -> None:
+    mk = H.market(make_bars())
+    out = H.outcomes(mk)
+    flat = H.flat_minute(mk, mk.c.day[out.k])
+    for r in range(300, len(out.k), 211):
+        i = int(mk.c.i1[out.k[r]])
+        for side, d in enumerate((1, -1)):
+            gross, net, how, end = H.follow(mk, i, int(flat[r]), d, out.dist[r, 1])
+            assert gross == pytest.approx(out.gross[r, side, 1, 1])
+            assert net == pytest.approx(out.net[r, side, 1, 1])
+            assert how == out.how[r, side, 1, 1]
+            assert end - i == out.minutes[r, side, 1, 1]
+
+
+def test_events_mark_one_atr_moves_and_ignore_the_future() -> None:
+    bars = make_bars()
+    mk = H.market(bars)
+    ev = H.events(mk)
+    assert len(ev.at) > 100
+    close, open_ = mk.mid["close"], mk.mid["open"]
+    day = (mk.wall - H.DAY_START) // 1440
+    for a, j, d, size in zip(ev.start, ev.at, ev.direction, ev.atr, strict=True):
+        new_day = a == 0 or day[a - 1] != day[a]
+        anchor = open_[a] if new_day else close[a]
+        assert (close[j] - anchor) * d >= size
+        assert day[a] == day[j]
+    cut = int(ev.at[60]) + 1
+    short = H.events(H.market({k: v[:cut] for k, v in bars.items()}))
+    np.testing.assert_array_equal(short.at, ev.at[:61])

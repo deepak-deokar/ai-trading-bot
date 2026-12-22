@@ -55,7 +55,8 @@ def market(bars: dict[str, Array]) -> Market:
     slow = ema(h4.c, 50)
     slow[:50] = np.nan
     mid = {
-        p: (bars[f"bid_{p}"] + bars[f"ask_{p}"]) / 2 for p in ("open", "high", "low")
+        p: (bars[f"bid_{p}"] + bars[f"ask_{p}"]) / 2
+        for p in ("open", "high", "low", "close")
     }
     return Market(c, known(60, atr(h1), h1), c.c - known(240, slow, h4), wall, mid)
 
@@ -246,6 +247,75 @@ PAIRED = {
         for n in ("4h", "today's", "yesterday's", "20-day")
     },
 }
+
+
+def flat_minute(mk: Market, day: Array) -> Array:
+    """First minute at or after 16:45 New York of each trading day."""
+    at = day * 1440 + DAY_START + (FLAT_AT - DAY_START) % 1440
+    return np.searchsorted(mk.wall, at)
+
+
+def follow(
+    mk: Market, i: int, flat: int, d: int, size: float, entry: float | None = None
+) -> tuple[float, float, int, int]:
+    """One trade from minute ``i``: result before and after costs in units of the
+    stop, how it ended before costs, and its last minute."""
+    e = float(mk.mid["open"][i]) if entry is None else entry
+    hi, lo = mk.mid["high"][i:flat], mk.mid["low"][i:flat]
+    fav, adv = (hi - e, e - lo) if d > 0 else (e - lo, hi - e)
+    result = []
+    for cost in (0.0, SPREAD):
+        bad, good = adv >= size - cost, fav >= REWARD * size + cost
+        js = int(np.argmax(bad)) if bad.any() else flat - i
+        jt = int(np.argmax(good)) if good.any() else flat - i
+        if js <= jt and js < flat - i:
+            code, j = STOP, i + js
+            gap = -(float(mk.mid["open"][j]) - e) * d + cost if js else 0.0
+            move = -max(size, gap)
+        elif jt < flat - i:
+            code, j, move = TARGET, i + jt, REWARD * size
+        else:
+            code, j = TIME, flat
+            move = (float(mk.mid["open"][flat]) - e) * d - cost
+        if cost:
+            move -= SLIP + COMMISSION + (SLIP if code != TARGET else 0)
+        result.append((move / size, code, j))
+    return result[0][0], result[1][0], result[0][1], result[0][2]
+
+
+@dataclass(frozen=True)
+class Events:
+    """Moments when price had moved one hourly ATR since the event before."""
+
+    start: Array  # minute the move began
+    at: Array  # minute whose close completed it
+    direction: Array
+    atr: Array
+
+
+def events(mk: Market) -> Events:
+    day = (mk.wall - DAY_START) // 1440
+    k = np.searchsorted(mk.c.wall + 15, mk.wall + 1, side="right") - 1
+    atr_now = np.where(k >= 0, mk.atr1h[np.clip(k, 0, None)], np.nan)
+    close = mk.mid["close"]
+    first = np.r_[0, np.flatnonzero(np.diff(day)) + 1]
+    last = np.r_[first[1:], len(day)]
+    rows = []
+    for a, b in zip(first, last, strict=True):
+        anchor, j = float(mk.mid["open"][a]), int(a)
+        start = int(a)
+        while j < b:
+            hit = np.abs(close[j:b] - anchor) >= atr_now[j:b]
+            if not hit.any():
+                break
+            j += int(np.argmax(hit))
+            rows.append((start, j, 1 if close[j] > anchor else -1, atr_now[j]))
+            anchor, start = float(close[j]), j
+            j += 1
+    x = np.array(rows, dtype=float).reshape(-1, 4)
+    return Events(
+        x[:, 0].astype(int), x[:, 1].astype(int), x[:, 2].astype(int), x[:, 3]
+    )
 
 
 # ---------------------------------------------------------------- statistics

@@ -22,6 +22,7 @@ Tested on real gold prices, mostly 2014-2020 or 2014-2022, some to 2024.
 | TradingView's "Volatility expansion close" | About zero before costs, large loss after |
 | Searching every 15-minute candle for any helpful condition, 1:2 target | Nothing beat luck, alone, in pairs or with AI ([details](gold-behaviour.md)) |
 | What separates moves that go on from moves that turn back, with AI | Almost no difference beforehand; the best findings did not hold on 2021-2022 ([details](gold-behaviour.md)) |
+| Path of a move, changes of state, entry timing, watched by events | None of eight passed; waiting for confirmation loses less but still loses ([details](gold-behaviour.md)) |
 
 ## What we learned
 
@@ -49,4 +50,5 @@ Tested on real gold prices, mostly 2014-2020 or 2014-2022, some to 2024.
 2. Write down first what would make us stop.
 3. If it fails, it stays dropped.
 
-2025 and 2026 prices were not used in our own tests. Some 2026 months have been seen in TradingView.
+Years: 2014-2020 to find, 2021-2023 to check, 2024 once and only for an exceptional result.
+2025 and 2026 are never opened. Some 2026 months have been seen in TradingView; some older tests used 2023-2024.

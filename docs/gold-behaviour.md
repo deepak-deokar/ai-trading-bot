@@ -214,3 +214,31 @@ flipped at random, money after costs for the better side, and money in at least 
 **On 2021-2023:** the same side makes at least $30 per 10 trades ($30 risk), in each of the three
 years, with t of 2.4 or more. Only that counts as exceptional and earns the one look at 2024.
 **If nothing passes,** we stop looking for direction in gold's price history. No adjusted versions.
+
+### Result (22 December 2026)
+
+**None of the eight passed on 2014-2020, so this test did not open 2021-2023 or 2024.** As agreed, we
+stop looking for direction in gold's price history.
+
+16,410 events on 1,805 days. $ per 10 trades after costs, for the better side. "Target first" leaves
+out trades closed at 16:45; chance is 33%.
+
+| Comparison | Cases | Better side | Target first | $ per 10 | Good years | Beat luck (needs 95%) |
+|---|---:|---|---:|---:|---:|---:|
+| Sudden after quiet | 1,729 | against | 31% | -28 | 0 of 7 | 0% |
+| Steady | 7,340 | with | 32% | -19 | 0 of 7 | 2% |
+| Choppy | 7,341 | against | 29% | -29 | 0 of 7 | 0% |
+| Sideways to trending | 355 | with | 30% | -12 | 3 of 7 | 0% |
+| Tight to wide | 3,854 | against | 31% | -18 | 0 of 7 | 0% |
+| Strong to slowing | 3,312 | against | 27% | -32 | 0 of 7 | 0% |
+| Entry on a pullback | 13,226 of 16,410 filled | with | 32% | -21 | 0 of 7 | 0% |
+| Entry on confirmation | 12,398 of 16,410 filled | with | 33% | -13 | 1 of 7 | 99.8% |
+
+- "Better side" is the side the comparison pointed to; it can still make less than the other side.
+- **Direction or timing?** Direction. Ignoring stops, price was on the event's side at 16:45 in 48.8%
+  of cases. Entering at once lost $21 per 10. A pullback entry changed nothing. Waiting for
+  confirmation helped a little and reliably, but only brought the target up to chance, not above it.
+- After the first run the price of entries that jumped past their level was corrected; confirmation went from
+  -$12 to -$13 and no conclusion changed.
+
+Code: `scripts/study_gold_paths.py` (refuses 2024 and later).
