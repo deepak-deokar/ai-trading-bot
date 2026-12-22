@@ -42,3 +42,30 @@ once on 2023-2024. 2025-2026 stays closed until the user agrees.
 
 **Stop.** If nothing passes, there is no trading rule to build from these prices, and we do not
 change the settings and search again.
+
+## Result, 2014-2020 (22 December 2026)
+
+**Nothing passed. 2021-2022 and later were not opened.**
+
+133,555 moments on 1,785 days, 33 measurements, 330 single groups and 9,418 pair groups (buy and
+sell counted separately). $ are for $30 risk, after $0.35 an ounce; middle stop size $3.90.
+
+| What | Target before stop | $ per 10 trades | Shuffled searches it beat (needs 95%) |
+|---|---:|---:|---:|
+| Buying at every moment | 29% | -31 | - |
+| Selling at every moment | 31% | -20 | - |
+| Best single measurement: buy, middle distance from the 20-day high | 32% | -7 | 0% |
+| Highest-scoring pair: sell, tight range and far above today's low | 37% | +11 | 81% |
+| Most profitable pair: sell near or below the 20-day low, volatility low against normal | 40% | +35 | 78% |
+| AI, its best 10% (2017-2020) | 34% | -17 | 35 of 40 AI runs |
+
+- 27% of all trades reached neither stop nor target by 16:45; "target before stop" leaves them out.
+- The most profitable pair looks good alone (6 of 7 years up), but 22% of searches on shuffled data
+  found something at least as strong. Among 9,748 groups that is what luck produces.
+- The AI made money in 1 of 4 years.
+- High activity with a strong move, a slowing move, a strong candle, a tight range: all lost money
+  in both directions (-$17 to -$42 per 10). No session or weekday made money.
+- Limits: a small edge can hide here. A single group needed about $4 a trade over the baseline to be
+  noticed. News times, other markets and real order flow are not in the data.
+
+Code: `src/trading_bot/backtesting/behaviour.py`, `scripts/study_gold_behaviour.py`.
