@@ -200,7 +200,9 @@ def later(mk: H.Market, t: pd.DataFrame, better: bool) -> pd.DataFrame:
         if not hit.any() or j >= flat - 1:
             rows.append((0.0, np.nan, -1))
             continue
-        jump = float(mk.mid["open"][j - 1])  # a price that jumped past the level fills there
+        jump = float(
+            mk.mid["open"][j - 1]
+        )  # a price that jumped past the level fills there
         fill = max(level, jump) if up else min(level, jump)
         r = H.follow(mk, j, flat, d, STOP_ATR * atr, fill)
         rows.append(r[:3])

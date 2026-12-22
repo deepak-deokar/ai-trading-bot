@@ -51,7 +51,12 @@ def world(first: int, last: int) -> dict[str, Any]:
     a = atr(c)
     day = (wall - B.DAY_START) // 1440
     day_last = np.searchsorted(day, day, side="right") - 1
-    flat = np.minimum(np.searchsorted(wall, day * 1440 + B.DAY_START + (B.FLAT_AT - B.DAY_START) % 1440), day_last)
+    flat = np.minimum(
+        np.searchsorted(
+            wall, day * 1440 + B.DAY_START + (B.FLAT_AT - B.DAY_START) % 1440
+        ),
+        day_last,
+    )
     utc, ny = (m // 60) % 1440, wall % 1440
     sides = {d: Z.Side.of(c, d) for d in (1, -1)}
     return {
@@ -81,10 +86,19 @@ def find(w: dict[str, Any], v: Variant, px: B.Prices) -> list[tuple[Setup, int]]
         top, low = float(s.h[r.k_start]), float(s.low[r.k_start : k].min())
         if e <= (top + low) / 2:
             continue
-        liq = Z.swept(s, w["swing"][d], r.k_start, r.known) and Z.inner_swing(s, w["swing"][d], r.k_start, k - 1, e)
+        liq = Z.swept(s, w["swing"][d], r.k_start, r.known) and Z.inner_swing(
+            s, w["swing"][d], r.k_start, k - 1, e
+        )
         if v[2] and not liq:
             continue
-        out.append((Setup(r, edge, k, r.start - d * Z.STOP_ATR * float(w["atr"][k - 1]), liq), i))
+        out.append(
+            (
+                Setup(
+                    r, edge, k, r.start - d * Z.STOP_ATR * float(w["atr"][k - 1]), liq
+                ),
+                i,
+            )
+        )
     return out
 
 
@@ -98,11 +112,24 @@ def trades(w: dict[str, Any], v: Variant, scenario: str) -> list[tuple[Setup, Z.
             day, losses = int(w["day"][i]), 0
         if i <= busy or losses >= MAX_LOSSES:
             continue
-        entry = max(s.edge, float(px.bid_o[i])) if d < 0 else min(s.edge, float(px.ask_o[i]))
+        entry = (
+            max(s.edge, float(px.bid_o[i]))
+            if d < 0
+            else min(s.edge, float(px.ask_o[i]))
+        )
         dist = (entry - s.stop) * d
         if dist < MIN_STOP:
             continue
-        t = Z.walk(px, d, i, int(w["flat"][i]), entry, s.stop, entry + d * Z.TARGET_R * dist, RISK)
+        t = Z.walk(
+            px,
+            d,
+            i,
+            int(w["flat"][i]),
+            entry,
+            s.stop,
+            entry + d * Z.TARGET_R * dist,
+            RISK,
+        )
         if t is None:
             continue
         out.append((s, t))
@@ -132,7 +159,16 @@ def twins(w: dict[str, Any], got: list[Z.Trade], scenario: str, seed: int) -> An
             i, dist = int(j[p]), abs(t.entry - t.stop) * float(x[p])
             e = float(px.bid_o[i] if t.direction < 0 else px.ask_o[i])
             far = dist * abs(t.target - t.entry) / abs(t.entry - t.stop)
-            g = Z.walk(px, t.direction, i, int(w["flat"][i]), e, e - t.direction * dist, e + t.direction * far, RISK)
+            g = Z.walk(
+                px,
+                t.direction,
+                i,
+                int(w["flat"][i]),
+                e,
+                e - t.direction * dist,
+                e + t.direction * far,
+                RISK,
+            )
             if g is not None:
                 tot[q] += g.pnl
                 cnt[q] += 1
@@ -143,7 +179,9 @@ def stats(w: dict[str, Any], got: list[Z.Trade]) -> dict[str, Any]:
     if not got:
         return {"trades": 0}
     x = np.array([t.pnl for t in got])
-    y = ((w["day"][[t.entry_min for t in got]] + 1).astype("datetime64[D]").astype("datetime64[Y]").astype(int) + 1970)
+    y = (w["day"][[t.entry_min for t in got]] + 1).astype("datetime64[D]").astype(
+        "datetime64[Y]"
+    ).astype(int) + 1970
     why = [t.reason for t in got]
     done = why.count("target") + why.count("stop")
     streak = best = 0
@@ -170,17 +208,25 @@ def evaluate(args: tuple[Variant, int]) -> dict[str, Any]:
         if s in ("none", "c35") and len(got) >= 30:
             sims = twins(W, got, s, seed)
             row[f"random_{s}"] = round(float(sims.mean()) * 10, 2)
-            row[f"beats_{s}"] = round(float((sims < np.mean([t.pnl for t in got])).mean()), 4)
+            row[f"beats_{s}"] = round(
+                float((sims < np.mean([t.pnl for t in got])).mean()), 4
+            )
     return row
 
 
 def run(vs: list[Variant]) -> list[dict[str, Any]]:
     with mp.get_context("fork").Pool(8) as pool:
-        return pool.map(evaluate, [(v, SEED + i) for i, v in enumerate(vs)], chunksize=1)
+        return pool.map(
+            evaluate, [(v, SEED + i) for i, v in enumerate(vs)], chunksize=1
+        )
 
 
 def passes(r: dict[str, Any], costs: tuple[str, ...], beats: float) -> bool:
-    return r["c35"]["trades"] >= MIN_TRADES and all(r[c]["net"] > 0 for c in costs) and r.get("beats_c35", 0) >= beats
+    return (
+        r["c35"]["trades"] >= MIN_TRADES
+        and all(r[c]["net"] > 0 for c in costs)
+        and r.get("beats_c35", 0) >= beats
+    )
 
 
 def main() -> None:
@@ -188,9 +234,15 @@ def main() -> None:
     W = world(201401, 202012)
     vs: list[Variant] = list(itertools.product(ZONES, HOURS, LIQ))
     res: dict[str, Any] = {"ranges": len(W["ranges"]), "step1": run(vs)}
-    ok = [v for v, r in zip(vs, res["step1"], strict=True) if passes(r, ("c35", "old"), 0.99)]
+    ok = [
+        v
+        for v, r in zip(vs, res["step1"], strict=True)
+        if passes(r, ("c35", "old"), 0.99)
+    ]
     res["passed"] = len(ok)
-    res["needs_friend_costs"] = sum(passes(r, ("c35",), 0.99) for r in res["step1"]) - len(ok)
+    res["needs_friend_costs"] = sum(
+        passes(r, ("c35",), 0.99) for r in res["step1"]
+    ) - len(ok)
     trade_list(OUT.with_name(OUT.name + "-trades.csv"))
     if ok:
         W = world(202101, 202212)
@@ -203,9 +255,47 @@ def trade_list(path: Path) -> None:
     m = W["m"]
     with path.open("w", newline="") as fh:
         wr = csv.writer(fh)
-        wr.writerow(["direction", "entry_utc", "exit_utc", "real_high_low", "entry", "stop", "target", "exit", "lots", "pnl_c35", "reason", "k_start", "k_break", "k_entry"])
+        wr.writerow(
+            [
+                "direction",
+                "entry_utc",
+                "exit_utc",
+                "real_high_low",
+                "entry",
+                "stop",
+                "target",
+                "exit",
+                "lots",
+                "pnl_c35",
+                "reason",
+                "k_start",
+                "k_break",
+                "k_entry",
+            ]
+        )
         for s, t in trades(W, MAIN, "c35"):
-            wr.writerow(["buy" if t.direction > 0 else "sell", *(np.datetime64(int(m[x]), "s") for x in (t.entry_min, t.exit_min)), *(round(x, 2) for x in (s.r.start, t.entry, t.stop, t.target, t.exit, t.lots, t.pnl)), t.reason, s.r.k_start, s.r.known, s.k])
+            wr.writerow(
+                [
+                    "buy" if t.direction > 0 else "sell",
+                    *(np.datetime64(int(m[x]), "s") for x in (t.entry_min, t.exit_min)),
+                    *(
+                        round(x, 2)
+                        for x in (
+                            s.r.start,
+                            t.entry,
+                            t.stop,
+                            t.target,
+                            t.exit,
+                            t.lots,
+                            t.pnl,
+                        )
+                    ),
+                    t.reason,
+                    s.r.k_start,
+                    s.r.known,
+                    s.k,
+                ]
+            )
 
 
 NOTES = (
@@ -224,20 +314,58 @@ def report(res: dict[str, Any]) -> None:
     def name(r: dict[str, Any]) -> str:
         return f"{'whole pause' if r['zone'] == 'pause' else 'one candle'} | {r['hours']} | {'yes' if r['liquidity'] else 'no'}"
 
-    L = ["# The video's simple 15-minute plan on gold (2014-2020)", "", "Rules: [xauusd-zone-plan-plan.md](xauusd-zone-plan-plan.md).", "", f"**{res['passed']} of 8 versions pass**; {res['needs_friend_costs']} more would need the friend's costs. The first row is his plan as he draws it. {res['ranges']:,} trend ranges found.", ""]
-    L += ["## $ per 10 trades ($30 risk)", "", "| zone | hours | liquidity rules | trades | " + " | ".join(LABEL.values()) + " | wins | avg win | avg loss | random trades at $0.35 | better than random |", "|---|---|---|" + "---:|" * 10]
+    L = [
+        "# The video's simple 15-minute plan on gold (2014-2020)",
+        "",
+        "Rules: [xauusd-zone-plan-plan.md](xauusd-zone-plan-plan.md).",
+        "",
+        f"**{res['passed']} of 8 versions pass**; {res['needs_friend_costs']} more would need the friend's costs. The first row is his plan as he draws it. {res['ranges']:,} trend ranges found.",
+        "",
+    ]
+    L += [
+        "## $ per 10 trades ($30 risk)",
+        "",
+        "| zone | hours | liquidity rules | trades | "
+        + " | ".join(LABEL.values())
+        + " | wins | avg win | avg loss | random trades at $0.35 | better than random |",
+        "|---|---|---|" + "---:|" * 10,
+    ]
     for r in res["step1"]:
         x = r["c35"]
-        L.append(f"| {name(r)} | {x['trades']} | " + " | ".join(f"{r[s].get('per_10', 0):+.2f}" for s in SCENARIOS) + f" | {x['wins']:.0%} | {x['avg_win']:.0f} | {x['avg_loss']:.0f} | {r.get('random_c35', 0):+.2f} | {r.get('beats_c35', 0):.0%} of runs |")
-    L += ["", "## Was the target reached before the stop more often than chance? (no costs)", "", "| zone | hours | liquidity rules | target | stop | 16:45 | target first | chance |", "|---|---|---|---:|---:|---:|---:|---:|"]
+        L.append(
+            f"| {name(r)} | {x['trades']} | "
+            + " | ".join(f"{r[s].get('per_10', 0):+.2f}" for s in SCENARIOS)
+            + f" | {x['wins']:.0%} | {x['avg_win']:.0f} | {x['avg_loss']:.0f} | {r.get('random_c35', 0):+.2f} | {r.get('beats_c35', 0):.0%} of runs |"
+        )
+    L += [
+        "",
+        "## Was the target reached before the stop more often than chance? (no costs)",
+        "",
+        "| zone | hours | liquidity rules | target | stop | 16:45 | target first | chance |",
+        "|---|---|---|---:|---:|---:|---:|---:|",
+    ]
     for r in res["step1"]:
         x = r["none"]
-        L.append(f"| {name(r)} | {x['target']} | {x['stop']} | {x['16:45']} | {x['target_first']:.1%} | 25% |")
-    L += ["", "## Detail at $0.35/oz", "", "| zone | hours | liquidity rules | total $ | t | median stop $ | longest losing run | without best 5 | " + " | ".join(str(y) for y in range(2014, 2021)) + " |", "|---|---|---|" + "---:|" * 12]
+        L.append(
+            f"| {name(r)} | {x['target']} | {x['stop']} | {x['16:45']} | {x['target_first']:.1%} | 25% |"
+        )
+    L += [
+        "",
+        "## Detail at $0.35/oz",
+        "",
+        "| zone | hours | liquidity rules | total $ | t | median stop $ | longest losing run | without best 5 | "
+        + " | ".join(str(y) for y in range(2014, 2021))
+        + " |",
+        "|---|---|---|" + "---:|" * 12,
+    ]
     for r in res["step1"]:
         x = r["c35"]
         yr = {int(k): q for k, q in x["years"].items()}
-        L.append(f"| {name(r)} | {x['net']:,.0f} | {x['t']:.1f} | {x['median_stop']:.2f} | {x['streak']} | {x['without_best_5']:,.0f} | " + " | ".join(f"{yr.get(y, 0):,.0f}" for y in range(2014, 2021)) + " |")
+        L.append(
+            f"| {name(r)} | {x['net']:,.0f} | {x['t']:.1f} | {x['median_stop']:.2f} | {x['streak']} | {x['without_best_5']:,.0f} | "
+            + " | ".join(f"{yr.get(y, 0):,.0f}" for y in range(2014, 2021))
+            + " |"
+        )
     L += ["", *NOTES]
     OUT.with_suffix(".md").write_text("\n".join(L).rstrip() + "\n")
 

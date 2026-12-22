@@ -55,21 +55,33 @@ def setups(w: dict[str, Any], px: Any) -> list[tuple[ZW.Order, bool]]:
     return out
 
 
-def trades(w: dict[str, Any], scenario: str, filter_side: bool, hours: bool) -> list[Z.Trade]:
+def trades(
+    w: dict[str, Any], scenario: str, filter_side: bool, hours: bool
+) -> list[Z.Trade]:
     px = w["px"][scenario]
     out: list[Z.Trade] = []
     busy, day, losses = -1, -1, 0
     for o, trending in setups(w, px):
         d, i = o.r.direction, o.i
-        if (filter_side and not trending) or (hours and not w["hours"]["longer"][i]) or i >= int(w["flat"][i]):
+        if (
+            (filter_side and not trending)
+            or (hours and not w["hours"]["longer"][i])
+            or i >= int(w["flat"][i])
+        ):
             continue
         if w["day"][i] != day:
             day, losses = int(w["day"][i]), 0
-        entry = max(o.edge, float(px.bid_o[i])) if d < 0 else min(o.edge, float(px.ask_o[i]))
+        entry = (
+            max(o.edge, float(px.bid_o[i]))
+            if d < 0
+            else min(o.edge, float(px.ask_o[i]))
+        )
         dist = (entry - o.stop) * d
         if i <= busy or losses >= S.MAX_LOSSES or dist < S.MIN_STOP:
             continue
-        t = Z.walk(px, d, i, int(w["flat"][i]), entry, o.stop, entry + 3 * d * dist, S.RISK)
+        t = Z.walk(
+            px, d, i, int(w["flat"][i]), entry, o.stop, entry + 3 * d * dist, S.RISK
+        )
         if t is not None:
             out.append(t)
             losses += t.pnl < 0
@@ -90,15 +102,41 @@ def main() -> None:
                 if s in ("none", "c35"):
                     sims = S.twins(w, got, s, 201)
                     row[f"random_{s}"] = round(float(sims.mean()) * 10, 2)
-                    row[f"beats_{s}"] = round(float((sims < np.mean([t.pnl for t in got])).mean()), 4)
+                    row[f"beats_{s}"] = round(
+                        float((sims < np.mean([t.pnl for t in got])).mean()), 4
+                    )
             rows.append(row)
-    OUT.with_suffix(".json").write_text(json.dumps(rows, indent=1, default=float) + "\n")
+    OUT.with_suffix(".json").write_text(
+        json.dumps(rows, indent=1, default=float) + "\n"
+    )
     ok = sum(S.passes(r, ("c35", "old"), 0.99) for r in rows)
-    L = ["# 15-minute day trend, zones marked fresh each day: gold 2014-2020", "", "Rules: [xauusd-day-trend-plan.md](xauusd-day-trend-plan.md). $30 risk per trade.", "", f"**{ok} of 4 versions pass.** First row is the main version.", "", "| skip sideways | hours | trades | " + " | ".join(f"$ per 10, {x}" for x in S.LABEL.values()) + " | wins | avg win | avg loss | random per 10 | better than random | target first, no costs (chance 25%) | total $ | " + " | ".join(str(y) for y in range(2014, 2021)) + " |", "|---|---|" + "---:|" * 19]
+    L = [
+        "# 15-minute day trend, zones marked fresh each day: gold 2014-2020",
+        "",
+        "Rules: [xauusd-day-trend-plan.md](xauusd-day-trend-plan.md). $30 risk per trade.",
+        "",
+        f"**{ok} of 4 versions pass.** First row is the main version.",
+        "",
+        "| skip sideways | hours | trades | "
+        + " | ".join(f"$ per 10, {x}" for x in S.LABEL.values())
+        + " | wins | avg win | avg loss | random per 10 | better than random | target first, no costs (chance 25%) | total $ | "
+        + " | ".join(str(y) for y in range(2014, 2021))
+        + " |",
+        "|---|---|" + "---:|" * 19,
+    ]
     for r in rows:
         x, yr = r["c35"], {int(k): v for k, v in r["c35"]["years"].items()}
-        L.append(f"| {'yes' if r['sideways_rule'] else 'no'} | {'02-12 NY' if r['hours'] else 'any'} | {x['trades']} | " + " | ".join(f"{r[s]['per_10']:+.2f}" for s in S.SCENARIOS) + f" | {x['wins']:.0%} | {x['avg_win']:.0f} | {x['avg_loss']:.0f} | {r['random_c35']:+.2f} | {r['beats_c35']:.0%} | {r['none']['target_first']:.0%} | {x['net']:,.0f} | " + " | ".join(f"{yr.get(y, 0):,.0f}" for y in range(2014, 2021)) + " |")
-    L += ["", "Wins to total are at $0.35 per ounce. TradingView script: [tools/tradingview/day_trend.pine](../tools/tradingview/day_trend.pine)."]
+        L.append(
+            f"| {'yes' if r['sideways_rule'] else 'no'} | {'02-12 NY' if r['hours'] else 'any'} | {x['trades']} | "
+            + " | ".join(f"{r[s]['per_10']:+.2f}" for s in S.SCENARIOS)
+            + f" | {x['wins']:.0%} | {x['avg_win']:.0f} | {x['avg_loss']:.0f} | {r['random_c35']:+.2f} | {r['beats_c35']:.0%} | {r['none']['target_first']:.0%} | {x['net']:,.0f} | "
+            + " | ".join(f"{yr.get(y, 0):,.0f}" for y in range(2014, 2021))
+            + " |"
+        )
+    L += [
+        "",
+        "Wins to total are at $0.35 per ounce. TradingView script: [tools/tradingview/day_trend.pine](../tools/tradingview/day_trend.pine).",
+    ]
     OUT.with_suffix(".md").write_text("\n".join(L) + "\n")
 
 

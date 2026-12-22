@@ -15,8 +15,8 @@ from study_xauusd_box_theory import load
 from trading_bot.backtesting import behaviour as H
 
 SESSIONS = {
-    "Asia 18-02": range(0, 32),
-    "London 02-08": range(32, 60),
+    "Asia 18-02": range(0, 36),
+    "London 02-08": range(36, 60),
     "New York 08-12": range(60, 76),
     "Afternoon 12-16": range(76, 92),
 }

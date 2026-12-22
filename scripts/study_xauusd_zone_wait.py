@@ -27,7 +27,12 @@ from trading_bot.backtesting.trend_align import SERVER_SHIFT, atr, higher_candle
 from trading_bot.backtesting.video_pullback import swings
 
 OUT = Path("docs/xauusd-zone-wait")
-CHARTS, ENTRIES, TARGETS, TREND = (60, 15), ("waiting", "come back"), (3.0, 1.0), (True, False)
+CHARTS, ENTRIES, TARGETS, TREND = (
+    (60, 15),
+    ("waiting", "come back"),
+    (3.0, 1.0),
+    (True, False),
+)
 COME_BACK_MIN, TURN_5M, BACK_5M = 240, 48, 24
 Variant = tuple[int, str, float, bool]
 MAIN: Variant = (60, "waiting", 3.0, True)
@@ -49,7 +54,12 @@ def world(first: int, last: int) -> dict[str, Any]:
     wall = B.ny_wall_minutes(w["m"])
     c5 = B.build_candles(w["bars"], 5, wall)
     side5 = {d: Z.Side.of(c5, d) for d in (1, -1)}
-    w |= {"wall": wall, "c5": c5, "side5": side5, "low5": {d: swings(s.h, s.low)[1] for d, s in side5.items()}}
+    w |= {
+        "wall": wall,
+        "c5": c5,
+        "side5": side5,
+        "low5": {d: swings(s.h, s.low)[1] for d, s in side5.items()},
+    }
     w["chart"], w["state"] = {}, {}
     for tf in (15, 60, 240):
         h = w["c"] if tf == 15 else higher_candles(w["bars"], tf, wall)
@@ -85,23 +95,35 @@ def orders(w: dict[str, Any], chart: int, entry: str, px: B.Prices) -> list[Orde
         if entry == "waiting":
             i = touch = Z.limit_fill(px, d, edge, first, last)
         else:
-            hit = np.flatnonzero(w["mid_h"][first:last] >= e if d < 0 else w["mid_l"][first:last] <= -e)
+            hit = np.flatnonzero(
+                w["mid_h"][first:last] >= e if d < 0 else w["mid_l"][first:last] <= -e
+            )
             if not len(hit):
                 continue
             touch = first + int(hit[0])
             q = int(np.searchsorted(c5.i0, touch, side="right")) - 1
-            t = Z.find_turn(w["side5"][d], w["low5"][d], q, q + TURN_5M - 1, top, BACK_5M)
+            t = Z.find_turn(
+                w["side5"][d], w["low5"][d], q, q + TURN_5M - 1, top, BACK_5M
+            )
             if t < 0:
                 continue
             j = int(c5.i1[t])
-            i = Z.limit_fill(px, d, edge, j, min(j + COME_BACK_MIN, last)) if j < last else -1
+            i = (
+                Z.limit_fill(px, d, edge, j, min(j + COME_BACK_MIN, last))
+                if j < last
+                else -1
+            )
         if i < 0:
             continue
         k = int(np.searchsorted(h.i0, touch, side="right")) - 1
         if e <= (top + float(s.low[r.k_start : k].min())) / 2:
             continue
         stop = r.start - d * Z.STOP_ATR * float(a[k - 1])
-        out.append(Order(r, edge, stop, i, touch, state(w, 240, i) == d and state(w, 60, i) == d))
+        out.append(
+            Order(
+                r, edge, stop, i, touch, state(w, 240, i) == d and state(w, 60, i) == d
+            )
+        )
     return sorted(out, key=lambda o: o.i)
 
 
@@ -115,11 +137,17 @@ def trades(w: dict[str, Any], v: Variant, scenario: str) -> list[tuple[Order, Z.
             continue
         if w["day"][i] != day:
             day, losses = int(w["day"][i]), 0
-        entry = max(o.edge, float(px.bid_o[i])) if d < 0 else min(o.edge, float(px.ask_o[i]))
+        entry = (
+            max(o.edge, float(px.bid_o[i]))
+            if d < 0
+            else min(o.edge, float(px.ask_o[i]))
+        )
         dist = (entry - o.stop) * d
         if i <= busy or losses >= S.MAX_LOSSES or dist < S.MIN_STOP:
             continue
-        t = Z.walk(px, d, i, int(w["flat"][i]), entry, o.stop, entry + d * v[2] * dist, S.RISK)
+        t = Z.walk(
+            px, d, i, int(w["flat"][i]), entry, o.stop, entry + d * v[2] * dist, S.RISK
+        )
         if t is None:
             continue
         out.append((o, t))
@@ -130,14 +158,18 @@ def trades(w: dict[str, Any], v: Variant, scenario: str) -> list[tuple[Order, Z.
 
 def evaluate(args: tuple[Variant, int]) -> dict[str, Any]:
     v, seed = args
-    row: dict[str, Any] = dict(zip(("chart", "entry", "target", "trend"), v, strict=True))
+    row: dict[str, Any] = dict(
+        zip(("chart", "entry", "target", "trend"), v, strict=True)
+    )
     for s in S.SCENARIOS:
         got = [t for _, t in trades(W, v, s)]
         row[s] = S.stats(W, got)
         if s in ("none", "c35") and len(got) >= 20:
             sims = S.twins(W, got, s, seed)
             row[f"random_{s}"] = round(float(sims.mean()) * 10, 2)
-            row[f"beats_{s}"] = round(float((sims < np.mean([t.pnl for t in got])).mean()), 4)
+            row[f"beats_{s}"] = round(
+                float((sims < np.mean([t.pnl for t in got])).mean()), 4
+            )
     return row
 
 
@@ -149,12 +181,22 @@ def run(vs: list[Variant]) -> list[dict[str, Any]]:
 def main() -> None:
     global W
     W = world(201401, 202012)
-    vs: list[Variant] = [(c, e, t, g) for g, c, e, t in itertools.product(TREND, CHARTS, ENTRIES, TARGETS)]
+    vs: list[Variant] = [
+        (c, e, t, g)
+        for g, c, e, t in itertools.product(TREND, CHARTS, ENTRIES, TARGETS)
+    ]
     way = W["state"][240][1][100:]
-    res: dict[str, Any] = {"sideways_4h": round(float((way == 0).mean()), 3), "step1": run(vs)}
+    res: dict[str, Any] = {
+        "sideways_4h": round(float((way == 0).mean()), 3),
+        "step1": run(vs),
+    }
     main_rows = [(v, r) for v, r in zip(vs, res["step1"], strict=True) if v[3]]
     res["passed"] = sum(S.passes(r, ("c35", "old"), 0.99) for _, r in main_rows)
-    go = [v for v, r in main_rows if r["c35"].get("net", 0) > 0 and r.get("beats_c35", 0) >= 0.95]
+    go = [
+        v
+        for v, r in main_rows
+        if r["c35"].get("net", 0) > 0 and r.get("beats_c35", 0) >= 0.95
+    ]
     trade_list(OUT.with_name(OUT.name + "-trades.csv"))
     if go:
         W = world(202101, 202212)
@@ -167,9 +209,41 @@ def trade_list(path: Path) -> None:
     m = W["m"]
     with path.open("w", newline="") as fh:
         wr = csv.writer(fh)
-        wr.writerow(["direction", "entry_utc", "exit_utc", "real_high_low", "entry", "stop", "target", "exit", "lots", "pnl_c35", "reason"])
+        wr.writerow(
+            [
+                "direction",
+                "entry_utc",
+                "exit_utc",
+                "real_high_low",
+                "entry",
+                "stop",
+                "target",
+                "exit",
+                "lots",
+                "pnl_c35",
+                "reason",
+            ]
+        )
         for o, t in trades(W, MAIN, "c35"):
-            wr.writerow(["buy" if t.direction > 0 else "sell", *(np.datetime64(int(m[x]), "s") for x in (t.entry_min, t.exit_min)), *(round(x, 2) for x in (o.r.start, t.entry, t.stop, t.target, t.exit, t.lots, t.pnl)), t.reason])
+            wr.writerow(
+                [
+                    "buy" if t.direction > 0 else "sell",
+                    *(np.datetime64(int(m[x]), "s") for x in (t.entry_min, t.exit_min)),
+                    *(
+                        round(x, 2)
+                        for x in (
+                            o.r.start,
+                            t.entry,
+                            t.stop,
+                            t.target,
+                            t.exit,
+                            t.lots,
+                            t.pnl,
+                        )
+                    ),
+                    t.reason,
+                ]
+            )
 
 
 NOTES = (
@@ -186,7 +260,11 @@ NOTES = (
 
 def rnd(r: dict[str, Any], s: str) -> str:
     """Random-trade columns; blank when there were too few trades to compare."""
-    return f"{r[f'random_{s}']:+.2f} | {r[f'beats_{s}']:.0%} of runs" if f"beats_{s}" in r else "too few | -"
+    return (
+        f"{r[f'random_{s}']:+.2f} | {r[f'beats_{s}']:.0%} of runs"
+        if f"beats_{s}" in r
+        else "too few | -"
+    )
 
 
 def report(res: dict[str, Any]) -> None:
@@ -194,23 +272,56 @@ def report(res: dict[str, Any]) -> None:
         return f"{'agrees' if r['trend'] else 'sideways / opposite'} | {'1h' if r['chart'] == 60 else '15m'} | {r['entry']} | {r['target']:.0f}R"
 
     head = "| 4h trend | zone chart | entry | target |"
-    L = ["# 4h trend first, order waiting at the zone: gold 2014-2020", "", "Rules: [xauusd-zone-wait-plan.md](xauusd-zone-wait-plan.md).", "", f"**{res['passed']} of 8 versions pass.** The first row is the main version; sideways / opposite rows are comparisons. The 4h was sideways {res['sideways_4h']:.0%} of the time.", ""]
+    L = [
+        "# 4h trend first, order waiting at the zone: gold 2014-2020",
+        "",
+        "Rules: [xauusd-zone-wait-plan.md](xauusd-zone-wait-plan.md).",
+        "",
+        f"**{res['passed']} of 8 versions pass.** The first row is the main version; sideways / opposite rows are comparisons. The 4h was sideways {res['sideways_4h']:.0%} of the time.",
+        "",
+    ]
 
     def table(rows: list[dict[str, Any]], years: range) -> None:
-        L.extend(["", head + " trades | " + " | ".join(S.LABEL.values()) + " | wins | avg win | avg loss | random trades at $0.35 | better than random |", "|---|---|---|---|" + "---:|" * 10])
+        L.extend(
+            [
+                "",
+                head
+                + " trades | "
+                + " | ".join(S.LABEL.values())
+                + " | wins | avg win | avg loss | random trades at $0.35 | better than random |",
+                "|---|---|---|---|" + "---:|" * 10,
+            ]
+        )
         for r in rows:
             x = r["c35"]
             if not x["trades"]:
                 L.append(f"| {name(r)} | 0 |" + " |" * 9)
                 continue
-            L.append(f"| {name(r)} | {x['trades']} | " + " | ".join(f"{r[s].get('per_10', 0):+.2f}" for s in S.SCENARIOS) + f" | {x['wins']:.0%} | {x['avg_win']:.0f} | {x['avg_loss']:.0f} | {rnd(r, 'c35')} |")
-        L.extend(["", head + " target / stop / 16:45 (no costs) | target first | chance | median stop $ | t at $0.35 | total $ | without best 5 | " + " | ".join(str(y) for y in years) + " |", "|---|---|---|---|---|" + "---:|" * (6 + len(years))])
+            L.append(
+                f"| {name(r)} | {x['trades']} | "
+                + " | ".join(f"{r[s].get('per_10', 0):+.2f}" for s in S.SCENARIOS)
+                + f" | {x['wins']:.0%} | {x['avg_win']:.0f} | {x['avg_loss']:.0f} | {rnd(r, 'c35')} |"
+            )
+        L.extend(
+            [
+                "",
+                head
+                + " target / stop / 16:45 (no costs) | target first | chance | median stop $ | t at $0.35 | total $ | without best 5 | "
+                + " | ".join(str(y) for y in years)
+                + " |",
+                "|---|---|---|---|---|" + "---:|" * (6 + len(years)),
+            ]
+        )
         for r in rows:
             z, x = r["none"], r["c35"]
             if not x["trades"]:
                 continue
             yr = {int(k): q for k, q in x["years"].items()}
-            L.append(f"| {name(r)} | {z['target']} / {z['stop']} / {z['16:45']} | {z['target_first']:.0%} | {1 / (1 + r['target']):.0%} | {x['median_stop']:.2f} | {x['t']:.1f} | {x['net']:,.0f} | {x['without_best_5']:,.0f} | " + " | ".join(f"{yr.get(y, 0):,.0f}" for y in years) + " |")
+            L.append(
+                f"| {name(r)} | {z['target']} / {z['stop']} / {z['16:45']} | {z['target_first']:.0%} | {1 / (1 + r['target']):.0%} | {x['median_stop']:.2f} | {x['t']:.1f} | {x['net']:,.0f} | {x['without_best_5']:,.0f} | "
+                + " | ".join(f"{yr.get(y, 0):,.0f}" for y in years)
+                + " |"
+            )
 
     L.append("## $ per 10 trades ($30 risk), then detail at $0.35/oz")
     table(res["step1"], range(2014, 2021))
@@ -227,7 +338,10 @@ def draw(out: Path, check: bool) -> None:
     W = world(201401, 201512 if check else 202012)
     got = trades(W, MAIN, "c35")
     if check:
-        pick, intro = got[:5], "Setups as the rules draw them, up to the moment of entry. No results shown."
+        pick, intro = (
+            got[:5],
+            "Setups as the rules draw them, up to the moment of entry. No results shown.",
+        )
     else:
         rng = np.random.default_rng(7)
         pick = []
@@ -236,11 +350,37 @@ def draw(out: Path, check: bool) -> None:
             pick += [some[i] for i in sorted(rng.choice(len(some), 2, replace=False))]
         intro = f"1-hour candles, New York time. The 4h trend agrees with each trade. Four trades picked at random, two that made money and two that lost. In the full test {sum(t.pnl > 0 for _, t in got)} of {len(got)} made money."
     h = W["chart"][60][0]
-    view = {"c": B.Candles(60, h.wall - SERVER_SHIFT, h.day, h.o, h.h, h.low, h.c, h.v, h.i0, h.i1)}
-    data = [D.item(view, S.Setup(o.r, o.edge, int(np.searchsorted(h.i0, o.i, side="right")) - 1, o.stop, False), t, not check) for o, t in pick]
-    page = D.PAGE.replace("The video's 15-minute plan on real gold charts", "4h trend first, then an order waiting at the zone").replace("Gold 15-minute candles", "Gold 1-hour candles")
-    page = page.replace("(d.why=='target'?'Winner: hit the target':'Loser: stopped out')", "((d.pnl>0?'Winner: ':'Loser: ')+({target:'hit the target',stop:'stopped out'}[d.why]||'closed at 16:45'))")
-    out.write_text(page.replace("__INTRO__", intro).replace("__DATA__", json.dumps(data)))
+    view = {
+        "c": B.Candles(
+            60, h.wall - SERVER_SHIFT, h.day, h.o, h.h, h.low, h.c, h.v, h.i0, h.i1
+        )
+    }
+    data = [
+        D.item(
+            view,
+            S.Setup(
+                o.r,
+                o.edge,
+                int(np.searchsorted(h.i0, o.i, side="right")) - 1,
+                o.stop,
+                False,
+            ),
+            t,
+            not check,
+        )
+        for o, t in pick
+    ]
+    page = D.PAGE.replace(
+        "The video's 15-minute plan on real gold charts",
+        "4h trend first, then an order waiting at the zone",
+    ).replace("Gold 15-minute candles", "Gold 1-hour candles")
+    page = page.replace(
+        "(d.why=='target'?'Winner: hit the target':'Loser: stopped out')",
+        "((d.pnl>0?'Winner: ':'Loser: ')+({target:'hit the target',stop:'stopped out'}[d.why]||'closed at 16:45'))",
+    )
+    out.write_text(
+        page.replace("__INTRO__", intro).replace("__DATA__", json.dumps(data))
+    )
 
 
 if __name__ == "__main__":

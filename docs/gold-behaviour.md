@@ -249,7 +249,7 @@ No trades. Real dollars an ounce, New York time. From `scripts/gold_statistics.p
 
 **Definitions.** *Furthest movement*: from the price now to the highest or lowest price inside the window,
 whichever is further. *Usual*: the median, half of cases are bigger. *1 in 5*: one case in five is bigger.
-*Hourly ATR*: average range of the last 14 one-hour candles (median $2.72). *Strong move*: 1 ATR or more in 1
+*Hourly ATR*: simple average of the last 14 completed one-hour true ranges, max(high, previous close) - min(low, previous close) (median $2.72). *Strong move*: 1 ATR or more in 1
 hour, 2 or more in 4 hours. *Continues / reverses*: price ends the next window of equal length further on
 / back. *Quiet*: range in the lowest fifth for that clock time. *Quiet stretch*: 1 hour or more inside
 20% of a normal day. *Busy hour*: range 1.5 times the average of that clock hour over 20 days. *Wild
@@ -291,6 +291,32 @@ Price comes back through the whole range in 41% of cases after 60-90 minutes, 25
 **High volatility.** 14% of hours are busy. After one, the next hour is busy 33% of the time (11%
 after other hours), 25% after 4 hours, 21% after 24. Range against average: 121% after 1 hour, 106%
 after 3, 101% after 8; other hours 83-86%. After 1 / 2 / 3 / 4 / 5+ busy 15-minute candles in a row the
-next is busy 29 / 41 / 50 / 62 / 75%. Next hour busy again by session: Asia 34%, London 27%, New York morning 29%,
+next is busy 29 / 41 / 50 / 62 / 75%. Next hour busy again by session: Asia 33%, London 27%, New York morning 33%,
 afternoon 40%. Busy hours are one-directional 52% of the time (normal 30%, quiet 17%), up 50% of the time.
 Wild days: 21%; the next day is wild 27% of the time (20% after other days); 78% stand alone.
+
+### Checked year by year, without overlap (22 December 2026)
+
+Every value for every year: [gold-statistics-by-year.md](gold-statistics-by-year.md). "No overlap" uses one
+moment per window, on a fixed clock grid, or counts each run or stretch once.
+
+| Finding | Result | Years |
+|---|---|---:|
+| Bigger first 1h move, bigger continuation (in ATR: 0.60, 0.79, 0.99, 1.40) | holds | 7 of 7 |
+| Reversals grow too (0.55, 0.65, 0.83, 1.04) | holds | 6 of 7 |
+| After 3+ ATR, continuations are bigger than reversals | holds | 7 of 7 |
+| Longer quiet, fewer failed breakouts: 4-6h against 1-1.5h, and 6h+ against 1-1.5h | holds | 7 of 7 |
+| Same with stretches inside 10% of a normal day: 2-3h (53%) against 1-1.5h (61%) | holds | 7 of 7 |
+| More busy candles in a row, next more often busy, for 0 to 3 in a row | holds | 7 of 7 |
+| The same for every step from 0 to 5 | holds | 5 of 7 |
+| Busy hours more one-directional than normal and quiet hours | holds | 7 of 7 |
+| The hour after a busy hour is more one-directional | no: 29%, 29%, 30% after busy, normal, quiet | - |
+| Big moves more common after wide than quiet periods | holds | 7 of 7 |
+| Wild days follow wild days | clear only in 2016, 2019 and 2020; reversed in 2017 | 3 of 7 clearly |
+
+Range width does not explain the failed breakouts: widths are 18-19% of a normal day at every length, and with
+width and session held equal the failure rates are 40, 40, 39, 37, 34, 25%.
+
+**Corrections.** (1) An hour after a strong hour moves 13% more than usual, not 40%: the rest was time of day and
+year. (2) After 5 busy candles in a row the next is busy 67%, not 75%, when each run counts once. (3) Session
+labels for busy hours were one hour off. (4) Wild-day persistence comes mostly from 2020.

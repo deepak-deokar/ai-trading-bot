@@ -38,7 +38,10 @@ def main() -> None:
     S.W = w = S.world(201401, 201412 if check else 202012)
     got = S.trades(w, S.MAIN, "c35")
     if check:
-        pick, intro = got[:6], "Setups as the rules draw them, up to the moment of entry. No results shown."
+        pick, intro = (
+            got[:6],
+            "Setups as the rules draw them, up to the moment of entry. No results shown.",
+        )
     else:
         rng = np.random.default_rng(7)
         short = [q for q in got if q[0].k - q[0].r.k_start < 120]
@@ -49,7 +52,9 @@ def main() -> None:
         wins = sum(t.pnl > 0 for _, t in got)
         intro = f"15-minute candles, New York time. Four trades picked at random: two winners and two losers. In the full test {wins} of {len(got)} trades made money."
     data = [item(w, s, t, not check) for s, t in pick]
-    out.write_text(PAGE.replace("__INTRO__", intro).replace("__DATA__", json.dumps(data)))
+    out.write_text(
+        PAGE.replace("__INTRO__", intro).replace("__DATA__", json.dumps(data))
+    )
 
 
 PAGE = """<!DOCTYPE html>
