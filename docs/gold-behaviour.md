@@ -175,3 +175,42 @@ more than $0.15 an ounce against costs of $0.35. The biggest gap was the first s
 - 2021-2022 has now been used and is no longer unseen.
 
 Code: `scripts/study_gold_moves.py`.
+
+## Third question: do paths, changes and timing tell us more than single moments?
+
+Agreed with the user on 22 December 2026 and fixed before any result was seen.
+
+**Years.** 2014-2020 to find, 2021-2023 to check, 2024 once and only for an exceptional result.
+2025-2026 are never opened. (2021-2022 was used once above; some older tests used 2023-2024.)
+
+**Trades.** Stop 1.5 hourly ATR, target twice that, out at 16:45, $0.35 an ounce. Entries 18:15-12:45
+New York. A trade that reaches neither line counts at its real result.
+
+**Event clock.** An event is price moving one hourly ATR from the last event (or from the day's
+start), checked every minute. Its direction is the direction of that move.
+
+**Eight comparisons, no others.** The score is the "with" trade minus the "against" trade, before costs.
+
+1. *Path of the event*, each against all other events of that year:
+   - sudden after quiet: at least two thirds of an ATR in the last 15 minutes, after 2 hours whose
+     whole range was at most 1.25 ATR;
+   - steady: not sudden, and straighter than the middle event (net move over the sum of 5-minute moves);
+   - choppy: not sudden, and less straight than the middle event.
+2. *Change of state*, at 15-minute closes, first moment only, each against the same setting without the change:
+   - sideways to trending: 1-hour ADX reaches 25 after being under 20 (direction of the last 4 hours),
+     against hours when it has been 25 or more for at least 12 hours;
+   - tight to wide: a close outside the last 4 hours' range when that range was in its lowest quarter,
+     against the same breakouts from other ranges;
+   - strong to slowing: 2 ATR or more in 3 hours, then under 0.25 ATR further in the next hour, against
+     the same moves that made 0.5 ATR or more in that hour.
+3. *Timing*, all events, with the move, a missed trade counting as zero: entering a third of an ATR
+   better on a pullback within 2 hours, and entering a third of an ATR later on confirmation within 2
+   hours, each against entering at once.
+
+We also report how often the direction was right at 16:45, ignoring stops.
+
+**To pass on 2014-2020:** a score stronger than the best of eight in 95% of runs with each day's sign
+flipped at random, money after costs for the better side, and money in at least 5 of 7 years.
+**On 2021-2023:** the same side makes at least $30 per 10 trades ($30 risk), in each of the three
+years, with t of 2.4 or more. Only that counts as exceptional and earns the one look at 2024.
+**If nothing passes,** we stop looking for direction in gold's price history. No adjusted versions.
