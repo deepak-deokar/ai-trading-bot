@@ -103,3 +103,25 @@ day 19%. After a busy Asian session the rest of the day usually moves 92% of nor
 52%, neither 27%. The target usually takes 5 h 45 min, the stop 3 h 40 min.
 
 **In short:** when and how far gold moves has patterns. Which way it moves is close to 50/50.
+
+## Second question: what separates moves that go on from moves that turn back?
+
+Rules fixed on 22 December 2026 before any result was seen.
+
+Every moment now has a direction: that of the last hour. All measurements are turned to face it
+(room ahead, wick against the move, and so on), and the two trades are **with** and **against** the
+move. Same moments, stops, 1:2 target, costs and random baseline as above; holds of 1, 2 and 4 hours
+and until 16:45 (12 versions). Main version unchanged: 1.5 ATR until 16:45. Trades that reach neither
+line count at their real result.
+
+1. **Compare the groups** (2014-2020). After one-hour moves of at least half an hourly ATR: those that
+   went on in the next hour against those that turned back; and those that ran 2 ATR further before
+   1 ATR back within the day against the rest. A difference counts at |t| of 3.3 or more, days as units.
+2. **Search** (2014-2020) singles, pairs and AI, with the shuffled-days luck check as before.
+3. **Check on unseen years.** The luck check is strict and can miss a real effect, so the five
+   strongest findings that make money after costs in at least 5 of 7 years go to 2021-2022 even if
+   they fail it, leaving out any that share more than half their moments with a stronger one. The best
+   pair of the first search goes too. Six checks, once.
+4. **It counts as repeatable** only if in 2021-2022 it makes money after costs and beats the random
+   baseline with t of 2.4 or more (5% chance of any false alarm among six). Then 2023-2024, once.
+5. If none does, these measurements do not tell us the direction, and this search is finished.
