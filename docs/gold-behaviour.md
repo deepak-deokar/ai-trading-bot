@@ -125,3 +125,11 @@ line count at their real result.
 4. **It counts as repeatable** only if in 2021-2022 it makes money after costs and beats the random
    baseline with t of 2.4 or more (5% chance of any false alarm among six). Then 2023-2024, once.
 5. If none does, these measurements do not tell us the direction, and this search is finished.
+
+**Added after the 2014-2020 search and the six checks, before the AI was tried on 2021-2022.** The AI
+passed the luck check (99%) and made money in 3 of 4 years, so under the first rules it earns the
+unseen check, which the list of six left out. Same settings, trained again at the start of each year
+on earlier years only, cut-off from the year before. In 2021-2022 it must make money after costs:
+t of 2.4 or more counts as repeatable; t of 1.65-2.4 as promising, and then 2023-2024 is opened once
+and all of 2021-2024 must reach 2.4; anything less and it is dropped. We also report it taking one
+trade at a time.
