@@ -314,6 +314,9 @@ moment per window, on a fixed clock grid, or counts each run or stretch once.
 | Big moves more common after wide than quiet periods | holds | 7 of 7 |
 | Wild days follow wild days | clear only in 2016, 2019 and 2020; reversed in 2017 | 3 of 7 clearly |
 
+**Later correction (24 December 2026):** random moments with the same distances to both edges fail about as
+often, so fewer failures after long quiet are not a property of the quiet ([details](gold-conditions.md)).
+
 Range width does not explain the failed breakouts: widths are 18-19% of a normal day at every length, and with
 width and session held equal the failure rates are 40, 40, 39, 37, 34, 25%.
 

@@ -73,3 +73,63 @@ one day are related.
 - *Insufficient evidence*: anything else. The 95% range shows how large an effect could still be hidden.
 
 Definitions will not be changed after the run. Other horizons and tables are for reading, not for picking.
+
+## Results (24 December 2026)
+
+8,777 strong moves (1,776 days), 3,024 strong 4-hour moves, 12,908 breakouts, 4,079 runs of 2 and 1,633
+runs of 3 busy candles. Strong moves: 1 in 3 continue, 1 in 3 reverse, 1 in 3 do neither, at every horizon.
+
+Of the 42 main tests, 7 passed the fixed rule, 4 were weak and 31 insufficient.
+
+| Main test | Difference in balance, points (95% range) | t | Years same sign | Verdict |
+|---|---:|---:|---:|---|
+| Strong moves: last candle closed near its end, high v low third | -8.7 (-12.9 to -4.4) | -4.0 | 7 | supported |
+| Strong moves: ATR against a normal day, high v low third | -7.4 (-12.7 to -2.1) | -2.7 | 6 | weak |
+| Strong moves: on the trend's side | +4.1 (+0.5 to +7.7) | +2.2 | 6 | weak |
+| Strong 4h moves: rises v falls | +8.8 (+2.7 to +14.8) | +2.9 | 6 | weak |
+| Breakouts, sustained minus failed: candle body | +36.3 | +16.2 | 7 | supported, explained by distance |
+| Same: where the candle closed | +31.1 | +14.6 | 7 | supported, explained by distance |
+| Same: candle size against normal | +11.3 | +4.9 | 7 | supported, explained by distance |
+| Same: Asia / London / New York v others | +25.3 / -10.6 / -16.4 | 13.0 / -5.6 / -7.6 | 7 | supported, explained by how much gold moves then |
+| Same: length of the quiet | +7.4 (+2.5 to +12.3) | +3.0 | 7 | weak, explained by distance |
+
+The other 31 are in [tests.csv](gold-conditions/tests.csv).
+
+**Added after the first run; no verdict was changed by these.**
+- *One blank test repaired.* "ATR against a normal day" had itself as a control, so it could not be computed. That
+  control was removed for that test only. The other 41 are identical before and after.
+- *Chance comparison for breakouts.* Each breakout was compared with 40 random moments of the same hour, year and
+  volatility, with both edges the same distance away in ATR. Against that, no breakout condition or session
+  helped a breakout to last: length of quiet +2.3 points (-2.5 to +7.0), width +3.3 (-1.0 to +7.7), Asia
+  +1.4 (-2.4 to +5.1), body -5.4 (-9.7 to -1.1), size -8.0 (-12.3 to -3.6). Bigger breakout candles did
+  slightly worse than their distance suggests. All breakouts together: -0.7 points at 4 hours.
+
+  | Failed within 4 hours | Real breakouts | Random moments, same distances |
+  |---|---:|---:|
+  | All | 39.2% | 39.2% |
+  | Quiet 1-1.5 h / 2-3 h / 4-6 h / 6 h+ | 42 / 39 / 35 / 27% | 42 / 39 / 36 / 31% |
+  | Asia / London / New York / afternoon | 29 / 43 / 47 / 34% | 29 / 44 / 48 / 32% |
+
+- *Two minutes later.* Measured from two minutes after the close, the one supported strong-move result is -6.4
+  points (-10.7 to -2.2), so about a quarter of it is an immediate snap back. It fades by 4 hours (-2.0).
+
+**Correction to gold-behaviour.md:** longer quiet does go with fewer failed breakouts, but random moments with the
+same distances do about the same, so it is not a property of long quiet.
+
+**Checked separately:** new code that shares nothing with the engine rebuilt all 8,777 strong moves and 8,725
+one-hour outcomes from the 1-minute files (all agree) and 1,500 random breakouts (no mismatch).
+
+**Limits.** Thirds are ranked against earlier events only. 42 tests are corrected for each other but the same years
+were used in earlier work. The high-low range is measured on 15-minute candles, so durations are in steps of
+15 minutes, and usual durations sit near the end of each window. Only 16-20 strong moves ended at the opposite
+end of the day's range: too few. After noon few 4-hour windows fit in the day. 2021 and later were not opened.
+
+## Files
+
+- [tests.csv](gold-conditions/tests.csv): every comparison at five horizons, with 95% range and each year.
+- [groups.csv](gold-conditions/groups.csv): probabilities, sizes, durations and matched baseline for every group.
+- [yearly.csv](gold-conditions/yearly.csv): the same probabilities for each year.
+- [checks.csv](gold-conditions/checks.csv): the comparisons added afterwards.
+- Every event with its conditions and outcomes: `~/TradingData/gold-conditions/` (not in git).
+- Code: `src/trading_bot/backtesting/conditions.py`, `scripts/study_gold_conditions.py`,
+  `scripts/recheck_gold_conditions.py` (the separate check).

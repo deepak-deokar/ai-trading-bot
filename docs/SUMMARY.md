@@ -23,6 +23,7 @@ Tested on real gold prices, mostly 2014-2020 or 2014-2022, some to 2024.
 | Searching every 15-minute candle for any helpful condition, 1:2 target | Nothing beat luck, alone, in pairs or with AI ([details](gold-behaviour.md)) |
 | What separates moves that go on from moves that turn back, with AI | Almost no difference beforehand; the best findings did not hold on 2021-2022 ([details](gold-behaviour.md)) |
 | Path of a move, changes of state, entry timing, watched by events | None of eight passed; waiting for confirmation loses less but still loses ([details](gold-behaviour.md)) |
+| Conditions around strong moves, breakouts and busy runs (behaviour only, no trades) | One of 42 holds up: a strong move whose last candle closes at its very end turns back a little more often ([details](gold-conditions.md)) |
 
 ## What we learned
 
