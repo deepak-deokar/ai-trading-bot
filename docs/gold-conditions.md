@@ -155,3 +155,29 @@ describes the finding; it cannot confirm it. No threshold is changed and nothing
 - **Fairness of the chance comparison**: (a) treat random moments as if they were breakouts, which must give about zero;
   (b) scale distances by the usual 4-hour range instead of ATR; (c) never draw from the breakout's own day or from within 4
   hours after another breakout; (d) compare hour, volatility and ATR of real and drawn moments.
+
+### Follow-up results (24 December 2026, exploratory)
+
+- **Where the thirds lie.** The cut-offs move slowly as events arrive: 0.67 / 0.85 at the end of 2014, 0.69 / 0.87 at the
+  end of 2020. Middle positions of the groups: 0.52, 0.78 and 0.94, so "far from end" is about mid-candle.
+- **How far.** Near-end moves, change from the close in the move's direction: median -$0.14, -0.20, -0.21, -0.26, -0.20,
+  -0.15 after 5, 15, 30, 60, 120, 240 minutes; average -0.10, -0.10, -0.06, -0.08, -0.03, -0.04. The 95% range of the
+  average includes zero from 30 minutes on, that of the median at 240 minutes.
+- **More often, not further.** The middle outcome is a small step back, but the moves that go on are large enough to bring
+  the average close to zero.
+- **Quick, not sustained.** The difference in frequency is there within 5 minutes (-11.9 points) and gone by 4 hours (-4.0,
+  -8.5 to +0.5). Near-end moves that had reversed at 15 minutes went no further by 60 minutes on average (+0.005 ATR).
+- **Both directions at 15 and 60 minutes** (rises -9.1 and -7.5 points, falls -13.5 and -10.2). By size it is clear for
+  1-1.5 and 1.5-2 ATR at 15 minutes, suggestive for 2-3 ATR, unknown over 3 ATR (78 against 59 moves).
+- **Not special to strong moves.** Hours under 1 ATR show the same at about half the size (-6.0 points at 15 minutes).
+- **Significance.** Corrected for all 210 earlier comparisons the frequency difference holds at 15 and 30 minutes (p under 0.001) and
+  60 minutes (p = 0.018), not at 120 or 240. With one move a day: p = 0.0015, 0.0015, 0.022, before any correction. The
+  difference in *average* move, and the version measured from two minutes later, do not survive the correction.
+- **Chance comparison.** Random moments treated as breakouts gave -0.1 points (-1.0 to +0.9), so the method is not biased. Failures,
+  real minus chance: -0.3 as published, -0.7 with distances in usual 4-hour ranges, +0.9 (-0.1 to +1.8) with drawn
+  moments kept away from breakouts. The published chance rate was 39.2%; new random draws give 39.4%.
+
+Files: [close_distributions.csv](gold-conditions/close_distributions.csv),
+[close_follow_up.csv](gold-conditions/close_follow_up.csv),
+[breakout_fairness.csv](gold-conditions/breakout_fairness.csv), [breakout_match.csv](gold-conditions/breakout_match.csv).
+Code: `scripts/study_candle_close.py`.

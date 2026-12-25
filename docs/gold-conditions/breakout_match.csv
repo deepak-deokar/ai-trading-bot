@@ -1,0 +1,5 @@
+comparison,real_hour,drawn_hour,real_volatility,drawn_volatility,real_atr,drawn_atr
+as published,10.92451,10.92451,0.17180,0.17395,2.95497,2.99572
+distances in usual 4-hour ranges,10.92451,10.92451,0.17180,0.17395,2.95497,2.99572
+not from the same day or within 4 hours after a breakout,10.67387,10.67685,0.17190,0.18041,2.97015,3.19258
+random moments treated as breakouts,10.92451,10.92451,0.17344,0.17395,2.99511,2.99572
