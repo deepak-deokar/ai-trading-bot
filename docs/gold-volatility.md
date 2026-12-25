@@ -106,3 +106,21 @@ These years were used before; nothing here has been checked on unseen data.
 Files: [tests.csv](gold-volatility/tests.csv), [groups.csv](gold-volatility/groups.csv) (every measure, by state and year, beside
 coin-flip gold), [checks.csv](gold-volatility/checks.csv); raw rows in `~/TradingData/gold-volatility/`. Code:
 `src/trading_bot/backtesting/volatility.py`, `scripts/study_gold_volatility.py`, `scripts/recheck_gold_volatility.py`.
+
+## Verification of three points
+
+Plan saved on 24 December 2026 before running. No new conditions, thresholds or years; only the results above are examined.
+
+1. **Is coin-flip gold like real gold?** Real against 200 new coin-flip series: size of every minute, usual range by clock hour,
+   how strongly 15-minute ranges follow each other (15 minutes, 1 hour, 1 day apart), busy hours after busy hours, share of time in each
+   state, ATR, moves per day. And what it does not keep. **Are 20 series enough?** Error of the coin-flip average from 20 series against the
+   uncertainty of the real number, and the key result repeated with 200.
+2. **Are swings known in real time?** The data is cut at 300 random confirmations; everything known at the confirmation must be
+   identical without the later data.
+3. **Exhaustion after sustained high volatility**, real against the 200 series, from the confirmation on:
+   (a) time: share still alive after 15 to 240 minutes and middle lifetime, treating the day's end as "not known" (Kaplan-Meier);
+   (b) distance: average and middle further distance; (c) boundaries: share reaching 0.25, 0.5, 0.75, 1, 1.5 and 2 ATR further;
+   (d) the change in price at 15, 30, 60 and 120 minutes whether or not the move ended, which is what a prediction would need;
+   (e) a fair race, 1 ATR further against 1 ATR back from the confirmation price (coin-flip: equal).
+   Then its strength: weeks instead of days as independent units, each year left out, and normal hours given the same clock
+   hours as the sustained-high ones, to see why the comparison with normal hours was unclear.
