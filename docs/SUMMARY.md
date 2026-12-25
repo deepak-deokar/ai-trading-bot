@@ -24,6 +24,7 @@ Tested on real gold prices, mostly 2014-2020 or 2014-2022, some to 2024.
 | What separates moves that go on from moves that turn back, with AI | Almost no difference beforehand; the best findings did not hold on 2021-2022 ([details](gold-behaviour.md)) |
 | Path of a move, changes of state, entry timing, watched by events | None of eight passed; waiting for confirmation loses less but still loses ([details](gold-behaviour.md)) |
 | Conditions around strong moves, breakouts and busy runs (behaviour only, no trades) | One of 42 holds up: a strong move whose last candle closes at its very end turns back a little more often ([details](gold-conditions.md)) |
+| How gold moves inside volatile periods (behaviour only) | Volatility stretches both directions alike; gold goes back and forth a little more than random, most after long volatility ([details](gold-volatility.md)) |
 
 ## What we learned
 

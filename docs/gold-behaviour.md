@@ -309,7 +309,7 @@ moment per window, on a fixed clock grid, or counts each run or stretch once.
 | Same with stretches inside 10% of a normal day: 2-3h (53%) against 1-1.5h (61%) | holds | 7 of 7 |
 | More busy candles in a row, next more often busy, for 0 to 3 in a row | holds | 7 of 7 |
 | The same for every step from 0 to 5 | holds | 5 of 7 |
-| Busy hours more one-directional than normal and quiet hours | holds | 7 of 7 |
+| Busy hours more one-directional than normal and quiet hours (random directions give the same, see [gold-volatility.md](gold-volatility.md)) | holds | 7 of 7 |
 | The hour after a busy hour is more one-directional | no: 29%, 29%, 30% after busy, normal, quiet | - |
 | Big moves more common after wide than quiet periods | holds | 7 of 7 |
 | Wild days follow wild days | clear only in 2016, 2019 and 2020; reversed in 2017 | 3 of 7 clearly |
