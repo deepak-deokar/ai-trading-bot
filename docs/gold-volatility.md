@@ -74,7 +74,7 @@ weak, 9 insufficient.
 | D. quiet v coin-flip | 36.2% | 36.6% | -0.5 (-1.9 to +1.0) | 5 | insufficient |
 | D. normal v coin-flip | 35.5% | 36.9% | -1.4 (-2.4 to -0.4) | 5 | weak |
 | D. high v coin-flip | 36.9% | 38.3% | -1.4 (-3.5 to +0.7) | 5 | insufficient |
-| D. sustained high v coin-flip | 30.2% | 36.5% | -6.4 (-9.4 to -3.4) | 7 | supported |
+| D. sustained high v coin-flip (35.8% and -5.6 with 200 series, see below) | 30.2% | 36.5% | -6.4 (-9.4 to -3.4) | 7 | supported |
 | E. 3+ busy candles v none, directionality | 0.437 | 0.435 | +0.003 (-0.013 to +0.018) | 4 | insufficient |
 | E. 3+ busy candles v none, goes on | 33.1% | 35.6% | +1.5 (-1.9 to +5.0) | 4 | insufficient |
 
@@ -124,3 +124,44 @@ Plan saved on 24 December 2026 before running. No new conditions, thresholds or 
    (e) a fair race, 1 ATR further against 1 ATR back from the confirmation price (coin-flip: equal).
    Then its strength: weeks instead of days as independent units, each year left out, and normal hours given the same clock
    hours as the sustained-high ones, to see why the comparison with normal hours was unclear.
+
+### What the verification showed (24 December 2026)
+
+**1. Coin-flip gold.** Every minute keeps its time and size, so sessions, busy and quiet days, news minutes and their order are all
+kept. Real against the average of 200 series: 15-minute ranges follow each other 0.60 / 0.51 / 0.42 (15 minutes, 1 hour, 1 day
+apart) against 0.60 / 0.51 / 0.42; a busy hour after a busy hour 33% against 32%; time in quiet / normal / high / sustained high 31 / 56 / 9 / 4%
+against 29 / 58 / 9 / 4%. Slightly different: ATR $2.72 against $2.80 and 9.0 against 9.4 moves a day, because
+random minutes cancel less. Not kept, on purpose: any link between one direction and the next. Also lost: gold's rise over
+the years, any tendency for falls to be wilder than rises, and minute-to-minute bounce.
+
+*20 or 200 series?* The error of the coin-flip average is 0.0034 with 20 series, against 0.015 for the real number, so 20 were enough for
+the verdicts. They were not enough to be exact or to count rare outcomes: 20 gave 36.5%, 200 give 35.8%. The gap for sustained high
+is therefore 5.6 points (2.7 to 8.5), not 6.4. None of 200 series was as low as real gold.
+
+**2. Swings.** Confirmation, direction, stopping distance and state came out the same in 299 of 300 cases when all later data was
+removed. The other one is a rounding tie: price stood exactly on the threshold. The *starting point* is only recognised at the
+confirmation, about 1 ATR later. Results measured from the confirmation (goes on, further distance, survival) use only
+known information as their condition; whole-move size, whole length and pullback need the finished move and are descriptions.
+
+**3. Exhaustion after sustained high volatility** (872 moves, 448 days):
+
+| From the confirmation | Real | Coin-flip (95% of series) |
+|---|---:|---:|
+| Middle lifetime | 86 min | 77 (69 to 86) |
+| Alive after 60 minutes | 61% | 58% (54 to 61) |
+| Average further distance, ATR | 0.87 | 1.00 (0.92 to 1.07) |
+| Reaches 0.25 / 0.5 / 0.75 ATR further | 70 / 54 / 39% | 72 / 57 / 45% |
+| Reaches 1 / 1.5 / 2 ATR further | 30 / 18 / 11% | 36 / 23 / 15% |
+| Fair race: 1 ATR further first / back first / neither | 40 / 42 / 18% | 43 / 43 / 13% |
+| Price change after 60 minutes, ATR | -0.05 (-0.11 to +0.01) | 0 |
+
+- **They do not end sooner.** They live at least as long. They travel a shorter distance, and so reach every boundary from 0.75 ATR on
+  less often. "Die sooner", as first described to the user, was wrong; "stall" is the right word.
+- **It is not a reversal.** Neither the race (t -1.0) nor the price change at 60 minutes (t -1.7) differs clearly from zero.
+- **Strength.** Further distance -0.13 ATR (-0.20 to -0.06), t -3.8 by days, -4.1 by weeks, -4.0 by months. Lower in each of
+  7 years, though no single year is convincing alone; leaving any year out changes little (29.7 to 30.5%).
+- **Why normal hours looked similar.** Sustained high volatility happens at other clock hours. At those hours normal moves go on 32.8%
+  of the time (coin-flip 34.5%), sustained-high ones 30.2% (coin-flip 36.0%). So 1.7 points of the 5.8 are found in normal hours too.
+- **Meaning.** Known beforehand and stable in these years, but it predicts *how far*, not *which way*. Not yet checked on unseen years.
+
+File: [verification.csv](gold-volatility/verification.csv). Code: `scripts/verify_gold_volatility.py`.
