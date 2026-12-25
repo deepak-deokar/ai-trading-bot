@@ -133,3 +133,25 @@ end of the day's range: too few. After noon few 4-hour windows fit in the day. 2
 - Every event with its conditions and outcomes: `~/TradingData/gold-conditions/` (not in git).
 - Code: `src/trading_bot/backtesting/conditions.py`, `scripts/study_gold_conditions.py`,
   `scripts/recheck_gold_conditions.py` (the separate check).
+
+## Follow-up on the closing position: exploratory
+
+Written on 24 December 2026 before running, but **after** the finding above was known, on the same 2014-2020 data. It
+describes the finding; it cannot confirm it. No threshold is changed and nothing after 2020 is opened.
+
+- **Closing position** = (close - low) / (high - low) of the last 15-minute candle for a rise, (high - close) / (high -
+  low) for a fall. 1 is the far end in the move's direction. Groups are the same thirds as before.
+- **Move after h minutes**: price at h = 5, 15, 30, 60, 120, 240 minutes after the close minus the price at the close, plus
+  when it goes on in the move's direction. Reported in $, and in ATR so years compare. Percentiles 5 to 95. 95% ranges
+  for medians and averages come from drawing whole days again 1,000 times.
+- **Continue / reverse at 5 minutes**: the same rule, 0.25 of the usual range of those 5 minutes.
+- **Pullback or sustained**: average path of the near-end group minus the far-from-end group in the pieces 0-2, 2-15, 15-30,
+  30-60, 60-120, 120-240 minutes; share of moves that go back 0.5 and 1 ATR at some point; and, for moves that had reversed at
+  15 minutes, what they did from 15 to 60 minutes.
+- **Splits**: rises and falls; size 1-1.5, 1.5-2, 2-3, over 3 ATR.
+- **Is it special to strong moves?** The same comparison after hours that moved less than 1 ATR.
+- **Significance**: p-values corrected for all 210 comparisons (42 tests at 5 horizons); repeated with only the first strong move of
+  each day; and with moves at least 4 hours apart.
+- **Fairness of the chance comparison**: (a) treat random moments as if they were breakouts, which must give about zero;
+  (b) scale distances by the usual 4-hour range instead of ATR; (c) never draw from the breakout's own day or from within 4
+  hours after another breakout; (d) compare hour, volatility and ATR of real and drawn moments.
