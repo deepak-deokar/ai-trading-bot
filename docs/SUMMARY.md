@@ -2,6 +2,7 @@
 
 **How gold behaves, with all numbers and what is still unverified: [gold-reference.md](gold-reference.md).**
 This page is about trading tests.
+Next step, other markets: [gold-intermarket.md](gold-intermarket.md).
 
 Updated 26 December 2026. Goal: a same-day gold (XAUUSD) strategy that makes money after
 costs on a $3,000 account, risking $30 a trade.
