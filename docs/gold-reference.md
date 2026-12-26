@@ -46,7 +46,7 @@ Bars are in `~/TradingData/xauusd/`; build with `scripts/fetch_xauusd_history.py
 | 2021-2022 | Check | Seven direction checks (section 5) and older trading and AI studies. **Not unseen** |
 | 2023 | Check | Older trading, news and AI studies; none of the behaviour studies |
 | 2024 | Final check, once, only for something exceptional | Older trading, news and AI studies; February-July also in an early market-state study |
-| 2025-2026 | **Never opened** | No rule or direction test. But one old study showed 2025's usual range in five half-hour windows, the data-quality report covers both years, and TradingView runs showed some 2026 months |
+| 2025-2026 | **Never opened** | Our own scripts tested no rule on them. But one old study showed 2025's usual range in five half-hour windows, the data-quality report covers both years, and in TradingView the zone rules were run on 31 August-14 December 2026 (40 trades, -$26) and a built-in strategy on recent months. Those months are not unseen |
 
 **Quality.** February-July 2023 has only 66-84% of normal minutes (551 unexplained gaps in 2023, 9-15 in other years to 2022): use with care.
 Quoted spreads were almost fixed in 2014-2018. "Activity" or "volume" is the number of price updates, not real buying or selling.
