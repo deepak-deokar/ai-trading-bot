@@ -1,0 +1,6 @@
+finding,p_together,passes_correction,right_sign_2021,right_sign_2022,right_sign_2023,verdict
+V1,0.000000,True,True,True,True,holds
+V2,0.000000,True,True,True,True,holds
+V3,0.000000,True,True,True,True,holds
+V4,0.020325,True,True,True,True,holds
+V5,0.590463,False,True,True,True,"right direction, not proven"

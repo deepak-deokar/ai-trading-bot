@@ -1,0 +1,145 @@
+finding,measure,period,days_used,value,low95,high95,no_effect,z,p,cases,days
+V1,range of 08-11 over other hours,2014-2020,published,2.04879,2.00920,2.09113,1.00000,50.81912,0.00000,5412 / 35847,1807
+V2,next hour busy: after busy minus after other,2014-2020,published,0.22117,0.19992,0.24243,0.00000,20.39480,0.00000,5346 / 33657,1786
+V2b,next candle busy: after 3 minus after 0 in a row,2014-2020,published,0.40113,0.37471,0.42754,0.00000,29.76627,0.00000,1633 / 138558,1787
+V3,high against normal: net move,2014-2020,published,1.30313,1.25897,1.34880,1.00000,13.08162,0.00000,3699 / 21758,1783
+V3,high against normal: smaller side,2014-2020,published,1.29740,1.25817,1.33651,1.00000,14.73532,0.00000,3699 / 21758,1783
+V3,high against normal: range,2014-2020,published,1.31289,1.28444,1.34052,1.00000,22.01915,0.00000,3699 / 21758,1783
+V3b,high: net ratio over smaller-side ratio,2014-2020,published,1.00442,0.95673,1.05230,1.00000,0.18519,0.85308,3699 / 21758,1783
+V3,sustained high against normal: net move,2014-2020,published,1.75558,1.58265,1.95113,1.00000,8.06472,0.00000,1644 / 21758,1783
+V3,sustained high against normal: smaller side,2014-2020,published,1.73793,1.61233,1.86928,1.00000,11.12381,0.00000,1644 / 21758,1783
+V3,sustained high against normal: range,2014-2020,published,1.77708,1.63459,1.93341,1.00000,10.10429,0.00000,1644 / 21758,1783
+V3b,sustained high: net ratio over smaller-side ratio,2014-2020,published,1.01016,0.94079,1.08023,1.00000,0.28349,0.77680,1644 / 21758,1783
+V4,"60 min, near end minus far from end",2014-2020,published,-0.08671,-0.12906,-0.04435,0.00000,-4.01269,0.00006,3064 / 2708,1702
+V4 (reading),"15 min, near end minus far from end",2014-2020,published,-0.11078,-0.15428,-0.06727,0.00000,-4.99081,0.00000,3077 / 2725,1702
+V4 (reading),"30 min, near end minus far from end",2014-2020,published,-0.11076,-0.15307,-0.06845,0.00000,-5.13050,0.00000,3072 / 2721,1702
+V5,"further distance, ATR, real minus coin-flip",2014-2020,published,-0.13017,-0.19790,-0.06244,0.00000,-3.76687,0.00017,872,448
+V5 (reading),"goes on 1 ATR, real minus coin-flip",2014-2020,published,-0.05642,-0.08549,-0.02736,0.00000,-3.80464,0.00014,872,448
+V1,range of 08-11 over other hours,2021,complete,2.40000,2.29284,2.48873,1.00000,28.29943,0.00000,750 / 4999,250
+V2,next hour busy: after busy minus after other,2021,complete,0.19855,0.14924,0.24786,0.00000,7.89197,0.00000,617 / 4881,250
+V2b,next candle busy: after 3 minus after 0 in a row,2021,complete,0.39172,0.31858,0.46486,0.00000,10.49762,0.00000,164 / 20058,250
+V3,high against normal: net move,2021,complete,1.38513,1.21133,1.64256,1.00000,3.38828,0.00070,454 / 3303,250
+V3,high against normal: smaller side,2021,complete,1.29184,1.18815,1.40580,1.00000,5.30605,0.00000,454 / 3303,250
+V3,high against normal: range,2021,complete,1.33764,1.23714,1.46933,1.00000,5.55740,0.00000,454 / 3303,250
+V3b,high: net ratio over smaller-side ratio,2021,complete,1.07222,0.90338,1.29495,1.00000,0.72387,0.46915,454 / 3303,250
+V3,sustained high against normal: net move,2021,complete,1.77131,1.40546,2.17373,1.00000,3.93639,0.00008,163 / 3303,250
+V3,sustained high against normal: smaller side,2021,complete,1.49582,1.23427,1.79964,1.00000,3.38582,0.00071,163 / 3303,250
+V3,sustained high against normal: range,2021,complete,1.67462,1.40253,1.98788,1.00000,4.59881,0.00000,163 / 3303,250
+V3b,sustained high: net ratio over smaller-side ratio,2021,complete,1.18417,0.99108,1.41458,1.00000,1.65697,0.09753,163 / 3303,250
+V4,"60 min, near end minus far from end",2021,complete,-0.04020,-0.15592,0.07553,0.00000,-0.68080,0.49600,497 / 397,248
+V4 (reading),"15 min, near end minus far from end",2021,complete,-0.11999,-0.22195,-0.01803,0.00000,-2.30669,0.02107,498 / 398,248
+V4 (reading),"30 min, near end minus far from end",2021,complete,-0.04516,-0.15030,0.05999,0.00000,-0.84175,0.39993,497 / 398,248
+V5,"further distance, ATR, real minus coin-flip",2021,complete,-0.00467,-0.27653,0.26719,0.00000,-0.03367,0.97314,64,44
+V5 (reading),"goes on 1 ATR, real minus coin-flip",2021,complete,-0.04336,-0.13971,0.05298,0.00000,-0.88212,0.37771,64,44
+V1,range of 08-11 over other hours,2021,all,2.38067,2.28772,2.47603,1.00000,28.39529,0.00000,771 / 5118,258
+V2,next hour busy: after busy minus after other,2021,all,0.20007,0.15206,0.24809,0.00000,8.16751,0.00000,635 / 4995,258
+V2b,next candle busy: after 3 minus after 0 in a row,2021,all,0.39851,0.32697,0.47005,0.00000,10.91824,0.00000,170 / 20552,258
+V3,high against normal: net move,2021,all,1.39565,1.21622,1.64437,1.00000,3.56999,0.00036,466 / 3357,257
+V3,high against normal: smaller side,2021,all,1.28704,1.19023,1.39489,1.00000,5.38937,0.00000,466 / 3357,257
+V3,high against normal: range,2021,all,1.33808,1.24029,1.46550,1.00000,5.80203,0.00000,466 / 3357,257
+V3b,high: net ratio over smaller-side ratio,2021,all,1.08439,0.91964,1.29552,1.00000,0.86219,0.38858,466 / 3357,257
+V3,sustained high against normal: net move,2021,all,1.75228,1.39076,2.11706,1.00000,4.03319,0.00006,169 / 3357,257
+V3,sustained high against normal: smaller side,2021,all,1.49284,1.23114,1.77848,1.00000,3.47891,0.00050,169 / 3357,257
+V3,sustained high against normal: range,2021,all,1.66723,1.39971,1.94835,1.00000,4.76279,0.00000,169 / 3357,257
+V3b,sustained high: net ratio over smaller-side ratio,2021,all,1.17378,0.97863,1.38879,1.00000,1.66720,0.09547,169 / 3357,257
+V4,"60 min, near end minus far from end",2021,all,-0.04210,-0.15631,0.07211,0.00000,-0.72241,0.47004,505 / 406,254
+V4 (reading),"15 min, near end minus far from end",2021,all,-0.11666,-0.21726,-0.01605,0.00000,-2.27279,0.02304,506 / 407,254
+V4 (reading),"30 min, near end minus far from end",2021,all,-0.04416,-0.14763,0.05931,0.00000,-0.83647,0.40289,505 / 407,254
+V5,"further distance, ATR, real minus coin-flip",2021,all,0.03489,-0.23502,0.30481,0.00000,0.25339,0.79997,67,46
+V5 (reading),"goes on 1 ATR, real minus coin-flip",2021,all,-0.02825,-0.12862,0.07212,0.00000,-0.55165,0.58118,67,46
+V1,range of 08-11 over other hours,2022,complete,2.18637,2.10742,2.26476,1.00000,29.55990,0.00000,750 / 4999,250
+V2,next hour busy: after busy minus after other,2022,complete,0.24439,0.19664,0.29214,0.00000,10.03121,0.00000,689 / 4809,250
+V2b,next candle busy: after 3 minus after 0 in a row,2022,complete,0.43704,0.36227,0.51182,0.00000,11.45600,0.00000,198 / 19703,250
+V3,high against normal: net move,2022,complete,1.33620,1.20711,1.46426,1.00000,5.21299,0.00000,469 / 3351,250
+V3,high against normal: smaller side,2022,complete,1.36084,1.21286,1.51947,1.00000,4.69953,0.00000,469 / 3351,250
+V3,high against normal: range,2022,complete,1.33532,1.25083,1.42450,1.00000,7.50960,0.00000,469 / 3351,250
+V3b,high: net ratio over smaller-side ratio,2022,complete,0.98190,0.86585,1.12009,1.00000,-0.27755,0.78136,469 / 3351,250
+V3,sustained high against normal: net move,2022,complete,1.60644,1.25356,2.00977,1.00000,3.13611,0.00171,220 / 3351,250
+V3,sustained high against normal: smaller side,2022,complete,1.77060,1.51427,2.02799,1.00000,5.78614,0.00000,220 / 3351,250
+V3,sustained high against normal: range,2022,complete,1.66401,1.37673,1.99859,1.00000,4.04315,0.00005,220 / 3351,250
+V3b,sustained high: net ratio over smaller-side ratio,2022,complete,0.90729,0.74044,1.07519,1.00000,-1.09872,0.27189,220 / 3351,250
+V4,"60 min, near end minus far from end",2022,complete,-0.06687,-0.17436,0.04062,0.00000,-1.21934,0.22272,479 / 386,244
+V4 (reading),"15 min, near end minus far from end",2022,complete,-0.04587,-0.15768,0.06595,0.00000,-0.80395,0.42142,480 / 387,244
+V4 (reading),"30 min, near end minus far from end",2022,complete,-0.03736,-0.14623,0.07151,0.00000,-0.67261,0.50119,480 / 387,244
+V5,"further distance, ATR, real minus coin-flip",2022,complete,-0.01141,-0.21519,0.19236,0.00000,-0.10978,0.91258,117,64
+V5 (reading),"goes on 1 ATR, real minus coin-flip",2022,complete,-0.03144,-0.10833,0.04546,0.00000,-0.80131,0.42295,117,64
+V1,range of 08-11 over other hours,2022,all,2.16282,2.09710,2.24065,1.00000,31.83376,0.00000,774 / 5133,258
+V2,next hour busy: after busy minus after other,2022,all,0.24428,0.19719,0.29137,0.00000,10.16716,0.00000,701 / 4947,258
+V2b,next candle busy: after 3 minus after 0 in a row,2022,all,0.43667,0.36134,0.51200,0.00000,11.36121,0.00000,204 / 20278,258
+V3,high against normal: net move,2022,all,1.35027,1.22789,1.47727,1.00000,5.40637,0.00000,478 / 3428,258
+V3,high against normal: smaller side,2022,all,1.36423,1.22668,1.51722,1.00000,4.88332,0.00000,478 / 3428,258
+V3,high against normal: range,2022,all,1.34453,1.25843,1.43354,1.00000,7.73297,0.00000,478 / 3428,258
+V3b,high: net ratio over smaller-side ratio,2022,all,0.98977,0.87392,1.12223,1.00000,-0.15838,0.87416,478 / 3428,258
+V3,sustained high against normal: net move,2022,all,1.60896,1.25779,1.98413,1.00000,3.27948,0.00104,223 / 3428,258
+V3,sustained high against normal: smaller side,2022,all,1.78937,1.53282,2.03272,1.00000,6.10973,0.00000,223 / 3428,258
+V3,sustained high against normal: range,2022,all,1.66762,1.38794,1.98689,1.00000,4.24605,0.00002,223 / 3428,258
+V3b,sustained high: net ratio over smaller-side ratio,2022,all,0.89918,0.72740,1.06307,1.00000,-1.17831,0.23867,223 / 3428,258
+V4,"60 min, near end minus far from end",2022,all,-0.06728,-0.17348,0.03893,0.00000,-1.24158,0.21439,486 / 392,251
+V4 (reading),"15 min, near end minus far from end",2022,all,-0.05162,-0.16135,0.05811,0.00000,-0.92201,0.35652,488 / 393,251
+V4 (reading),"30 min, near end minus far from end",2022,all,-0.04333,-0.15085,0.06419,0.00000,-0.78983,0.42962,488 / 393,251
+V5,"further distance, ATR, real minus coin-flip",2022,all,-0.02337,-0.22453,0.17779,0.00000,-0.22768,0.81990,119,65
+V5 (reading),"goes on 1 ATR, real minus coin-flip",2022,all,-0.03696,-0.11300,0.03908,0.00000,-0.95275,0.34072,119,65
+V1,range of 08-11 over other hours,2023,complete,2.39813,2.26005,2.55800,1.00000,18.56642,0.00000,369 / 2458,123
+V2,next hour busy: after busy minus after other,2023,complete,0.22059,0.15242,0.28876,0.00000,6.34209,0.00000,419 / 2283,123
+V2b,next candle busy: after 3 minus after 0 in a row,2023,complete,0.38482,0.29715,0.47250,0.00000,8.60262,0.00000,115 / 9404,123
+V3,high against normal: net move,2023,complete,1.26548,1.10629,1.44495,1.00000,3.08621,0.00203,283 / 1602,123
+V3,high against normal: smaller side,2023,complete,1.28180,1.15827,1.40643,1.00000,4.42930,0.00001,283 / 1602,123
+V3,high against normal: range,2023,complete,1.29604,1.20884,1.40133,1.00000,5.99159,0.00000,283 / 1602,123
+V3b,high: net ratio over smaller-side ratio,2023,complete,0.98726,0.84530,1.16129,1.00000,-0.15672,0.87547,283 / 1602,123
+V3,sustained high against normal: net move,2023,complete,1.52719,1.17232,1.89445,1.00000,2.81106,0.00494,136 / 1602,123
+V3,sustained high against normal: smaller side,2023,complete,1.49773,1.26438,1.70342,1.00000,4.43207,0.00001,136 / 1602,123
+V3,sustained high against normal: range,2023,complete,1.55822,1.32543,1.81768,1.00000,4.31784,0.00002,136 / 1602,123
+V3b,sustained high: net ratio over smaller-side ratio,2023,complete,1.01967,0.80054,1.24105,1.00000,0.17284,0.86278,136 / 1602,123
+V4,"60 min, near end minus far from end",2023,complete,-0.18076,-0.32567,-0.03584,0.00000,-2.44477,0.01449,252 / 176,122
+V4 (reading),"15 min, near end minus far from end",2023,complete,0.07872,-0.08210,0.23954,0.00000,0.95942,0.33735,253 / 177,122
+V4 (reading),"30 min, near end minus far from end",2023,complete,-0.11948,-0.27497,0.03600,0.00000,-1.50618,0.13202,253 / 176,122
+V5,"further distance, ATR, real minus coin-flip",2023,complete,-0.14820,-0.39348,0.09708,0.00000,-1.18423,0.23632,54,36
+V5 (reading),"goes on 1 ATR, real minus coin-flip",2023,complete,-0.03947,-0.17261,0.09367,0.00000,-0.58098,0.56125,54,36
+V1,range of 08-11 over other hours,2023,all,2.44737,2.33304,2.60377,1.00000,20.19260,0.00000,609 / 4538,257
+V2,next hour busy: after busy minus after other,2023,all,0.20731,0.15176,0.26287,0.00000,7.31358,0.00000,580 / 3766,257
+V2b,next candle busy: after 3 minus after 0 in a row,2023,all,0.38954,0.31615,0.46294,0.00000,10.40225,0.00000,166 / 17083,257
+V3,high against normal: net move,2023,all,1.26370,1.12823,1.40940,1.00000,3.76754,0.00016,393 / 2469,251
+V3,high against normal: smaller side,2023,all,1.28703,1.17645,1.39090,1.00000,5.16764,0.00000,393 / 2469,251
+V3,high against normal: range,2023,all,1.29559,1.21847,1.37849,1.00000,7.30201,0.00000,393 / 2469,251
+V3b,high: net ratio over smaller-side ratio,2023,all,0.98187,0.85773,1.13146,1.00000,-0.26213,0.79322,393 / 2469,251
+V3,sustained high against normal: net move,2023,all,1.62136,1.27063,1.96566,1.00000,3.51944,0.00043,163 / 2469,251
+V3,sustained high against normal: smaller side,2023,all,1.56429,1.36517,1.76681,1.00000,5.46564,0.00000,163 / 2469,251
+V3,sustained high against normal: range,2023,all,1.60961,1.39535,1.83546,1.00000,5.21856,0.00000,163 / 2469,251
+V3b,sustained high: net ratio over smaller-side ratio,2023,all,1.03648,0.81391,1.24855,1.00000,0.32562,0.74471,163 / 2469,251
+V4,"60 min, near end minus far from end",2023,all,-0.16179,-0.29045,-0.03314,0.00000,-2.46481,0.01371,340 / 224,205
+V4 (reading),"15 min, near end minus far from end",2023,all,-0.00919,-0.14809,0.12971,0.00000,-0.12967,0.89683,362 / 247,217
+V4 (reading),"30 min, near end minus far from end",2023,all,-0.16298,-0.29351,-0.03246,0.00000,-2.44747,0.01439,356 / 241,214
+V5,"further distance, ATR, real minus coin-flip",2023,all,-0.17838,-0.40966,0.05290,0.00000,-1.51166,0.13062,63,43
+V5 (reading),"goes on 1 ATR, real minus coin-flip",2023,all,-0.02628,-0.15185,0.09929,0.00000,-0.41021,0.68165,63,43
+V1,range of 08-11 over other hours,2021-2023,complete,2.31429,2.25899,2.37460,1.00000,46.37250,0.00000,1869 / 12456,623
+V2,next hour busy: after busy minus after other,2021-2023,complete,0.22394,0.19286,0.25501,0.00000,14.12578,0.00000,1725 / 11973,623
+V2b,next candle busy: after 3 minus after 0 in a row,2021-2023,complete,0.41046,0.36483,0.45609,0.00000,17.63195,0.00000,477 / 49165,623
+V3,high against normal: net move,2021-2023,complete,1.33963,1.24273,1.45029,1.00000,6.42512,0.00000,1206 / 8256,623
+V3,high against normal: smaller side,2021-2023,complete,1.31846,1.24332,1.39866,1.00000,8.07398,0.00000,1206 / 8256,623
+V3,high against normal: range,2021-2023,complete,1.32933,1.27057,1.39270,1.00000,10.75922,0.00000,1206 / 8256,623
+V3b,high: net ratio over smaller-side ratio,2021-2023,complete,1.01605,0.92566,1.11721,1.00000,0.33149,0.74028,1206 / 8256,623
+V3,sustained high against normal: net move,2021-2023,complete,1.64508,1.42180,1.86387,1.00000,5.70711,0.00000,519 / 8256,623
+V3,sustained high against normal: smaller side,2021-2023,complete,1.61608,1.46143,1.77794,1.00000,7.76539,0.00000,519 / 8256,623
+V3,sustained high against normal: range,2021-2023,complete,1.64704,1.47798,1.82756,1.00000,7.21523,0.00000,519 / 8256,623
+V3b,sustained high: net ratio over smaller-side ratio,2021-2023,complete,1.01794,0.90354,1.13024,1.00000,0.31330,0.75405,519 / 8256,623
+V4,"60 min, near end minus far from end",2021-2023,complete,-0.08147,-0.15030,-0.01265,0.00000,-2.32029,0.02032,1228 / 959,614
+V4 (reading),"15 min, near end minus far from end",2021-2023,complete,-0.05494,-0.12273,0.01285,0.00000,-1.58860,0.11215,1231 / 962,614
+V4 (reading),"30 min, near end minus far from end",2021-2023,complete,-0.05776,-0.12523,0.00971,0.00000,-1.67795,0.09336,1230 / 961,614
+V5,"further distance, ATR, real minus coin-flip",2021-2023,complete,-0.03778,-0.17539,0.09983,0.00000,-0.53817,0.59046,235,144
+V5 (reading),"goes on 1 ATR, real minus coin-flip",2021-2023,complete,-0.03553,-0.09089,0.01982,0.00000,-1.25815,0.20834,235,144
+V1,range of 08-11 over other hours,2021-2023,all,2.33544,2.27804,2.38789,1.00000,47.54178,0.00000,2154 / 14789,773
+V2,next hour busy: after busy minus after other,2021-2023,all,0.21892,0.18991,0.24794,0.00000,14.78745,0.00000,1916 / 13708,773
+V2b,next candle busy: after 3 minus after 0 in a row,2021-2023,all,0.41057,0.36750,0.45365,0.00000,18.68137,0.00000,540 / 57913,773
+V3,high against normal: net move,2021-2023,all,1.34056,1.24709,1.44151,1.00000,6.76382,0.00000,1337 / 9254,766
+V3,high against normal: smaller side,2021-2023,all,1.31537,1.24353,1.39076,1.00000,8.39650,0.00000,1337 / 9254,766
+V3,high against normal: range,2021-2023,all,1.32846,1.27678,1.38664,1.00000,11.24723,0.00000,1337 / 9254,766
+V3b,high: net ratio over smaller-side ratio,2021-2023,all,1.01915,0.93401,1.11091,1.00000,0.41616,0.67729,1337 / 9254,766
+V3,sustained high against normal: net move,2021-2023,all,1.65984,1.43737,1.88050,1.00000,5.86638,0.00000,555 / 9254,766
+V3,sustained high against normal: smaller side,2021-2023,all,1.63336,1.48710,1.78189,1.00000,8.43036,0.00000,555 / 9254,766
+V3,sustained high against normal: range,2021-2023,all,1.65375,1.48898,1.82763,1.00000,7.55507,0.00000,555 / 9254,766
+V3b,sustained high: net ratio over smaller-side ratio,2021-2023,all,1.01621,0.89765,1.13379,1.00000,0.27153,0.78598,555 / 9254,766
+V4,"60 min, near end minus far from end",2021-2023,all,-0.08581,-0.15195,-0.01967,0.00000,-2.54306,0.01099,1331 / 1022,710
+V4 (reading),"15 min, near end minus far from end",2021-2023,all,-0.06714,-0.13208,-0.00220,0.00000,-2.02645,0.04272,1356 / 1047,722
+V4 (reading),"30 min, near end minus far from end",2021-2023,all,-0.07628,-0.14043,-0.01212,0.00000,-2.33039,0.01979,1349 / 1041,719
+V5,"further distance, ATR, real minus coin-flip",2021-2023,all,-0.04416,-0.17868,0.09036,0.00000,-0.64341,0.51996,249,154
+V5 (reading),"goes on 1 ATR, real minus coin-flip",2021-2023,all,-0.03110,-0.08643,0.02424,0.00000,-1.10146,0.27069,249,154

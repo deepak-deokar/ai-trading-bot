@@ -1,24 +1,25 @@
 # Gold market behaviour: reference
 
-Consolidated 26 December 2026 from saved results. Nothing was run for this page. Where an older page says something
+Consolidated 26 December 2026 from saved results, then updated with the [validation on 2021-2023](gold-validation.md). Where an older page says something
 different, **this page is right**; section 7 lists what changed. Times are New York, $ are per ounce, years 2014-2020 unless stated.
 
 **How sure are we?** Every finding carries one label.
 
 | Label | Meaning |
 |---|---|
-| **Predictable** | Known beforehand, clear statistics, same direction in at least 6 of 7 years |
+| **Confirmed** | Predictable, and held again on 2021-2023 under rules fixed beforehand |
+| **Predictable** | Known beforehand, clear statistics, same direction in at least 6 of 7 years; not rechecked later |
 | **Description** | True of moves that already happened; says nothing about the next one |
 | **Unverified** | Looks real in 2014-2020 but is a lead, or passed only there |
 | **Not established** | Tested, evidence too weak either way |
 | **Rejected** | Tested, and explained by chance, distance or volatility, or failed on later years |
 
-**No finding about gold's behaviour here has been confirmed on unseen years.** The one partly independent support is an older
-model that ranked the *size* of 08:00-12:00 moves on 2023-2024 with some skill (section 5).
+**Five findings were rechecked on 2021-2023:** three hold clearly, one weakly, one was not reproduced. Those years had been used by other studies, but not for these findings.
+Everything else on this page has only been seen in 2014-2020.
 
 ## 1. The short version
 
-**Predictable: when and how much gold moves.**
+**Confirmed on 2021-2023: when and how much gold moves.**
 - 08:00-11:00 is the most active time, every year.
 - Volatility continues, and quiet continues. Busy periods fade over about 3 hours but stay above normal for a day or more.
 - After high volatility the next hour is bigger in *both* directions by the same factor (about 1.3; 1.75 after two high hours).
@@ -27,13 +28,11 @@ model that ranked the *size* of 08:00-12:00 moves on 2023-2024 with some skill (
 - After strong moves, breakouts, busy runs, near the day's high or low, in any session: no condition gave a usable direction.
 - Seven of the best direction findings were tried on 2021-2022, AI included. None passed.
 
-**Unverified leads**, seen only in 2014-2020 (section 8):
-- A strong move that closes at the very end of its candle steps back more *often* (38% against 30% that go on, after an hour), but the average
-  change is close to zero.
-- Gold goes back and forth slightly more than random directions would.
-- After two high hours a new move covers about 13% less distance than volatility alone would give. It stalls; it does not reverse.
-
-The timing and size findings are much stronger, but they too have not been rechecked on later years.
+**Leads, not to be relied on:**
+- A strong move that closes at the very end of its candle steps back more *often* (38% against 30% that go on, after an hour). Held on 2021-2023, but only just; not clear there at
+  15 and 30 minutes. The average change is small.
+- After two high hours a new move covers less distance than volatility alone would give: -0.13 ATR in 2014-2020, only -0.04 (-0.18 to +0.10) in 2021-2023. **Not reproduced.**
+- Gold goes back and forth slightly more than random directions would. Seen only in 2014-2020.
 
 ## 2. Data
 
@@ -43,12 +42,12 @@ Bars are in `~/TradingData/xauusd/`; build with `scripts/fetch_xauusd_history.py
 | Years | Role | What has already seen it |
 |---|---|---|
 | 2014-2020 | Find | Everything. Searched many times, so results here are optimistic |
-| 2021-2022 | Check | Seven direction checks (section 5) and older trading and AI studies. **Not unseen** |
-| 2023 | Check | Older trading, news and AI studies; none of the behaviour studies |
+| 2021-2022 | Check | Seven direction checks (section 5), the validation of five findings, older trading and AI studies. **Not unseen** |
+| 2023 | Check | The validation of five findings (123 complete days); older trading, news and AI studies |
 | 2024 | Final check, once, only for something exceptional | Older trading, news and AI studies; February-July also in an early market-state study |
 | 2025-2026 | **Never opened** | Our own scripts tested no rule on them. But one old study showed 2025's usual range in five half-hour windows, the data-quality report covers both years, and in TradingView the zone rules were run on 31 August-14 December 2026 (40 trades, -$26) and a built-in strategy on recent months. Those months are not unseen |
 
-**Quality.** February-July 2023 has only 66-84% of normal minutes (551 unexplained gaps in 2023, 9-15 in other years to 2022): use with care.
+**Quality.** February-July 2023 has only 66-84% of normal minutes (551 unexplained gaps in 2023, 9-15 in other years to 2022): only 123 days have complete data and complete history before them.
 Quoted spreads were almost fixed in 2014-2018. "Activity" or "volume" is the number of price updates, not real buying or selling.
 
 | | 2014 | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 |
@@ -87,7 +86,9 @@ Dollar sizes belong to those years. Use ATR or usual ranges, not dollars, for an
 
 ## 4. Findings
 
-### Predictable: timing and size
+### Timing and size
+
+**P1, P2, P3 and P5 are confirmed on 2021-2023** (same size: 2.31 times other hours; 22.4 points; 10, 27, 37, 51%; 1.34 / 1.32 and 1.65 / 1.62). P4, P6 and P7 are predictable but not rechecked.
 
 | # | Finding | Numbers | Years | Source |
 |---|---|---|---:|---|
@@ -106,9 +107,9 @@ in five more than $1.72, 2.47, 3.57, 5.22, 7.68, 11.37. Up and down are equal (1
 
 | # | Finding | Numbers | Label |
 |---|---|---|---|
-| D1 | A strong move whose last candle closes near its end steps back more often | Continues / reverses after 1 h 30 / 38% against 32 / 32% for mid-candle closes: -8.7 points (-12.9 to -4.4), 7 of 7 years, n 3,064 / 2,708. -11.1 at 15 and 30 min, -4.0 at 4 h. Passes correction for 210 comparisons up to 60 min | **Unverified.** Median -$0.26, average -$0.08 (-0.19 to +0.04) at 1 h. About a quarter is an instant snap back; from 2 minutes later it no longer passes. Also present, at half the size, after ordinary hours |
+| D1 | A strong move whose last candle closes near its end steps back more often | Continues / reverses after 1 h 30 / 38% against 32 / 32% for mid-candle closes: -8.7 points (-12.9 to -4.4), 7 of 7 years, n 3,064 / 2,708. -11.1 at 15 and 30 min, -4.0 at 4 h. Passes correction for 210 comparisons up to 60 min | **Held weakly on 2021-2023:** -8.2 (-15.0 to -1.3), but -5.5 and -5.8 at 15 and 30 min, not clear. Median -$0.26, average -$0.08 (-0.19 to +0.04) at 1 h. About a quarter is an instant snap back; from 2 minutes later it no longer passes. Also present, at half the size, after ordinary hours |
 | D2 | Gold goes back and forth slightly more than random | Next hour's directionality 0.43-0.44 against 0.47 for coin-flip gold in all four states, 7 of 7 years | **Unverified.** Part is flicker inside 15 minutes; 0.434 against 0.453 with 15-minute blocks |
-| D3 | Moves stall after sustained high volatility | From confirmation: 0.87 against 1.00 ATR further (difference -0.13, -0.20 to -0.06); goes on 1 ATR 30.2 against 35.8% (-5.6, -8.5 to -2.7); 7 of 7 years; n 872 on 448 days | **Unverified.** Distance only: no reversal (1 ATR on first 40%, back first 42%). They do not end sooner (86 against 77 min). Not clear against normal hours directly (-2.6, -5.7 to +0.5) |
+| D3 | Moves stall after sustained high volatility | From confirmation: 0.87 against 1.00 ATR further (difference -0.13, -0.20 to -0.06); goes on 1 ATR 30.2 against 35.8% (-5.6, -8.5 to -2.7); 7 of 7 years; n 872 on 448 days | **Not reproduced on 2021-2023:** -0.04 ATR (-0.18 to +0.10), n 235. Distance only: no reversal (1 ATR on first 40%, back first 42%). They do not end sooner (86 against 77 min). Not clear against normal hours directly (-2.6, -5.7 to +0.5) |
 
 ### Descriptions
 
@@ -204,9 +205,8 @@ Rules: definitions of this page unchanged, thirds and averages from earlier data
 
 | Finding | What must be seen again | Expected strength with 3 years* |
 |---|---|---:|
-| P1-P4, P6, P7 | Same direction in each year | high |
-| D1 closing position | Reverses more often at 15, 30, 60 min; below zero | t about 2.6 at 60 min |
-| D3 stalling | Less distance than coin-flip gold | t about 2.4 |
+| P1, P2, P3, P5, D1, D3 | **Done**, see [gold-validation.md](gold-validation.md). They cannot be confirmed again on 2021-2023 | - |
+| P4, P6, P7 | Same direction in each year | high |
 | D2 back and forth | Lower directionality than coin-flip gold with 15-minute blocks | high |
 | Swing after 3+ ATR (lead) | Goes on less often | t about 3 |
 | Weak: volatility, trend side, 4 h rises | Same sign | under 2: three years cannot settle them |
@@ -216,7 +216,7 @@ Rules: definitions of this page unchanged, thirds and averages from earlier data
 ## 9. Starting point for intermarket research
 
 1. **Already tried:** daily closes of the dollar, yields, S&P 500 and VIX for one morning window with a simple model (49.3%). Not tried: other markets *during* the day, whether they
-   move before gold, what they add about size or stalling, periods when the link changes. Do not repeat the first.
+   move before gold, what they add about size, periods when the link changes. Do not repeat the first.
 2. **What must be beaten.** For direction: about 50%, or coin-flip gold. For size: what clock time and recent volatility already tell us (P1-P4), not a plain average.
 3. **Known at the time.** Every outside value needs the moment it became available. Moving *together* with gold in the same hour is a description; only moving *before* it is a prediction.
 4. **Data.** Free sources only. In hand: `~/TradingData/macro/daily_2013_2024.csv` (dollar, 10-year, 3-month, S&P 500, VIX; daily closes) and hourly GDELT news 2015-2024. No within-day data for other
@@ -232,6 +232,7 @@ Rules: definitions of this page unchanged, thirds and averages from earlier data
 | [gold-conditions.md](gold-conditions.md); [tests](gold-conditions/tests.csv), [groups](gold-conditions/groups.csv), [yearly](gold-conditions/yearly.csv), [checks](gold-conditions/checks.csv) | `study_gold_conditions.py`, `recheck_gold_conditions.py` | 42 tests, same-distance comparison |
 | Same page, last part; [distributions](gold-conditions/close_distributions.csv), [follow-up](gold-conditions/close_follow_up.csv), [fairness](gold-conditions/breakout_fairness.csv), [match](gold-conditions/breakout_match.csv) | `study_candle_close.py` | Closing position, fairness of the breakout comparison |
 | [gold-volatility.md](gold-volatility.md); [tests](gold-volatility/tests.csv), [groups](gold-volatility/groups.csv), [checks](gold-volatility/checks.csv), [verification](gold-volatility/verification.csv) | `study_gold_volatility.py`, `recheck_gold_volatility.py`, `verify_gold_volatility.py` | 16 tests, swings, coin-flip gold |
+| [gold-validation.md](gold-validation.md); [results](gold-validation/results.csv), [details](gold-validation/details.csv), [verdicts](gold-validation/verdicts.csv) | `validate_gold_findings.py`, `recheck_gold_validation.py` | Five findings on 2021-2023 |
 | [SUMMARY.md](SUMMARY.md) | zone and box scripts | Trading tests |
 
 Scripts are in `scripts/`, shared code in `src/trading_bot/backtesting/` (`behaviour.py`, `conditions.py`, `volatility.py`), tests in `tests/`. Event tables:
