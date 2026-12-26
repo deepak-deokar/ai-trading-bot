@@ -1,6 +1,9 @@
 # Gold project: what we tried and what we know
 
-Updated 22 December 2026. Goal: a same-day gold (XAUUSD) strategy that makes money after
+**How gold behaves, with all numbers and what is still unverified: [gold-reference.md](gold-reference.md).**
+This page is about trading tests.
+
+Updated 26 December 2026. Goal: a same-day gold (XAUUSD) strategy that makes money after
 costs on a $3,000 account, risking $30 a trade.
 
 **Result: we did not find one. Do not trade any of these with real money.**
@@ -24,7 +27,7 @@ Tested on real gold prices, mostly 2014-2020 or 2014-2022, some to 2024.
 | What separates moves that go on from moves that turn back, with AI | Almost no difference beforehand; the best findings did not hold on 2021-2022 ([details](gold-behaviour.md)) |
 | Path of a move, changes of state, entry timing, watched by events | None of eight passed; waiting for confirmation loses less but still loses ([details](gold-behaviour.md)) |
 | Conditions around strong moves, breakouts and busy runs (behaviour only, no trades) | One of 42 holds up: a strong move whose last candle closes at its very end turns back a little more often ([details](gold-conditions.md)) |
-| How gold moves inside volatile periods (behaviour only) | Volatility stretches both directions alike; gold goes back and forth a little more than random, most after long volatility ([details](gold-volatility.md)) |
+| How gold moves inside volatile periods (behaviour only) | Volatility stretches both directions alike; gold goes back and forth a little more than random, and moves cover less distance after long volatility ([details](gold-volatility.md)) |
 
 ## What we learned
 

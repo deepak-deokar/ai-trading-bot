@@ -1,5 +1,7 @@
 # How gold moves inside quiet and volatile periods, 2014-2020
 
+Final numbers and corrections: [gold-reference.md](gold-reference.md).
+
 Everything above "Results" was saved to git before any result was seen (24 December 2026). No trades. 2021 and
 later stay closed.
 

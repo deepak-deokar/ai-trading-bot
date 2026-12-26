@@ -1,5 +1,7 @@
 # How gold behaves: the research engine
 
+**Read [gold-reference.md](gold-reference.md) first.** It holds the final numbers; some below were corrected later.
+
 We do not start from a strategy. We look at every completed 15-minute candle, write down what the
 market looked like, and measure what happened next. Rules below were fixed before any result was seen.
 
@@ -290,8 +292,8 @@ Price comes back through the whole range in 41% of cases after 60-90 minutes, 25
 
 **High volatility.** 14% of hours are busy. After one, the next hour is busy 33% of the time (11%
 after other hours), 25% after 4 hours, 21% after 24. Range against average: 121% after 1 hour, 106%
-after 3, 101% after 8; other hours 83-86%. After 1 / 2 / 3 / 4 / 5+ busy 15-minute candles in a row the
-next is busy 29 / 41 / 50 / 62 / 75%. Next hour busy again by session: Asia 33%, London 27%, New York morning 33%,
+after 3, 101% after 8; other hours 83-86%. After 1 / 2 / 3 / 4 / 5 busy 15-minute candles in a row the
+next is busy 29 / 41 / 50 / 62 / 67%. Next hour busy again by session: Asia 33%, London 27%, New York morning 33%,
 afternoon 40%. Busy hours are one-directional 52% of the time (normal 30%, quiet 17%), up 50% of the time.
 Wild days: 21%; the next day is wild 27% of the time (20% after other days); 78% stand alone.
 

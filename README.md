@@ -8,7 +8,8 @@ No strategy here makes reliable money. Nothing in this project places real order
 
 | Folder | What it is |
 |---|---|
-| `docs/SUMMARY.md` | The one page to read |
+| `docs/SUMMARY.md` | Trading ideas we tried |
+| `docs/gold-reference.md` | How gold behaves: findings, definitions, limits, what is unverified |
 | `docs/trading-basics-from-video.md` | Trading basics in simple words |
 | `tools/tradingview/` | Two TradingView scripts and how to run them |
 | `tools/replay/` | Practice page: trade old gold days with fake money |
